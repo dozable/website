@@ -8,6 +8,36 @@
   <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
   <entry>
+    <title>Services and schedules - what outlives your agent</title>
+    <id>https://dozersandbox.com/blog/services-and-schedules</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/services-and-schedules"/>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>In Dozable 0.60.10 the servers an agent depends on and the prompts it runs on a timer belong to Dozable, not to the agent's session, so they keep going when the agent crashes, restarts or the Mac reboots.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;A long-running agent rarely works alone. It starts a dev server, a bridge or a logger from its terminal, and it runs something on a timer — &amp;quot;every 15 minutes, review the team&amp;#x27;s work&amp;quot;. Until now both lived inside the agent&amp;#x27;s session: the servers were its child processes, and the timer was a loop in its conversation.&lt;/p&gt;
+&lt;p&gt;So when the agent stopped, they stopped too. Dozable could already bring a kept agent back after a crash or a restart, but it came back to a world where its servers were gone and its loop had ended, and someone had to set them up again.&lt;/p&gt;
+&lt;p&gt;In 0.60.10, on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, both move out of the agent and into Dozable.&lt;/p&gt;
+&lt;h2 id="services-programs-dozable-keeps-running"&gt;Services: programs Dozable keeps running&lt;a class="anchor" href="https://dozable.com/blog/services-and-schedules#services-programs-dozable-keeps-running" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A service is a long-running program that belongs to a workspace or to your Mac. Dozable starts it, restarts it if it crashes, and brings it back after a reboot, whatever happens to the agents.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;&lt;span class="c"&gt;# a dev server for the workspace &amp;quot;site&amp;quot;, checked over HTTP&lt;/span&gt;
+doz service add web --in site --folder ~/code/site --port 3000 --health http:/ -- npm run dev
+
+&lt;span class="c"&gt;# every service: who owns it, its state, port and health&lt;/span&gt;
+doz service ls&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;A service runs inside a fence by default, reading only its own folder; &lt;code&gt;--no-fence&lt;/code&gt; runs it as you, after you confirm. Before a deploy, &lt;code&gt;doz service pause web --for 10m&lt;/code&gt; stops anything from restarting it, and afterwards Dozable starts it again if it isn&amp;#x27;t running. &lt;code&gt;doz service stop&lt;/code&gt; is never counted as a crash. If another program already holds the port, the add is refused rather than fighting it for the port. A program launchd already runs can be listed with &lt;code&gt;--launchd LABEL&lt;/code&gt;, and Dozable leaves it alone.&lt;/p&gt;
+&lt;h2 id="schedules-prompts-on-a-timer"&gt;Schedules: prompts on a timer&lt;a class="anchor" href="https://dozable.com/blog/services-and-schedules#schedules-prompts-on-a-timer" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A schedule types a prompt into an agent at set times. It belongs to the workspace, not to the agent&amp;#x27;s conversation, so it survives restarts and never expires.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;&lt;span class="c"&gt;# every 15 minutes, at the same minutes past each hour, but not overnight&lt;/span&gt;
+doz schedule add review --in site --to manager --at :04,:19,:34,:49 \
+  --quiet-hours 20:00-06:00 --prompt &amp;quot;Review what the team finished since your last review.&amp;quot;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;It only types when the agent is idle. If the agent is busy for an hour, the sends it missed become one, not four. Times and quiet hours are in your time zone (&lt;code&gt;--zone&lt;/code&gt; for another), &lt;code&gt;--prompt-file&lt;/code&gt; reads the prompt fresh at each send, and &lt;code&gt;doz schedule run-now review&lt;/code&gt; sends it now.&lt;/p&gt;
+&lt;h2 id="in-use"&gt;In use&lt;a class="anchor" href="https://dozable.com/blog/services-and-schedules#in-use" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The first real team moved onto services the evening 0.60.10 shipped: an agent bridge, a town server, an editor and a logger, which had all died with their agent at the last two reboots. On a test Mac first, a service came back about ten seconds after being killed, and on its own after a reboot.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;. The manual&amp;#x27;s &lt;a href="https://dozable.com/v/0.60.10/47-services.md"&gt;Services&lt;/a&gt; and &lt;a href="https://dozable.com/v/0.60.10/48-schedules.md"&gt;Schedules&lt;/a&gt; pages have every option; the &lt;a href="https://dozable.com/blog/doz-v0.60.10"&gt;0.60.10 post&lt;/a&gt; covers the rest of the release.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.10 - the dashboard in your menu bar</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.10</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.10"/>
@@ -29,7 +59,7 @@
 &lt;p&gt;Agents you keep running now come back by themselves after a crash, a lost login or a restart, on the same conversation. When one can&amp;#x27;t — it stopped restarting, its account needs you, or Claude Code is asking a question only you can answer — the menu shows a row that opens it, and the agent&amp;#x27;s workspace room shows it too, where its manager reads it.&lt;/p&gt;
 &lt;h2 id="also-in-06010"&gt;Also in 0.60.10&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.10#also-in-06010" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Services and schedules:&lt;/strong&gt; &lt;code&gt;doz service&lt;/code&gt; keeps a long-running program up for a workspace or for your Mac, and &lt;code&gt;doz schedule&lt;/code&gt; sends an agent a prompt on a timer, with quiet hours in your time zone.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Services and schedules:&lt;/strong&gt; &lt;code&gt;doz service&lt;/code&gt; keeps a long-running program up for a workspace or for your Mac, and &lt;code&gt;doz schedule&lt;/code&gt; sends an agent a prompt on a timer, with quiet hours in your time zone. They keep going when the agent stops: &lt;a href="https://dozable.com/blog/services-and-schedules"&gt;Services and schedules&lt;/a&gt; explains them.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Managers look after their helpers:&lt;/strong&gt; a workspace&amp;#x27;s manager sees each helper&amp;#x27;s problems in the room and can restart it or find its conversation again.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then open the menu. &lt;a href="https://dozable.com/docs/the-menu-bar-app"&gt;The menu bar app&lt;/a&gt; in the manual has the details.&lt;/p&gt;</content>

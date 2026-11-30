@@ -9,6 +9,7 @@ source: "Dozable blog"
 
 News, early access and tips and tricks. Every post is also sent by email to the people who asked for that kind of news. [Atom feed](https://dozable.com/blog/feed.xml) · [Sign up](https://dozable.com/signup.md)
 
+- [Services and schedules - what outlives your agent](https://dozable.com/blog/services-and-schedules.md) — 30 November 2026 — Release news, Tips and tricks: In Dozable 0.60.10 the servers an agent depends on and the prompts it runs on a timer belong to Dozable, not to the agent's session, so they keep going when the agent crashes, restarts or the Mac reboots.
 - [Dozable 0.60.10 - the dashboard in your menu bar](https://dozable.com/blog/doz-v0.60.10.md) — 30 November 2026 — Release news: Dozable 0.60.10 opens the dashboard in the menu bar app's own window, brings back agents you keep after a crash or a restart, and runs your services and schedules for them.
 - [Dozable 0.60 - workspaces for your agent teamwork](https://dozable.com/blog/doz-v0.60.md) — 25 November 2026 — Release news: Dozable 0.60 runs teams of AI coding agents in workspaces, with a brief, a room, a manager and workers, one unit of work at a time, a journal of each, and the lessons you approve carried into the next.
 - [Dozable 0.51 - chat rooms, and fenced sessions on your Mac](https://dozable.com/blog/doz-v0.51.md) — 19 November 2026 — Release news: Dozable 0.51 adds chat rooms for you and your agents, fences sessions on your Mac by default, keeps the daemon running with a menu bar app, and can publish the dashboard on your tailnet.

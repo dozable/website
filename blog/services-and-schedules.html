@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Services and schedules - what outlives your agent — Dozable blog</title>
+<meta name="description" content="In Dozable 0.60.10 the servers an agent depends on and the prompts it runs on a timer belong to Dozable, not to the agent&#x27;s session, so they keep going when the agent crashes, restarts or the Mac reboots.">
+<link rel="canonical" href="https://dozable.com/blog/services-and-schedules">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dozable">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Services and schedules - what outlives your agent — Dozable blog">
+<meta property="og:description" content="In Dozable 0.60.10 the servers an agent depends on and the prompts it runs on a timer belong to Dozable, not to the agent&#x27;s session, so they keep going when the agent crashes, restarts or the Mac reboots.">
+<meta property="og:url" content="https://dozable.com/blog/services-and-schedules">
+<meta property="og:image" content="https://dozable.com/og-image.png">
+<meta property="og:image:secure_url" content="https://dozable.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Dozable sleeping bulldozer, with the name and the line: Fast, resumable, secure Linux sandboxes for AI coding agents on your Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Services and schedules - what outlives your agent — Dozable blog">
+<meta name="twitter:description" content="In Dozable 0.60.10 the servers an agent depends on and the prompts it runs on a timer belong to Dozable, not to the agent&#x27;s session, so they keep going when the agent crashes, restarts or the Mac reboots.">
+<meta name="twitter:image" content="https://dozable.com/og-image.png">
+<meta name="twitter:image:alt" content="The Dozable sleeping bulldozer, with the name and the line: Fast, resumable, secure Linux sandboxes for AI coding agents on your Mac.">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:tag" content="Release news">
+<meta property="article:tag" content="Tips and tricks">
+<link rel="alternate" type="text/markdown" href="https://dozable.com/blog/services-and-schedules.md">
+<link rel="alternate" type="application/atom+xml" title="Dozable blog" href="feed.xml">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css?v=3d56b4e9">
+<script src="../nav.js?v=4f745b91"></script>
+<link rel="stylesheet" href="../docs/docs.css?v=4bcad37f">
+<script defer src="../docs/docs.js?v=a2a39b76"></script>
+<script defer src="../signup.js?v=4c5f91c5"></script>
+</head>
+<body class="docs blog">
+<a class="skip" href="#main">Skip to the post</a>
+<header class="nav"><div class="nav-in">
+  
+  <a class="nav-name" href="../">Dozable</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav id="nav-panel" aria-label="Site"><a href="../#speed">Speed</a><a href="../#cli">CLI</a><a href="../#tour">Web UI</a><a href="../#compare">Compare</a><a href="../#security">Security</a><a href="../#uses">Use cases</a><a href="../#features">Features</a><a href="../timeline.html">Timeline</a><a href="./" aria-current="page">Blog</a><a href="../docs/">Docs</a><a class="nav-extra" href="https://github.com/dozable/dozable">GitHub</a></nav>
+  <a class="nav-gh" href="https://github.com/dozable/dozable" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+  <a class="pill" href="../#install">Install</a>
+</div></header>
+<main id="main">
+<article class="prose article post">
+<p class="crumbs"><a href="./">&lsaquo; All posts</a></p>
+<header class="post-head"><p class="post-meta"><time datetime="2026-11-30">30 November 2026</time> <span class="chip">Release news</span><span class="chip">Tips and tricks</span></p>
+<h1>Services and schedules - what outlives your agent</h1>
+<p class="post-summary">In Dozable 0.60.10 the servers an agent depends on and the prompts it runs on a timer belong to Dozable, not to the agent&#x27;s session, so they keep going when the agent crashes, restarts or the Mac reboots.</p></header>
+<p>A long-running agent rarely works alone. It starts a dev server, a bridge or a logger from its terminal, and it runs something on a timer — &quot;every 15 minutes, review the team&#x27;s work&quot;. Until now both lived inside the agent&#x27;s session: the servers were its child processes, and the timer was a loop in its conversation.</p>
+<p>So when the agent stopped, they stopped too. Dozable could already bring a kept agent back after a crash or a restart, but it came back to a world where its servers were gone and its loop had ended, and someone had to set them up again.</p>
+<p>In 0.60.10, on the <a href="https://dozable.com/docs/install-upgrade-uninstall">stable channel</a> now, both move out of the agent and into Dozable.</p>
+<h2 id="services-programs-dozable-keeps-running">Services: programs Dozable keeps running<a class="anchor" href="#services-programs-dozable-keeps-running" aria-label="Link to this section">#</a></h2>
+<p>A service is a long-running program that belongs to a workspace or to your Mac. Dozable starts it, restarts it if it crashes, and brings it back after a reboot, whatever happens to the agents.</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code><span class="c"># a dev server for the workspace &quot;site&quot;, checked over HTTP</span>
+doz service add web --in site --folder ~/code/site --port 3000 --health http:/ -- npm run dev
+
+<span class="c"># every service: who owns it, its state, port and health</span>
+doz service ls</code></pre></figure>
+<p>A service runs inside a fence by default, reading only its own folder; <code>--no-fence</code> runs it as you, after you confirm. Before a deploy, <code>doz service pause web --for 10m</code> stops anything from restarting it, and afterwards Dozable starts it again if it isn&#x27;t running. <code>doz service stop</code> is never counted as a crash. If another program already holds the port, the add is refused rather than fighting it for the port. A program launchd already runs can be listed with <code>--launchd LABEL</code>, and Dozable leaves it alone.</p>
+<h2 id="schedules-prompts-on-a-timer">Schedules: prompts on a timer<a class="anchor" href="#schedules-prompts-on-a-timer" aria-label="Link to this section">#</a></h2>
+<p>A schedule types a prompt into an agent at set times. It belongs to the workspace, not to the agent&#x27;s conversation, so it survives restarts and never expires.</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code><span class="c"># every 15 minutes, at the same minutes past each hour, but not overnight</span>
+doz schedule add review --in site --to manager --at :04,:19,:34,:49 \
+  --quiet-hours 20:00-06:00 --prompt &quot;Review what the team finished since your last review.&quot;</code></pre></figure>
+<p>It only types when the agent is idle. If the agent is busy for an hour, the sends it missed become one, not four. Times and quiet hours are in your time zone (<code>--zone</code> for another), <code>--prompt-file</code> reads the prompt fresh at each send, and <code>doz schedule run-now review</code> sends it now.</p>
+<h2 id="in-use">In use<a class="anchor" href="#in-use" aria-label="Link to this section">#</a></h2>
+<p>The first real team moved onto services the evening 0.60.10 shipped: an agent bridge, a town server, an editor and a logger, which had all died with their agent at the last two reboots. On a test Mac first, a service came back about ten seconds after being killed, and on its own after a reboot.</p>
+<p>Upgrade with <code>doz upgrade</code>. The manual&#x27;s <a href="https://dozable.com/v/0.60.10/47-services.md">Services</a> and <a href="https://dozable.com/v/0.60.10/48-schedules.md">Schedules</a> pages have every option; the <a href="https://dozable.com/blog/doz-v0.60.10">0.60.10 post</a> covers the rest of the release.</p>
+</article>
+<aside class="post-sub" aria-labelledby="sub-h"><div class="post-sub-in">
+<h2 id="sub-h">Get posts like this by email — tick what you’d like</h2>
+<p>Tick what you’d like to hear about. <a href="./">Read past issues &rarr;</a></p>
+<div class="signup-box signup" data-signup-root>
+<noscript><p class="note">This form needs JavaScript &mdash; or run <code>doz signup</code> in Terminal.</p></noscript>
+<form data-signup action="#" method="post">
+  <div class="field"><label for="post-email">Email</label>
+  <input id="post-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com"></div>
+  <fieldset><legend>What would you like to hear about? <span class="muted">Choose at least one.</span></legend>
+    <label class="check"><input type="checkbox" name="interests" value="release-news"><span><b>Release news</b><small>New versions and what changed.</small></span></label>
+    <label class="check"><input type="checkbox" name="interests" value="tool-news"><span><b>Tool news</b><small>New and updated tools you can try in Dozable.</small></span></label>
+    <label class="check"><input type="checkbox" name="interests" value="early-access"><span><b>Early access</b><small>Try beta and canary builds before they are released.</small></span></label>
+    <label class="check"><input type="checkbox" name="interests" value="tips"><span><b>Tips and tricks</b><small>Ways to get more out of Dozable, now and then.</small></span></label>
+  </fieldset>
+  <p class="msg" data-signup-error role="alert" hidden></p>
+  <button class="pill big" type="submit">Sign up</button>
+  <p class="fine-s">Email only. We confirm by email, and every email has a one-click unsubscribe. <a href="../privacy">Privacy &rarr;</a></p>
+</form>
+<div class="result" data-signup-result role="status" aria-live="polite" tabindex="-1" hidden><p class="result-title" data-signup-title></p><p data-signup-text></p></div>
+</div>
+</div></aside>
+</main>
+<footer class="foot"><div class="wrap">
+  <ul>
+    <li><a href="https://github.com/dozable/dozable">GitHub</a></li>
+    <li><a href="../docs/">Manual</a></li>
+    <li><a href="https://github.com/dozable/dozable/releases">Releases</a></li>
+    <li><a href="../timeline.html">Timeline</a></li>
+    <li><a href="../blog/">Blog</a></li>
+    <li><a href="../privacy">Privacy</a></li>
+    <li><a href="../signup">Sign up</a></li>
+    <li><a href="https://github.com/dozable/dozable/blob/main/LICENSE">MIT licence</a></li>
+    <li><a href="../LICENSES/lucide.txt">Icon licence</a></li>
+  </ul>
+  <p>Requires Apple silicon and macOS 26 or later.</p>
+  <p>&copy; 2026 Johno Scott. Released under the MIT licence.</p>
+</div></footer>
+</body>
+</html>

@@ -47,7 +47,8 @@ the menu shows a row that opens it, and the agent's workspace room shows it too,
 ## Also in 0.60.10
 
 - **Services and schedules:** `doz service` keeps a long-running program up for a workspace or for your Mac, and
-  `doz schedule` sends an agent a prompt on a timer, with quiet hours in your time zone.
+  `doz schedule` sends an agent a prompt on a timer, with quiet hours in your time zone. They keep going when the
+  agent stops: [Services and schedules](https://dozable.com/blog/services-and-schedules) explains them.
 - **Managers look after their helpers:** a workspace's manager sees each helper's problems in the room and can restart
   it or find its conversation again.
 
