@@ -5,8 +5,35 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-11-25T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.10 - the dashboard in your menu bar</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.10</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.10"/>
+    <published>2026-11-30T00:00:00Z</published>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Dozable 0.60.10 opens the dashboard in the menu bar app's own window, brings back agents you keep after a crash or a restart, and runs your services and schedules for them.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.10/1-menu.jpg" alt="The Dozable menu, open from its icon in the menu bar: the daemon running at 0.60.10, Start at Login and Open Menu at Login are ticked, then Open Dashboard, Open in Browser and the workspaces" width="1600" height="1541" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;The Dozable menu bar app now opens the dashboard in a window of its own. Choose &lt;strong&gt;Open Dashboard&lt;/strong&gt; and one window comes to the front, signed in, on the page you asked for. Choose it again and the same window comes forward: no new browser tab each time, no pile of copies to close.&lt;/p&gt;
+&lt;p&gt;It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.10.&lt;/p&gt;
+&lt;h2 id="one-window-signed-in-once"&gt;One window, signed in once&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.10#one-window-signed-in-once" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.10/2-window.jpg" alt="The Dozable Dashboard window in front of a Terminal window, on its Home page" width="1600" height="1023" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;The window signs in once with a one-use link from &lt;code&gt;doz&lt;/code&gt; and keeps that sign-in, so later opens go straight to the page. A workspace&amp;#x27;s &lt;strong&gt;Open&lt;/strong&gt; in the menu opens its page in the same window. Links that leave the dashboard open in your browser, and &lt;strong&gt;Open in Browser&lt;/strong&gt; is still there if you prefer a tab.&lt;/p&gt;
+&lt;p&gt;When the app started the dashboard for its window, it stops it again once you quit and no page of it is open. A &lt;code&gt;doz ui&lt;/code&gt; you started yourself is never stopped.&lt;/p&gt;
+&lt;h2 id="in-the-dock-while-its-open"&gt;In the Dock while it&amp;#x27;s open&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.10#in-the-dock-while-its-open" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.10/4-dock.jpg" alt="The Dock with the Dozable icon running beside Terminal, under the dashboard window" width="1600" height="335" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;While the window is open, Dozable has its own icon in the Dock and the app switcher; close the window and it goes back to being a menu bar item. The app opens at login after you install it (untick &lt;strong&gt;Open Menu at Login&lt;/strong&gt; if you&amp;#x27;d rather not), and runs one copy at a time.&lt;/p&gt;
+&lt;h2 id="it-tells-you-when-something-needs-you"&gt;It tells you when something needs you&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.10#it-tells-you-when-something-needs-you" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Agents you keep running now come back by themselves after a crash, a lost login or a restart, on the same conversation. When one can&amp;#x27;t — it stopped restarting, its account needs you, or Claude Code is asking a question only you can answer — the menu shows a row that opens it, and the agent&amp;#x27;s workspace room shows it too, where its manager reads it.&lt;/p&gt;
+&lt;h2 id="also-in-06010"&gt;Also in 0.60.10&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.10#also-in-06010" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Services and schedules:&lt;/strong&gt; &lt;code&gt;doz service&lt;/code&gt; keeps a long-running program up for a workspace or for your Mac, and &lt;code&gt;doz schedule&lt;/code&gt; sends an agent a prompt on a timer, with quiet hours in your time zone.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Managers look after their helpers:&lt;/strong&gt; a workspace&amp;#x27;s manager sees each helper&amp;#x27;s problems in the room and can restart it or find its conversation again.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then open the menu. &lt;a href="https://dozable.com/docs/the-menu-bar-app"&gt;The menu bar app&lt;/a&gt; in the manual has the details.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Dozable 0.60 - workspaces for your agent teamwork</title>
     <id>https://dozersandbox.com/blog/doz-v0.60</id>
