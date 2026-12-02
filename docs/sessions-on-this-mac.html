@@ -72,6 +72,12 @@
 </ol>
 <h2>Where agents run</h2><ol>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a></li>
+<li><a href="keep-an-agent-running">Keep an agent running</a></li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a></li>
+<li><a href="services">Services</a></li>
+<li><a href="schedules">Schedules</a></li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a></li>
+<li><a href="workspace-groups">Workspace groups</a></li>
 <li><a href="sessions-on-this-mac" aria-current="page">Sessions on this Mac</a></li>
 <li><a href="permissions-and-network">What the agent can do</a></li>
 <li><a href="security-model">Security model</a></li>
@@ -199,6 +205,7 @@
 <tbody>
 <tr><td><strong>Plain agent</strong></td><td>an agent on one folder: its own temp and caches, your Keychain closed, the network through the proxy</td><td><code>doz run @mac -d --session agent --folder ~/src/app -- claude</code></td></tr><tr><td><strong>Web / Node development</strong></td><td>the same, and the ports of your dev server — it may listen on them, and your browser and tests reach them</td><td><code>doz run @mac -d --local-port 3000 --folder ~/src/site -- claude</code></td></tr><tr><td><strong>Swift / Xcode development</strong></td><td>builds into the session&#x27;s own DerivedData; optionally <strong>Run in the Simulator</strong> (<code>--simulator</code>) and <strong>Sign with my Apple identity</strong> (<code>--keychain</code>)</td><td><code>doz run @mac -d --xcode --folder ~/src/MyApp -- claude</code></td></tr><tr><td><strong>Signing &amp; notarisation</strong></td><td>no fence: Apple&#x27;s signing and notary tools need your Keychain and their own networking</td><td><code>doz run @mac -d --unfenced --folder ~/src/MyApp -- zsh -l</code></td></tr><tr><td><strong>Unfenced</strong></td><td>no isolation at all — your files, Keychain and network, as if you typed it yourself</td><td><code>doz run @mac --unfenced --session shell</code></td></tr>
 </tbody></table></div>
+<p>A Claude Code conversation you already run in a terminal moves in with <code>doz agent new NAME --from claude:ID --no-fence</code> (<a href="continue-an-agent-you-already-run">Continue an agent you already run</a>).</p>
 <p>More you can do with the command line (cards may come later): <code>--write DIR</code> for a second repository, <code>--ssh-agent</code> for git over ssh with your keys, <code>--permissions locked</code> for a research session that reaches only its AI model.</p>
 <h2 id="starting-one">Starting one<a class="anchor" href="#starting-one" aria-label="Link to this section">#</a></h2>
 <figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>cd ~/src/my-app
@@ -230,6 +237,9 @@ doz run @mac --dry-run -- claude                   <span class="c"># what it wou
 <li><strong><code>etc</code></strong> — what Dozable writes for it and it may only read: its git settings (your name, email and ignore file, taken from yours; nothing else of your git config), the certificate the proxy uses, its shell&#x27;s start-up file.</li>
 <li><strong><code>ssh/known_hosts</code></strong> — a copy of yours, made again at every start; host keys it learns stay here.</li>
 </ul>
+<p>It also has a short <strong>runtime folder</strong> of its own in your temporary folder (<code>dc-…</code>, its <code>XDG_RUNTIME_DIR</code>), emptied at every start and removed when the session is forgotten. Claude Code makes its messaging socket there, and that one folder is the only place a fenced program may listen on a socket of its own: it is how a room&#x27;s messages reach a fenced Claude Code agent (<a href="chat#claude-code-sessions-on-this-mac">Chat</a>).</p>
+<p><strong>A fenced Claude Code agent sends only what its work needs.</strong> It is started with Claude Code&#x27;s own switch <code>CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1</code>: no error reports, no feature flags, no plugin downloads in the background. Not when its command asks for Remote Control (<code>--remote-control</code>), which needs that traffic. Remote Control or not, it is also started with <code>CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1</code>, so it does not fetch Claude Code&#x27;s plugin marketplace from GitHub into its own new folder at each start (GitHub itself stays reachable for the work). The same holds for Claude Code in a sandbox whose network goes through Dozable.</p>
+<p><strong>A locked login keychain is said as such.</strong> When an agent&#x27;s requests fail because Dozable cannot read this Mac&#x27;s Claude login while the login keychain is locked, its error, its Needs you and its room&#x27;s notice say &quot;the login keychain is locked: open Keychain Access and unlock it, or log out and in&quot; — not that its login has expired.</p>
 <p>Your own temporary folder, <code>/tmp</code>, <code>~/Library/Caches</code> and <code>~/Library/Developer</code> are not writable from inside — the exceptions are the few folders Apple&#x27;s build tools insist on making in your temporary folder whatever they are told (<code>swift build</code> and <code>xcodebuild</code> fail without them).</p>
 <p><strong>Git, guarded.</strong> Inside its folder a fenced program can commit, branch, fetch and push, but it cannot write a git hook, rename a <code>.git</code> folder away, create one at the top, or point a repository&#x27;s settings anywhere that would run something the next time <em>you</em> use git there. Git settings it may add are the everyday ones (branches, remotes, <code>push -u</code>, LFS, submodules); anything else — <code>core.hooksPath</code>, <code>core.fsmonitor</code>, a pager, an <code>insteadOf</code>, an unknown key — and <strong>the session is stopped at once</strong>, the change taken out and kept aside:</p>
 <figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>doz sessions @mac                       <span class="c"># says: agent is STOPPED: a git config change …</span>
@@ -364,7 +374,9 @@ doz sessions wait @mac agent --until idle,done,blocked,error --timeout 90   <spa
 <li><strong>A restart that fails says why.</strong> When the program dies at once (within two seconds), <code>doz sessions restart</code> fails with &quot;exited at once (exit N)&quot; and the program&#x27;s own last lines, and <code>doz sessions screen @mac NAME</code> shows that run&#x27;s screen — never an older one.</li>
 <li><strong>A program that ended keeps its last screen.</strong> <code>doz sessions screen @mac NAME</code> of an ended session shows what it left on its screen, and says &quot;ended (exit N)&quot; — until you end (forget) or restart it.</li>
 <li><strong>A restart keeps the session&#x27;s mode.</strong> A fenced session restarts fenced, with the same grants and its folder made again; one opened unfenced — every session opened before fenced became the default included — restarts unfenced.</li>
+<li><strong>An upgrade keeps fenced sessions talking.</strong> A fenced session reaches the chat client (<code>dozchat</code>) and Dozable&#x27;s git and ssh helper through the path of the installed <code>doz</code> that an upgrade keeps (for Homebrew, the formula&#x27;s <code>opt</code> folder), and when the daemon starts after an upgrade it points every running fenced session at the new version, without restarting it. A session started by a version before this one reaches the new chat client at once; its git over ssh needs one restart of the session.</li>
 <li><code>doz sessions end @mac NAME</code> ends a program (hang-up, then terminate, then kill; fenced, every process of its fence, even ones that detached). Ending one that has already ended or is gone forgets it.</li>
+<li><strong>A kept agent comes back by itself.</strong> <code>doz run @mac --keep</code> (or <code>doz sessions keep @mac NAME</code>) has Dozable restart the program whenever it exits or dies, never when it is quiet: <a href="keep-an-agent-running">Keep an agent running</a>.</li>
 </ul>
 <h2 id="upgrading-from-a-version-without-the-fence">Upgrading from a version without the fence<a class="anchor" href="#upgrading-from-a-version-without-the-fence" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -382,7 +394,7 @@ doz sessions wait @mac agent --until idle,done,blocked,error --timeout 90   <spa
 <li class="prev"><a href="bundling-doz-in-an-app" rel="prev"><small>&larr; Previous</small><b>Bundling doz in an app</b></a></li>
 <li class="next"><a href="the-menu-bar-app" rel="next"><small>Next &rarr;</small><b>The menu bar app</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/34-sessions-on-this-mac.md">Edit this page on GitHub</a> &middot; Chapter 34 of 44</p>
+<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/34-sessions-on-this-mac.md">Edit this page on GitHub</a> &middot; Chapter 34 of 50</p>
 <!--email_on-->
 </article>
 <nav class="toc" aria-label="On this page">

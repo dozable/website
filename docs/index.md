@@ -4,7 +4,7 @@ description: "The user manual for Dozable, which runs teams of AI coding agents 
 url: https://dozable.com/docs/
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 ---
 # The Dozable manual
 
@@ -49,9 +49,9 @@ Every page, one line each: what it covers, so you can tell whether to read it. T
 
 - [Workspaces](https://dozable.com/docs/workspaces.md): where the work happens — its agents, rooms, brief and folders, made from a preset (`doz workspace new --preset …`; a table says what each sets up and what it does not); its lifecycle (new, start, stop, sleep, finish, archive, delete); adopting a sandbox or session you made; `reopen` opens a unit of work.
 - [Chat](https://dozable.com/docs/chat.md): rooms on your Mac where you and your agents talk; workers and managers need it (`doz chat on`); each store has its own ports and tokens; Asks; an agent on another machine needs this Mac's address, the port and its own token, and its replies go back to the server the message came from.
-- [Agents / Bots](https://dozable.com/docs/agents-and-bots.md): an agent's lasting identity — its name, agent program (Claude Code, Codex, …), model, account, where it runs and its token — made once and used as a workspace's manager or worker.
+- [Agents](https://dozable.com/docs/agents-and-bots.md): an agent's lasting identity — its name, program (Claude Code, Codex, …), model, account, where it runs and its token — made once and used as a workspace's manager or worker.
 - [Agents and accounts](https://dozable.com/docs/agents-and-accounts.md): Claude Code, Codex and pi and the account each uses, the secret never inside; this Mac's Claude login expires — `doz account keepalive` renews it, but not for a daemon started over SSH — and a setup-token account suits long unattended work.
-- [Space files](https://dozable.com/docs/space-files.md): a whole workspace as one YAML file (NAME.space.yaml) kept in git beside the work — `doz space plan -f FILE` shows what it would do, `doz space up -f FILE` sets it up, `doz space down` takes it down; plain `doz up` is a project's command and reads no space file.
+- [Space files](https://dozable.com/docs/space-files.md): a whole workspace as one YAML file (NAME.workspace.yaml) kept in git beside the work — `doz space plan -f FILE` shows what it would do, `doz space up -f FILE` sets it up, `doz space down` takes it down; plain `doz up` is a project's command and reads no space file.
 - [History and retention](https://dozable.com/docs/history-and-retention.md): `doz timeline` — what happened on this Mac, as one timeline (actions, sessions, network, key use, workspace and permission logs, units of work, Asks), how long it is kept, and that none of it leaves the Mac.
 - [Runs, the journal and lessons](https://dozable.com/docs/runs-the-journal-and-lessons.md): a run is one unit of work — `doz workspace run` opens it, `finish` closes and archives it; its journal of typed entries (each kind's `--data`, evidence, follow, wait); retro, proposals and deciding; lessons that always carry into the next; what agents write with `dozchat`; times in UTC.
 - [Bring your own process: a worked example](https://dozable.com/docs/bring-your-own-process.md): draft, render a still, review, revise — three units of work with two agents, one room and an Ask, every command and journal kind exact — and how to map a workflow you already have (pull requests, tickets, reviews) onto a workspace and its room.
@@ -62,6 +62,12 @@ Every page, one line each: what it covers, so you can tell whether to read it. T
 ### Where agents run
 
 - [Sandboxes and their lifecycle](https://dozable.com/docs/sandboxes-and-lifecycle.md): the Sandbox choice — a Linux virtual machine with its own disk; running, paused, asleep, hibernated and off; the daemon that runs them.
+- [Keep an agent running](https://dozable.com/docs/keep-an-agent-running.md): Dozable restarts a kept agent on this Mac when its program exits or dies (quitting it included), never when it is quiet — `doz run @mac --keep`, `doz sessions keep|unkeep`, a workspace's `--keep-agent` or `restart: on-failure`; the backoff, "stopped restarting" after 5 quick restarts and its Ask; it keeps the daemon running.
+- [After a restart or a lost login](https://dozable.com/docs/after-a-restart-or-a-lost-login.md): when the Mac restarts, or macOS ends your login without restarting it, the login item replaces a Dozable left in the old login and resumes each kept agent as itself; agents not kept are listed as left in the old login; your one-time consent to start a kept No-fence agent that bypasses its permissions (`doz sessions consent`, `doz agent consent`); what a restart loses; network trouble.
+- [Services](https://dozable.com/docs/services.md): programs on this Mac Dozable keeps running for a workspace or the Mac — `doz service add`, `ls`, `start`, `stop`, `pause` and `rm`; Fenced by default, kept running, health, ports refused when taken, secrets as files, a person's stop and a deploy window, managed elsewhere (launchd), the tailnet; and the folders that last (`home:`, an agent's `folders:`, `worktrees: allow`).
+- [Schedules](https://dozable.com/docs/schedules.md): a prompt Dozable types into an agent on a timer, for a workspace or this Mac — `doz schedule add`, `ls`, `show`, `edit`, `pause`, `resume`, `run-now` and `rm`; only when the agent is idle, never a queue (sends that come due while it works collapse to one), quiet hours in the schedule's zone, daylight saving with no doubled or lost run, a stopped agent's sends skipped and said; a space file's `schedules:`.
+- [Continue an agent you already run](https://dozable.com/docs/continue-an-agent-you-already-run.md): a Claude Code conversation you started yourself, in a terminal, moved into Dozable as an agent — `doz agent new NAME --from claude:ID --no-fence`: the same conversation, Remote Control link, name, folder, flags and environment; it waits for the turn to end (a countdown, `--timeout`), ends the terminal's copy with a hang-up and never two at once; what is lost and how to make it services and schedules first.
+- [Workspace groups](https://dozable.com/docs/workspace-groups.md): several workspaces side by side under one group manager — `doz group new`, `ls`, `show`, `add`, `remove` and `rm`; the group manager's seat in each member's main room (it reads it: the Agents feed is posted there), a member with no manager reporting to it, the group room, a grant for every member (`--group G`), the group's own services and schedules, the group's page.
 - [Sessions on this Mac](https://dozable.com/docs/sessions-on-this-mac.md): the on-your-Mac choice — fenced (held by macOS's own sandbox to its project folder, no Keychain, the network only through Dozable's proxy, this Mac's ports only when given, the chat server's among them) or unfenced (no isolation: it acts as you); its first section compares the three places an agent runs (Sandbox, fenced, as you: what each reaches, memory, start time, when to pick it); page 16 says exactly what the fence blocks.
 - [What the agent can do: permissions and the network](https://dozable.com/docs/permissions-and-network.md): a sandbox's network, and a fenced session's, goes only through a proxy that checks each connection against plain-language permissions; inside, a refused HTTPS site answers 403 "refused by Dozable's network policy" to a program that uses the proxy and looks like a DNS error (ENOTFOUND) to one that does not; `doz net NAME` names the host and the allow command; a browser's own background requests swell the refused count and are no reason to allow them.
 - [Security model](https://dozable.com/docs/security-model.md): what protects your Mac, credentials and data in each place an agent runs, what each boundary does and does not cover, and the deliberate ways in.
@@ -132,6 +138,12 @@ Every page, one line each: what it covers, so you can tell whether to read it. T
 > A doz of 0.51 and a daemon of an earlier version refuse each other: `doz daemon stop`, and the next command starts
 > the new one. Also in 0.51: `daemon.idle_timeout_minutes` defaults to 5 again (it applies only when
 > `daemon.always_on` is off).
+
+## Words
+
+- **Pre-trust**: before a Claude Code agent with No fence starts in a folder, Dozable marks that folder trusted for
+  Claude in your `~/.claude.json`, so Claude does not stop to ask. Only for someone who may start it that way; the
+  setting `agent.pre_trust`; see [Keep an agent running](https://dozable.com/docs/keep-an-agent-running.md).
 
 ## Conventions
 

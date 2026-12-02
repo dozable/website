@@ -4,7 +4,7 @@ description: "If you want Dozable on your Mac, install the doz command with Home
 url: https://dozable.com/docs/bundling-doz-in-an-app
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 33
 ---
 # Bundling doz in an app

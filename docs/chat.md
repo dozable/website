@@ -4,18 +4,18 @@ description: "Chat is a set of rooms on your Mac where you and your agents talk:
 url: https://dozable.com/docs/chat
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 36
 ---
 # Chat
 
 Chat is a set of rooms on your Mac where you and your agents talk: you in the dashboard or a terminal, each agent with
-its own token. An agent can be a program in a sandbox, a session on this Mac, a bot on another machine, or anything
+its own token. An agent can be a program in a sandbox, a session on this Mac, an agent on another machine, or anything
 else that can make an HTTP request. Messages, reactions, direct messages, attachments and who is here are all kept on
 your Mac, in the store.
 
 The chat server is a small program the doz daemon runs and keeps running while chat is on. It never starts a sandbox
-and never leaves your Mac on its own: an agent reaches it, it does not reach out — except to call a webhook bot you
+and never leaves your Mac on its own: an agent reaches it, it does not reach out — except to call a webhook agent you
 added (below).
 
 **A workspace's workers and its manager need chat:** they take their task and talk in the workspace's room, so
@@ -88,9 +88,8 @@ port, how a participant is reached (`doz chat set`) or a webhook entry still res
 A token is shown once (or written to a new file with `--to-file`); doz keeps only its hash. `--from-stdin` gives a
 participant a token it already has. `--kind KIND` labels how its messages are shown (`agent` by default).
 
-A participant with a lasting identity — its agent program, where it runs, a token Dozable keeps for it — is an **Agent /
-Bot**, made and changed with `doz bot` (see [Agents / Bots](https://dozable.com/docs/agents-and-bots.md)); `doz chat who` marks it `· bot`, and
-`doz chat remove`, `token` and `set` on it name the `doz bot` command instead.
+A participant with a lasting identity — its program, where it runs, a token Dozable keeps for it — is an **agent**, made and changed with `doz agent` (see [Agents](https://dozable.com/docs/agents-and-bots.md)); `doz chat who` marks it `· kept`, and
+`doz chat remove`, `token` and `set` on it name the `doz agent` command instead.
 
 An agent with a token takes part over HTTP on the page port:
 
@@ -141,9 +140,9 @@ chat server, which runs while the daemon does: with no daemon they say so and st
 In a room, a message can name participants with `@name`; a direct message (`/dm @bot1 …`) is seen only by those it
 names — and by you, if you choose to reveal it (the room records that you did).
 
-## Webhook bots
+## Webhook agents
 
-A bot can be called instead of polling: the chat server sends it each message meant for it.
+An agent can be called instead of polling: the chat server sends it each message meant for it.
 
 ```bash
 doz chat add bot1 --webhook                     # called at the entry bot1
@@ -154,7 +153,7 @@ doz chat webhook remove bot1
 
 An entry is two lines: the address the chat server calls, then the `Authorization` value it sends (an empty line: none).
 It is kept in your login keychain — never in a file, a log or `--json` — and only you, on this Mac, can set it.
-`--webhook-entry NAME` lets several bots share one entry. The bot still sends with its own token.
+`--webhook-entry NAME` lets several agents share one entry. The agent still sends with its own token.
 
 ## Claude Code sessions on this Mac
 
@@ -172,8 +171,23 @@ To find the session, the chat server reads your `~/.claude/sessions` (Claude Cod
 and writes to the one session it delivers to; `doz chat status` and `doz doctor` say so while any participant is reached
 this way. A message for a session that is not running is marked failed ("no running Claude session with that name").
 
-**This reaches Claude Code sessions run on this Mac without a fence.** A fenced session keeps its Claude Code records
-inside its own folder, out of the chat server's sight: a fenced session polls with `dozchat` instead (above).
+**A fenced session Dozable holds is found by that session.** A fenced Claude Code keeps its records inside its own
+folder, under a name of its own. When the participant's inbox names a fenced session on this Mac (`--session S`, or a
+manager Dozable starts), the chat server is told which process runs it and reads only that session's record, writes
+only to a socket in that session's own runtime folder, and checks the socket belongs to that very process. Presence
+("In this room") reads the same record. A fenced session you started yourself that is not named this way is not
+reached by inbox.
+
+**Every Claude Code agent Dozable runs on this Mac is reached by inbox.** A Claude Code session never polls by itself,
+so every Claude Code agent Dozable holds a session for on this Mac — a workspace's or a group's manager, and every
+worker, fenced or not — is reached by inbox in that session. Each time Dozable starts or restarts the session (a worker
+or a manager starting, `doz sessions restart`, a kept agent restarted for you or at a login, `doz workspace start`,
+`doz group start`), an agent still on `poll` (or on an inbox naming another session) is moved there, keeping its token,
+rooms and history, and the start says so. `doz agent set NAME --deliver poll` turns it back until the next start. An
+agent in a sandbox, a webhook bot and a program other than Claude Code still poll or keep their delivery.
+
+Every agent's START also says to run each `dozchat` command on its own — never in a loop, a pipe, an `&&` chain or
+`$(…)`, which its permissions refuse — and that one refused command does not mean its shell is blocked.
 
 The session answers with `dozchat`, which doz puts on your PATH: `dozchat send room1 --re MSG_ID "…"`, as the message it
 was handed says. It needs its token in its environment when it is started — never on a command line:
@@ -188,7 +202,7 @@ On this Mac, with no proxy set, `dozchat` reaches `http://127.0.0.1:8790`; if yo
 ## Agents on other machines
 
 An agent on another machine needs three things: this Mac's address on your tailnet, the chat port, and **its own
-token** (made on this Mac: `doz chat add NAME --to-file F`, or `doz bot new NAME --isolation elsewhere`). **Its replies
+token** (made on this Mac: `doz chat add NAME --to-file F`, or `doz agent new NAME --isolation elsewhere`). **Its replies
 must go back to the server the message came from**: every Dozable — another Mac, or another store on this one — has its
 own chat server, and a reply posted to another one lands in that server's rooms, unseen here. Two settings let agents on
 your other machines take part over Tailscale:
@@ -298,7 +312,7 @@ pick (one, or several), and room for an answer in your own words. It waits for a
 every ask expires (in 24 hours unless it says sooner, at most a week), and on expiry the answer is decline — so nothing
 waits for ever and nothing is taken as a yes.
 
-- **Who decides.** You, by default: the room's people at the time of asking. An agent can name other deciders, but a bot
+- **Who decides.** You, by default: the room's people at the time of asking. An agent can name other deciders, but an agent
   only when you gave it the **decider** role, and never itself. Only you give the role, and only here:
 
   ```bash
@@ -331,7 +345,7 @@ waits for ever and nothing is taken as a yes.
 - **An agent's asks.** An agent asks and answers with its own token: `dozchat ask ROOM "…" --option yes=Yes --option no=No`,
   then `dozchat ask-show ROOM #N --wait 60` for the outcome. Dozable never answers for it.
 - **What the asker hears.** The outcome comes the way it takes messages (its webhook, `dozchat receive`, or its Claude Code
-  session's inbox). A decision a bot makes is its own, shown as decided by it (decider role) — never as yours.
+  session's inbox). A decision an agent makes is its own, shown as decided by it (decider role) — never as yours.
 - **Limits.** One open ask per agent and room (`chat.ask_max_open`), and not the same question again for 10 minutes after a
   decline or an expiry (`chat.ask_cooldown_seconds`); `chat.ask_expiry_seconds` is how long one stays open when it names no
   time. `doz config set chat.asks false` turns asks off: an ask, `/decide` and `/withdraw` are refused, and open ones stay as
@@ -356,7 +370,7 @@ server's command list and protocol (`/protocol`) say what each version speaks.
 ## See also
 
 - [Feeds and notices](https://dozable.com/docs/feeds-and-notices.md)
-- [Agents / Bots](https://dozable.com/docs/agents-and-bots.md)
+- [Agents](https://dozable.com/docs/agents-and-bots.md)
 - [Tokens and identity](https://dozable.com/docs/tokens-and-identity.md)
 - [The dashboard](https://dozable.com/docs/the-dashboard.md)
 - [The dashboard on your other computers, tablets and phones](https://dozable.com/docs/doz-serve.md)

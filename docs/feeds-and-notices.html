@@ -72,6 +72,12 @@
 </ol>
 <h2>Where agents run</h2><ol>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a></li>
+<li><a href="keep-an-agent-running">Keep an agent running</a></li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a></li>
+<li><a href="services">Services</a></li>
+<li><a href="schedules">Schedules</a></li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a></li>
+<li><a href="workspace-groups">Workspace groups</a></li>
 <li><a href="sessions-on-this-mac">Sessions on this Mac</a></li>
 <li><a href="permissions-and-network">What the agent can do</a></li>
 <li><a href="security-model">Security model</a></li>
@@ -149,10 +155,10 @@
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table: What posts where"><table>
 <thead><tr><th scope="col">Feed</th><th scope="col">What it posts</th><th scope="col">Where it goes, by default</th></tr></thead>
 <tbody>
-<tr><td><code>journal</code></td><td>an entry&#x27;s <strong>outcome</strong>, and a <strong>review that is not met</strong> (<code>met: no</code> or <code>partly</code>), &quot;from NAME&#x27;s journal&quot; — never working notes or any other kind</td><td>the workspace&#x27;s room</td></tr><tr><td><code>accounts</code></td><td>this Mac&#x27;s Claude login expired (a warning), or Claude Code signed out (critical)</td><td>the manager, as a direct message</td></tr><tr><td><code>network</code></td><td>the network refused one agent&#x27;s connections to the same host 3 times in 10 minutes</td><td>the manager</td></tr><tr><td><code>health</code></td><td>an agent&#x27;s program on this Mac exited with an error</td><td>the manager</td></tr><tr><td><code>resources</code></td><td>the disk Dozable keeps its store on has less than 10 GiB free (a warning), or less than 2 GiB (critical)</td><td>the manager</td></tr>
+<tr><td><code>journal</code></td><td>an entry&#x27;s <strong>outcome</strong>, and a <strong>review that is not met</strong> (<code>met: no</code> or <code>partly</code>), &quot;from NAME&#x27;s journal&quot; — never working notes or any other kind</td><td>the workspace&#x27;s room</td></tr><tr><td><code>accounts</code></td><td>this Mac&#x27;s Claude login expired (a warning), or Claude Code signed out (critical)</td><td>the manager, as a direct message</td></tr><tr><td><code>network</code></td><td>the network refused one agent&#x27;s connections to the same host 3 times in 10 minutes — never a Claude Code agent&#x27;s own error-reporting and feature-flag hosts (<code>http-intake.logs.us5.datadoghq.com</code>, <code>browser-intake-us5-datadoghq.com</code>, <code>statsig.anthropic.com</code>), which are only a line in the daemon&#x27;s log</td><td>the manager</td></tr><tr><td><code>health</code></td><td>an agent&#x27;s program on this Mac exited with an error (a kept one&#x27;s says &quot;restarting in N s&quot;), or a kept agent stopped restarting (<a href="keep-an-agent-running">Keep an agent running</a>)</td><td>the manager</td></tr><tr><td><code>resources</code></td><td>the disk Dozable keeps its store on has less than 10 GiB free (a warning), or less than 2 GiB (critical)</td><td>the manager</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>The manager</strong> is the one identity that holds the manager role in the workspace: its manager agent, or an Agent / Bot you gave the role (<code>doz grant BOT manager --in W</code>). With <strong>no manager, or more than one</strong>, notices for the manager go to <strong>you</strong> instead, and the routes say why (<code>fallback</code>).</li>
+<li><strong>The manager</strong> is the one identity that holds the manager role in the workspace: its manager agent, or an agent you gave the role (<code>doz grant AGENT manager --in W</code>). With <strong>no manager, or more than one</strong>, notices for the manager go to <strong>you</strong> instead, and the routes say why (<code>fallback</code>).</li>
 <li><strong>A critical notice</strong> also goes to your <strong>Needs you</strong> (the workspace&#x27;s Home tab), for a day; and when it is for an agent, into its session while it is idle (below). A journal entry is never critical.</li>
 <li><strong>A direct message</strong> to the manager names you too: you see every notice, the room&#x27;s and the direct ones.</li>
 <li><strong>The same notice</strong> (its <code>dedupe</code>) inside its window — 10 minutes — is posted <strong>once</strong>; a repeat is not posted at all (a notice is never edited in place). <strong>A feed posts at most 5 notices a minute</strong>; the next one it posts says how many were held back.</li>
@@ -208,8 +214,9 @@ doz workspace feeds my-app --emit disk.low --severity critical --action-command 
 </div>
 <ul class="pager">
 <li class="prev"><a href="tokens-and-identity" rel="prev"><small>&larr; Previous</small><b>Tokens and identity</b></a></li>
+<li class="next"><a href="keep-an-agent-running" rel="next"><small>Next &rarr;</small><b>Keep an agent running</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/44-feeds-and-notices.md">Edit this page on GitHub</a> &middot; Chapter 44 of 44</p>
+<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/44-feeds-and-notices.md">Edit this page on GitHub</a> &middot; Chapter 44 of 50</p>
 <!--email_on-->
 </article>
 <nav class="toc" aria-label="On this page">

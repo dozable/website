@@ -4,7 +4,7 @@ description: "Beside the coding agents, Dozable runs AI tools that are not codin
 url: https://dozable.com/docs/ai-tools
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 28
 ---
 # Other AI tools

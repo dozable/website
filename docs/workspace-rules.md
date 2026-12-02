@@ -4,7 +4,7 @@ description: "A sandbox's /workspace is your Mac folder, live. Often you want th
 url: https://dozable.com/docs/workspace-rules
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 20
 ---
 # Folder rules: `.dozignore` and `.dozreadonly`

@@ -72,6 +72,12 @@
 </ol>
 <h2>Where agents run</h2><ol>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a></li>
+<li><a href="keep-an-agent-running">Keep an agent running</a></li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a></li>
+<li><a href="services">Services</a></li>
+<li><a href="schedules">Schedules</a></li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a></li>
+<li><a href="workspace-groups">Workspace groups</a></li>
 <li><a href="sessions-on-this-mac">Sessions on this Mac</a></li>
 <li><a href="permissions-and-network">What the agent can do</a></li>
 <li><a href="security-model">Security model</a></li>
@@ -216,7 +222,7 @@ doz daemon restart</code></pre></figure>
 <figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz daemon login-item           <span class="c"># is it there, loaded, switched off?</span>
 doz daemon login-item on        <span class="c"># add it (daemon.login_item = on)</span>
 doz daemon login-item off       <span class="c"># remove it (daemon.login_item = off)</span></code></pre></figure>
-<p><code>doz daemon stop</code> keeps the daemon stopped until a doz command or your next login (the 15-minute look starts nothing meanwhile). <code>doz config set daemon.always_on off</code> removes the login item too: with nothing kept running there is nothing to start at login. A new install&#x27;s <code>doz onboard</code> asks &quot;Start Dozable when you log in?&quot; (<code>--start-at-login on|off</code> answers it). Over ssh, a command that needs the daemon starts it in your desktop session through the login item, and <code>doz daemon restart</code> never replaces a daemon started from your desktop with one that could not read the Keychain.</p>
+<p><code>doz daemon stop</code> keeps the daemon stopped until a doz command or your next login (the 15-minute look starts nothing meanwhile). <code>doz config set daemon.always_on off</code> removes the login item too: with nothing kept running there is nothing to start at login. A new install&#x27;s <code>doz onboard</code> asks &quot;Start Dozable when you log in?&quot; (<code>--start-at-login on|off</code> answers it). Over ssh, a command that needs the daemon — the first one after an upgrade included — starts it in your desktop session through the login item (loading the item there first when it is written but not loaded), and <code>doz daemon restart</code> never replaces a daemon started from your desktop with one that could not read the Keychain.</p>
 <h3 id="the-menu-bar-app">The menu bar app<a class="anchor" href="#the-menu-bar-app" aria-label="Link to this section">#</a></h3>
 <p>doz comes with a small menu bar app, Dozable.app: the daemon&#x27;s state at a glance, Start, Stop and Restart, and Open Dashboard. Nothing is added to your Mac until you ask for it:</p>
 <figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz app install          <span class="c"># puts Dozable.app in /Applications (or ~/Applications), then open it from Finder</span>
@@ -291,7 +297,7 @@ doz nuke             <span class="c"># remove it all (asks first)</span></code><
 <li class="prev"><a href="getting-started" rel="prev"><small>&larr; Previous</small><b>Getting started</b></a></li>
 <li class="next"><a href="setting-up" rel="next"><small>Next &rarr;</small><b>Setting up this Mac</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/02-install-upgrade-uninstall.md">Edit this page on GitHub</a> &middot; Chapter 2 of 44</p>
+<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/02-install-upgrade-uninstall.md">Edit this page on GitHub</a> &middot; Chapter 2 of 50</p>
 <!--email_on-->
 </article>
 <nav class="toc" aria-label="On this page">

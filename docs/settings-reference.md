@@ -4,7 +4,7 @@ description: "This Mac's settings are in one file, ~/.config/doz/doz.toml (under
 url: https://dozable.com/docs/settings-reference
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 15
 ---
 # Settings reference
@@ -177,7 +177,14 @@ This table is generated from `doz config show` and checked against it on every b
 | `mac.open_url` | `on` | on \| off | next session | `doz run @mac --open-url` | A fenced session may open web pages in your browser, each announced (on, off). |
 | `mac.open_files` | `on` | on \| off | next session | `doz run @mac --open-files` | A fenced session may open documents of its folder in your apps, each announced (on, off). |
 | `mac.clipboard` | `write` | write \| off | next session | `doz run @mac --clipboard` | A fenced session may put text on your clipboard, never read it; each copy announced (write, off). |
+| `mac.remote_control` | `reconnect` | reconnect \| off | at once | — | When a Claude Code agent on this Mac started with Remote Control shows it is off or disconnected, Dozable types /remote-control into it once it is idle (an empty prompt and nothing running), each time said: once after a restart, and at most once in 10 minutes and 3 times an hour for a dropped one (reconnect, off). Never while it works or holds unsent input. |
 | `mac.fence_loopback_listen` | `off` | off \| on | next session | — | Whether a fenced session on this Mac may listen on ANY port (a dev server, a test server on a free port), not only its --local-port ones (on, off). macOS's sandbox cannot keep such a server to this Mac's loopback: one that listens on every address is reachable from your network too (your firewall decides). The program still cannot connect to its own server from inside (its only way out is Dozable's proxy) — use --local-port N for that. From the next session (or restart). |
+
+### `[trust]`
+
+| key | default | values | applies | overridden by | what it does |
+|---|---|---|---|---|---|
+| `trust.agents_act_as_you` | `true` | boolean | at once | — | Whether an agent that runs as you (No fence, on your own login) counts as you: it may keep agents running — No fence and bypassed ones included — and confirm on your behalf, each recorded as done for you (true). False: it counts as any other agent and keeps only Fenced agents. Only a person changes this. |
 
 ### `[network]`
 
@@ -257,7 +264,9 @@ This table is generated from `doz config show` and checked against it on every b
 | key | default | values | applies | overridden by | what it does |
 |---|---|---|---|---|---|
 | `agent.prompt` | `true` | boolean | next session | — | Tell the agent where it runs: a short facts block appended to its system prompt (the sandbox, its /workspace share, the network, credentials) and the doz skill, written at every session start. Your own template: agent-prompt.md beside this file. |
+| `agent.pre_trust` | `true` | boolean | next session | `$DOZ_AGENT_PRE_TRUST` | Pre-trust: before a Claude Code agent with No fence starts in a folder, mark that folder trusted for Claude in your ~/.claude.json (only that folder's trust, nothing else of the file), when whoever starts it may start it so — you, an agent that runs as you, or a trusted agent. Each is recorded in Done for you. Off: Dozable never writes ~/.claude.json; such an agent waits at Claude's question for you (or an answer: doz worker answer). Fenced agents and sandboxes are never asked. Applies at the next agent start. |
 | `agent.history` | `keep` | keep \| agent-default | next start or wake | — | Conversation history in sandboxes. keep: Dozable asks each agent to keep its conversations — an agent that deletes old ones by itself (Claude Code after 30 days) is told not to, by a key in its own settings file, set only where you have not set one. agent-default: each agent follows its own rule (Dozable takes back only a key that still holds its own value). A value you set in the agent's own settings file is always kept. Each agent's recipe can choose its own (Recipes), and so can a project (history: in doz_project.yaml) or one sandbox (doz config set --sandbox NAME history VALUE). Set once in each sandbox when it next starts or wakes; doz config show --agent ID shows what each value does in that agent. |
+| `agent.move_timeout` | `60` | integer 1–86400 | next command | `doz agent new --timeout` | How long doz agent new NAME --from VENDOR:ID waits, in seconds, for the program it moves into Dozable to finish its turn. A turn is never cut: when the time runs out the move is cancelled with nothing done. --timeout decides for one move. |
 
 ### `[updates]`
 

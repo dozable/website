@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Space files — Dozable docs</title>
-<meta name="description" content="A space file describes a workspace in one YAML file, NAME.space.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.">
+<meta name="description" content="A space file describes a workspace in one YAML file, NAME.workspace.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.">
 <link rel="canonical" href="https://dozable.com/docs/space-files">
 <link rel="alternate" type="text/markdown" href="https://dozable.com/docs/space-files.md">
 <meta name="theme-color" content="#ffffff">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Dozable">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Space files — Dozable docs">
-<meta property="og:description" content="A space file describes a workspace in one YAML file, NAME.space.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.">
+<meta property="og:description" content="A space file describes a workspace in one YAML file, NAME.workspace.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.">
 <meta property="og:url" content="https://dozable.com/docs/space-files">
 <meta property="og:image" content="https://dozable.com/og-image.png">
 <meta property="og:image:secure_url" content="https://dozable.com/og-image.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="The Dozable sleeping bulldozer, with the name and the line: Fast, resumable, secure Linux sandboxes for AI coding agents on your Mac.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Space files — Dozable docs">
-<meta name="twitter:description" content="A space file describes a workspace in one YAML file, NAME.space.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.">
+<meta name="twitter:description" content="A space file describes a workspace in one YAML file, NAME.workspace.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.">
 <meta name="twitter:image" content="https://dozable.com/og-image.png">
 <meta name="twitter:image:alt" content="The Dozable sleeping bulldozer, with the name and the line: Fast, resumable, secure Linux sandboxes for AI coding agents on your Mac.">
 <link rel="icon" type="image/png" href="../favicon.png">
@@ -72,6 +72,12 @@
 </ol>
 <h2>Where agents run</h2><ol>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a></li>
+<li><a href="keep-an-agent-running">Keep an agent running</a></li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a></li>
+<li><a href="services">Services</a></li>
+<li><a href="schedules">Schedules</a></li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a></li>
+<li><a href="workspace-groups">Workspace groups</a></li>
 <li><a href="sessions-on-this-mac">Sessions on this Mac</a></li>
 <li><a href="permissions-and-network">What the agent can do</a></li>
 <li><a href="security-model">Security model</a></li>
@@ -118,7 +124,7 @@
 <header class="chead">
 <p class="eyebrow">Chapter 39</p>
 <h1>Space files</h1>
-<p class="summary">A <strong>space file</strong> describes a workspace in one YAML file, <code>NAME.space.yaml</code>, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.</p>
+<p class="summary">A <strong>space file</strong> describes a workspace in one YAML file, <code>NAME.workspace.yaml</code>, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes.</p>
 </header>
 <details class="toc-m"><summary>On this page</summary>
 <ol>
@@ -127,6 +133,7 @@
 <li><a href="#what-is-read">What is read</a>
 <ol>
 <li><a href="#the-version-line-space31">The version line: space/3.1</a></li>
+<li><a href="#space32-who-owns-what-places-kept-agents-schedules">space/3.2: who owns what, places, kept agents, schedules</a></li>
 <li><a href="#dozables-other-keys-x-dozable">Dozable&#x27;s other keys: <code>x-dozable</code></a></li>
 <li><a href="#places-x-dozableplaces-and-where">Places: <code>x-dozable.places</code> and <code>where:</code></a></li>
 </ol></li>
@@ -144,7 +151,8 @@
 </details>
 <div class="prose">
 <!-- manual text -->
-<p>A <strong>space file</strong> describes a workspace in one YAML file, <code>NAME.space.yaml</code>, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes. Each thing in it is either <strong>owned</strong> — the space makes it — or <strong>external</strong>: it exists already and is only referenced (<code>external:</code>). The file asks; Dozable decides: it holds the workspace&#x27;s record (see <a href="workspaces">Workspaces</a>), and every rule the daemon keeps holds for a file too.</p>
+<p>A <strong>space file</strong> describes a workspace in one YAML file, <code>NAME.workspace.yaml</code>, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes. Each thing in it is either <strong>owned</strong> — the space makes it — or <strong>external</strong>: it exists already and is only referenced (<code>external:</code>). The file asks; Dozable decides: it holds the workspace&#x27;s record (see <a href="workspaces">Workspaces</a>), and every rule the daemon keeps holds for a file too.</p>
+<p>Dozable writes space files as <code>NAME.workspace.yaml</code>. A file called <code>NAME.space.yaml</code> — the name Dozable used before — is read just the same, and always will be; you never need to rename one. When both are in one folder for the same NAME, <code>NAME.workspace.yaml</code> is read and <code>NAME.space.yaml</code> is ignored, and Dozable says so with a warning. The line inside, <code>doz: space/3.1</code>, is the same either way.</p>
 <p>Dozable reads, checks and plans a space file, sets the workspace up from it and takes it down again. Exactly what applies one in this version:</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="Table: Space files"><table>
 <thead><tr><th scope="col">command</th><th scope="col">what it does with the file</th></tr></thead>
@@ -163,7 +171,7 @@ folders:
   scratch: {}                               # owned: made for each run, removed at down
 
 agents:
-  mira: { external: { bot: mira }, role: manager }
+  mira: { external: { agent: mira }, role: manager }
   writer:
     kind: claude-code
     isolation: fenced
@@ -177,15 +185,15 @@ chat:
 persist:
   team-chat: { room: launch-video }         # the room and its history carry over from one run to the next</code></pre></figure>
 <h2 id="looking-at-one">Looking at one<a class="anchor" href="#looking-at-one" aria-label="Link to this section">#</a></h2>
-<figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>doz space config launch-video.space.yaml     <span class="c"># the file merged with what it extends, each value with its file and line</span>
-doz space plan -f launch-video.space.yaml    <span class="c"># what up would do: every step, the summary, what down will do</span>
-doz space up -f launch-video.space.yaml --dry-run   <span class="c"># the same plan, as up shows it</span></code></pre></figure>
-<p><code>doz space</code> is <code>doz workspace</code> under a shorter name: <code>doz workspace plan -f FILE</code> and <code>doz workspace config FILE</code> are the same commands. Without <code>-f</code>, the one <code>*.space.yaml</code> in the current folder is used; with two or more there, name one. <code>--profile NAME</code> (repeatable) includes the things the file marks <code>profiles: [NAME]</code>.</p>
-<p>Looking never starts the daemon and changes nothing. With no daemon running, what only a running daemon knows — whether a session or a bot runs now, the chat server&#x27;s rooms — is marked &quot;not known&quot;, and nothing is refused for it.</p>
+<figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>doz space config launch-video.workspace.yaml     <span class="c"># the file merged with what it extends, each value with its file and line</span>
+doz space plan -f launch-video.workspace.yaml    <span class="c"># what up would do: every step, the summary, what down will do</span>
+doz space up -f launch-video.workspace.yaml --dry-run   <span class="c"># the same plan, as up shows it</span></code></pre></figure>
+<p><code>doz space</code> is <code>doz workspace</code> under a shorter name: <code>doz workspace plan -f FILE</code> and <code>doz workspace config FILE</code> are the same commands. Without <code>-f</code>, the one <code>*.workspace.yaml</code> (or <code>*.space.yaml</code>) in the current folder is used; with two or more there, name one. <code>--profile NAME</code> (repeatable) includes the things the file marks <code>profiles: [NAME]</code>.</p>
+<p>Looking never starts the daemon and changes nothing. With no daemon running, what only a running daemon knows — whether a session or an agent runs now, the chat server&#x27;s rooms — is marked &quot;not known&quot;, and nothing is refused for it.</p>
 <h2 id="what-is-read">What is read<a class="anchor" href="#what-is-read" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>The file</strong>, then each <strong>defaults file</strong> it <code>extends:</code> (a list is applied in order, each after the files it extends; a loop is an error naming the chain). A defaults file (<code>doz: space-defaults/3</code>, or <code>space-defaults/3.1</code>, which holds the same) holds only <code>persist</code>, <code>archive</code>, <code>approvals</code> and <code>agent_defaults</code>: never agents, rooms, sandboxes, services, folders, secrets or the owner, so inheriting never starts anything the space file did not write.</li>
-<li><strong><code>NAME.space.override.yaml</code></strong> beside the file, when there is one: good for paths that differ from Mac to Mac.</li>
+<li><strong><code>NAME.workspace.override.yaml</code></strong> beside the file, when there is one: good for paths that differ from Mac to Mac. (A <code>NAME.space.yaml</code> has its override as <code>NAME.space.override.yaml</code>: an override goes with the file of its own name.)</li>
 <li><strong><code>${VAR}</code></strong> in values, from the environment or the <code>.env</code> beside the file (<code>${VAR:-default}</code>; <code>$$</code> is a <code>$</code>). Never in keys and never under <code>secrets:</code>.</li>
 <li>Maps merge by key; lists replace; <code>null</code> removes an inherited value (<code>persist: { memory: null }</code>).</li>
 </ul>
@@ -209,14 +217,43 @@ agents:
 <li><strong><code>brief</code></strong> is a path, <code>{ text }</code> or <code>{ file }</code> — one of them — with optional <code>refs:</code>: files or folders the agents should read, or <code>http(s)://</code> addresses. A relative path is the space file&#x27;s folder&#x27;s (as the brief&#x27;s file is) and <code>~/…</code> is your home; <code>up</code> records each one as an absolute path (the plan shows them so), and refuses one that is not there.</li>
 <li><strong><code>about.title</code></strong> is the workspace&#x27;s title. A top-level <code>title:</code> still reads in a 3.1 file, with a note; both is an error.</li>
 <li><strong>The top-level <code>network</code></strong> is the workspace&#x27;s network: <code>up</code> records it as the workspace&#x27;s default, which every agent it starts gets — the manager, workers, and an agent in a place that declares no network of its own (below) — and the workspace&#x27;s Network card shows. <code>allow:</code> holds host names (no port). A file that says none is <code>locked</code>. A later <code>up</code> of a changed <code>network:</code> changes the workspace&#x27;s default (the plan names the change); an agent already running keeps the network it started with until it starts again.</li>
-<li>An agent&#x27;s own <code>network</code> outside a place, and <strong><code>restart</code></strong> (<code>no</code> or <code>on-failure</code>), are recorded and noted, not applied in this version.</li>
+<li><strong><code>restart: on-failure</code></strong> keeps an agent on this Mac running: Dozable restarts it when its program dies, never when it is quiet (<a href="keep-an-agent-running">Keep an agent running</a>); the held <code>x-dozable: { keep: {} }</code> says the same, and <code>restart: no</code> beside it is refused. An agent in a Sandbox&#x27;s <code>restart</code> is noted, not applied in this version. An agent&#x27;s own <code>network</code> outside a place is recorded and noted, not applied.</li>
 <li><strong>The lifetime is not a 3.1 key</strong>: it stays under <code>x-dozable</code> in either version and is never required (a file that says none is read as <code>runs</code>). A top-level <code>lifetime:</code> in a 3.1 file is refused (65) with the fix.</li>
 <li><strong><code>agent_defaults: { where: sandbox }</code></strong> runs every agent that does not say where in the workspace&#x27;s own Sandbox, a sandbox the run makes (named <code>SPACE-vm</code>). On an agent, a place is <code>mac</code> or <code>sandbox:NAME</code>.</li>
 <li><strong>An agent&#x27;s own <code>network</code></strong>: an unfenced agent has none (it acts as you), and an agent in a Sandbox — the workspace&#x27;s or a sandbox the space makes — shares the Sandbox&#x27;s, which is the workspace&#x27;s (standard when the file says none). Either written otherwise is refused (65).</li>
 <li>An empty <code>refs</code>, <code>tags</code> or <code>allow</code> list is refused; leave the key out instead.</li>
 <li>A 3.1 key in a file that says <code>doz: space/3</code> is refused (65): change the version line to <code>doz: space/3.1</code>. A space/3 file extends only <code>space-defaults/3</code> files.</li>
 </ul>
-<p>A brief written in the file is kept with the workspace and posted at the first up; <code>doz workspace show W --brief</code> reads it. <code>doz workspace doc W</code> (37) prints any workspace as a space/3.1 file.</p>
+<p>A brief written in the file is kept with the workspace and posted at the first up; <code>doz workspace show W --brief</code> reads it. <code>doz workspace doc W</code> (37) prints any workspace as a space/3.2 file (below).</p>
+<h3 id="space32-who-owns-what-places-kept-agents-schedules">space/3.2: who owns what, places, kept agents, schedules<a class="anchor" href="#space32-who-owns-what-places-kept-agents-schedules" aria-label="Link to this section">#</a></h3>
+<p><strong><code>doz: space/3.2</code></strong> reads every 3.1 key the same and adds these, first-class:</p>
+<figure class="code"><figcaption data-gen><span>yaml</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (yaml)"><code>doz: space/3.2
+space: team
+owner: ada
+lives: workspace              # who owns what it makes: workspace (kept from up to down; --purge forgets it) or run
+brief:
+  text: Keep the release green.
+  criteria:                   # each run&#x27;s default &quot;how we know it is done&quot;
+    - { id: ci-green, text: CI is green on main, check: &quot;gh run list --branch main --limit 1&quot; }
+places:                       # as x-dozable.places was (below)
+  lab: { isolation: vm }
+  scratch: { isolation: vm, lives: run }
+agent_defaults:
+  instructions: [Use the headless shell only., Helpers never push.]
+agents:
+  keeper: { kind: claude-code, prompt: Watch the release., restart: always, keep: { at_login: true }, folders: [app], home: true }
+  reviewer: { kind: claude-code, prompt: Review the diff., where: scratch, lives: run }
+schedules:
+  morning: { to: keeper, every: 1d, prompt: Post the morning summary., quiet: &quot;20:00-06:00&quot; }</code></pre></figure>
+<ul>
+<li><strong><code>lives</code></strong> says who owns a thing: <code>workspace</code> (it stays from <code>up</code> to <code>down</code>; <code>--purge</code> retires it) or <code>run</code> (the run&#x27;s <code>finish</code> removes it, archived first). At the top it is the default; a folder, agent, room or place can say otherwise. <strong>A file that says none:</strong> space/3.2 lives with the workspace; space/3 and 3.1 files keep their meaning, the run&#x27;s. Never on anything <code>external:</code> (65: nobody here owns it). <code>lifetime:</code> is not a 3.2 key (65, with the fix).</li>
+<li><strong>The dependency rule:</strong> nothing that lives with the workspace may need something that lives with the run — an agent <code>where:</code> a place that lives with the run, a room whose members include an agent that lives with the run → 65 with the fix. The reverse is fine (a run&#x27;s reviewer in the workspace&#x27;s place).</li>
+<li><strong><code>restart: always</code></strong> restarts an agent on any exit, <code>/exit</code> included; <strong><code>restart: on-failure</code></strong> only when it fails (never after exit 0). <strong><code>keep:</code></strong> (<code>{ at_login: true }</code>) is first-class. A kept agent with No fence that bypasses its permissions is kept by whoever ups the file, when they may keep it (keeping is consenting: <a href="keep-an-agent-running">Keep an agent running</a>).</li>
+<li><strong><code>directs: [NAME…]</code></strong> on an agent names the helpers it directs (agents of the file; not itself; never in a circle). Recorded; directing comes in a later version.</li>
+<li><strong><code>brief.criteria</code></strong>: <code>[{ id, text, check? }]</code>. A <code>check:</code> is a command, so the plan lists it as a risk (runs-commands).</li>
+<li>Recorded and named in the plan, applied in a later version: <code>schedules:</code> (<code>{NAME: {to: AGENT, every: 15m|2h|1d</code> or <code>at: &quot;:04,:19,:34,:49&quot;</code> (minutes past each hour) or <code>&quot;09:00,17:30&quot;</code> (times of day) — one of the two —, <code>prompt | prompt_file, quiet?: &quot;HH:MM-HH:MM&quot;, zone?: Australia/Sydney}}</code>; times and quiet hours are in <code>zone</code>, else this Mac&#x27;s, and the plan names it), an agent&#x27;s <code>folders: [NAME…]</code> and <code>home: true</code>, <code>agent_defaults.instructions</code>, the criteria.</li>
+<li><strong>Moving a file to 3.2</strong> (<code>doz workspace doc W --write</code> does it): <code>x-dozable.lifetime: standing</code> → <code>lives: workspace</code>, <code>runs</code> (or none) → <code>lives: run</code>; a resource&#x27;s <code>x-dozable.lifetime: run</code> → <code>lives: run</code>; each <code>persist:</code> entry that names something the space owns → <code>lives: workspace</code> on it (a path entry stays); <code>x-dozable.places</code>, <code>.keep</code>, <code>.schedules</code> → first-class; a layout entry&#x27;s <code>sandboxes:</code> → <code>places:</code>. In a 3.2 file the held forms and <code>persist:</code> are still read this release, each with a note.</li>
+</ul>
 <h3 id="dozables-other-keys-x-dozable">Dozable&#x27;s other keys: <code>x-dozable</code><a class="anchor" href="#dozables-other-keys-x-dozable" aria-label="Link to this section">#</a></h3>
 <p>A few things the format cannot say yet are written under <code>x-dozable</code>, at the place they belong; any other <code>x-</code> key is ignored.</p>
 <figure class="code"><figcaption data-gen><span>yaml</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (yaml)"><code>x-dozable: { lifetime: standing }                             # the space&#x27;s lifetime: standing or runs
@@ -260,12 +297,12 @@ x-dozable:
 <li><strong>The owner</strong> must be you, as the chat server knows you.</li>
 <li><strong>A workspace made without a space file</strong> is not taken over: <code>up</code> refuses a name already used by one (exit 4).</li>
 </ul>
-<p>Not in this version, and said so in the plan: owned services (refused), a manager that is not an Agent / Bot (refused), secrets for an agent Dozable starts (refused), a preset other than <code>standard</code> or <code>bypass</code> (refused), and <code>model</code>, Remote Control, chat delivery, <code>resume: summary</code> and folder trust (noted, not applied).</p>
+<p>Not in this version, and said so in the plan: owned services (refused), a manager that is not an agent you keep (refused), secrets for an agent Dozable starts (refused), a preset other than <code>standard</code> or <code>bypass</code> (refused), and <code>model</code>, Remote Control, chat delivery, <code>resume: summary</code> and folder trust (noted, not applied).</p>
 <h2 id="up-and-down">Up and down<a class="anchor" href="#up-and-down" aria-label="Link to this section">#</a></h2>
-<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz space up -f launch-video.space.yaml            <span class="c"># the plan, then it is set up</span>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz space up -f launch-video.workspace.yaml            <span class="c"># the plan, then it is set up</span>
 doz space down launch-video                        <span class="c"># end the run; archive it; remove what the run made</span>
 doz space down launch-video --purge                <span class="c"># and what persists</span>
-doz workspace show launch-video --space            <span class="c"># &quot;Defined by launch-video.space.yaml&quot;: up or down</span></code></pre></figure>
+doz workspace show launch-video --space            <span class="c"># &quot;Defined by launch-video.workspace.yaml&quot;: up or down</span></code></pre></figure>
 <ul>
 <li><strong><code>up</code></strong> shows the plan and makes what is missing: the folders it keeps, the workspace (or the changes the plan shows), its rooms, the run (started — the brief posted as your first message the first time only — or reopened when the space is down, its kept agents woken), the run&#x27;s scratch folders, each agent. An agent that runs <strong>unfenced</strong> acts with full access to your user: <code>up</code> asks you about it on the terminal at every up, whatever set it — <code>--yes</code> answers that question on a terminal; with no terminal, <code>up</code> does nothing and exits 5. What the file <strong>requests</strong> for an agent (a role, grants) is recorded, never granted: <code>doz permissions grant</code> does that. <code>up</code> stops at the first step that fails (the rest are &quot;not run&quot;): exit 75 when steps before it were done (<code>--json</code>&#x27;s <code>partial</code> names what is done, what remains and the command that retries), exit 1 when nothing was; <code>up</code> again makes only what is missing.</li>
 <li><strong>The brief is the file.</strong> The kick-off, <code>doz workspace show --brief</code> and the run&#x27;s archive read <code>BRIEF.md</code> beside the space file; an edit on the workspace&#x27;s page or with <code>doz workspace edit --prompt-file</code> is saved into it. <code>up</code> never writes it. The file must be yours, under your home, and no link.</li>
@@ -298,10 +335,10 @@ doz workspace show launch-video --space            <span class="c"># &quot;Defin
 <!-- /manual text -->
 </div>
 <ul class="pager">
-<li class="prev"><a href="agents-and-bots" rel="prev"><small>&larr; Previous</small><b>Agents / Bots</b></a></li>
+<li class="prev"><a href="agents-and-bots" rel="prev"><small>&larr; Previous</small><b>Agents</b></a></li>
 <li class="next"><a href="history-and-retention" rel="next"><small>Next &rarr;</small><b>History and retention</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/39-space-files.md">Edit this page on GitHub</a> &middot; Chapter 39 of 44</p>
+<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/39-space-files.md">Edit this page on GitHub</a> &middot; Chapter 39 of 50</p>
 <!--email_on-->
 </article>
 <nav class="toc" aria-label="On this page">
@@ -312,6 +349,7 @@ doz workspace show launch-video --space            <span class="c"># &quot;Defin
 <li><a href="#what-is-read">What is read</a>
 <ol>
 <li><a href="#the-version-line-space31">The version line: space/3.1</a></li>
+<li><a href="#space32-who-owns-what-places-kept-agents-schedules">space/3.2: who owns what, places, kept agents, schedules</a></li>
 <li><a href="#dozables-other-keys-x-dozable">Dozable&#x27;s other keys: <code>x-dozable</code></a></li>
 <li><a href="#places-x-dozableplaces-and-where">Places: <code>x-dozable.places</code> and <code>where:</code></a></li>
 </ol></li>

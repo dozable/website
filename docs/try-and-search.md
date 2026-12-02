@@ -4,7 +4,7 @@ description: "doz try takes you from nothing to talking to an agent in one comma
 url: https://dozable.com/docs/try-and-search
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 26
 ---
 # Trying agents, and what Dozable supports
@@ -161,6 +161,10 @@ doz search opencode --json               # the directory entry, and your key and
 ```
 
 It matches agents (by id, alias, title or publisher), key providers (`xai`, `google`, …) and bases (`alpine`, …).
+
+`doz agent available` is the same listing under the agents' own command — `doz agent available opencode` answers
+exactly as `doz search opencode` does, with the same options, `--json` and exit codes. `doz agent show NAME` is for an
+agent you keep ([Agents](https://dozable.com/docs/agents-and-bots.md)); for a program it says so and points here (exit 2).
 
 **Is it current?** Under each agent, a second line says its latest release as your Mac last saw it — `latest 1.3.3 ·
 released 10 Oct 2026 (2 days ago) · active` — and, when its maker has moved on, its standing:

@@ -29,7 +29,7 @@ doz group start studio
 The group manager runs as a kept agent in the group's folder, or takes over one you already have running. It sits in
 each member's main room, so a problem with any member's agent reaches it. Settings you give the group with
 `doz group edit --defaults` apply to every member, and grants, services and schedules can belong to a whole group.
-`doz group show` says who watches each member. [Workspace groups](https://github.com/dozable/dozable/blob/v0.60.19/docs/manual/50-workspace-groups.md) in the
+`doz group show` says who watches each member. [Workspace groups](https://dozable.com/docs/workspace-groups) in the
 manual has the rest, including moving helpers into a new workspace with `doz group split`.
 
 ## The group, drawn
@@ -43,7 +43,7 @@ clicking one opens its workspace.
 
 `doz agent new NAME --from claude:ID` moves a Claude Code conversation you started in a terminal under Dozable. Nothing
 changes for it: the same conversation, folder and Remote Control link. Dozable waits for its turn to end before
-it moves. [Continue an agent you already run](https://github.com/dozable/dozable/blob/v0.60.19/docs/manual/49-continue-an-agent-you-already-run.md) explains it.
+it moves. [Continue an agent you already run](https://dozable.com/docs/continue-an-agent-you-already-run) explains it.
 `doz bot` is now `doz agent`; the old name still works.
 
 ## Agents keep working through an upgrade

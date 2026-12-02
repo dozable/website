@@ -72,6 +72,12 @@
 </ol>
 <h2>Where agents run</h2><ol>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a></li>
+<li><a href="keep-an-agent-running">Keep an agent running</a></li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a></li>
+<li><a href="services">Services</a></li>
+<li><a href="schedules">Schedules</a></li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a></li>
+<li><a href="workspace-groups">Workspace groups</a></li>
 <li><a href="sessions-on-this-mac">Sessions on this Mac</a></li>
 <li><a href="permissions-and-network">What the agent can do</a></li>
 <li><a href="security-model">Security model</a></li>
@@ -238,7 +244,7 @@ doz workspace doc promo                           <span class="c"># the brief an
 <tbody>
 <tr><td>a ticket or issue</td><td>a unit of work, its goal the ticket (<code>doz workspace run W &quot;…&quot; --source given</code>); a <code>task</code> entry with <code>--ref url:…</code> to the ticket</td></tr><tr><td>the definition of done</td><td><code>criterion</code> entries at the start of the unit of work (<code>check</code> can hold the command your process runs; Dozable never runs it)</td></tr><tr><td>a branch and a pull request</td><td>the agent&#x27;s own git, in the workspace&#x27;s folder; a <code>note</code> with <code>--ref commit:SHA</code> and <code>--ref url:…</code> to the pull request</td></tr><tr><td>a code review</td><td><code>review</code> entries against each criterion (<code>subject</code> the commit reviewed), <code>finding</code> entries for the problems</td></tr><tr><td>the tests or CI passing</td><td>a <code>note</code> with the log attached (<code>--attach</code>), or a review whose criterion is the test run</td></tr><tr><td>a sign-off</td><td>an <code>outcome</code> entry (<code>accepted</code>, <code>accepted-with-issues</code>, <code>rejected</code>), or an Ask to you in the room</td></tr><tr><td>a retrospective</td><td><code>doz workspace retro W --propose --addendum &quot;…&quot;</code>, decided by you; applied lessons carry into every later unit of work</td></tr><tr><td>your team&#x27;s own steps</td><td>your own kinds, prefixed: <code>acme.deploy</code>, <code>acme.release-note</code></td></tr>
 </tbody></table></div>
-<p>Who may write what is yours to grant: a reviewer may write the journal and propose lessons (<code>reviewer</code>), deciding lessons is <code>description.decide</code>, opening and finishing units of work <code>run.open</code> and <code>run.finish</code> — each off for an agent until you grant it. A manager agent can run the loop for you instead of you driving it: make it with <code>--manager BOT</code>, and grant it what the process needs (<a href="workspaces#the-manager">Workspaces</a>).</p>
+<p>Who may write what is yours to grant: a reviewer may write the journal and propose lessons (<code>reviewer</code>), deciding lessons is <code>description.decide</code>, opening and finishing units of work <code>run.open</code> and <code>run.finish</code> — each off for an agent until you grant it. A manager agent can run the loop for you instead of you driving it: make it with <code>--manager AGENT</code>, and grant it what the process needs (<a href="workspaces#the-manager">Workspaces</a>).</p>
 <h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><a href="runs-the-journal-and-lessons">Runs, the journal and lessons</a></li>
@@ -252,7 +258,7 @@ doz workspace doc promo                           <span class="c"># the brief an
 <li class="prev"><a href="runs-the-journal-and-lessons" rel="prev"><small>&larr; Previous</small><b>Runs, the journal and lessons</b></a></li>
 <li class="next"><a href="tokens-and-identity" rel="next"><small>Next &rarr;</small><b>Tokens and identity</b></a></li>
 </ul>
-<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/42-bring-your-own-process.md">Edit this page on GitHub</a> &middot; Chapter 42 of 44</p>
+<p class="edit"><a href="https://github.com/dozable/dozable/blob/main/docs/manual/42-bring-your-own-process.md">Edit this page on GitHub</a> &middot; Chapter 42 of 50</p>
 <!--email_on-->
 </article>
 <nav class="toc" aria-label="On this page">

@@ -1,18 +1,23 @@
 ---
 title: "Space files — Dozable docs"
-description: "A space file describes a workspace in one YAML file, NAME.space.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes."
+description: "A space file describes a workspace in one YAML file, NAME.workspace.yaml, kept in git beside the work: its agents, its rooms, the brief, any folders and sandboxes."
 url: https://dozable.com/docs/space-files
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 39
 ---
 # Space files
 
-A **space file** describes a workspace in one YAML file, `NAME.space.yaml`, kept in git beside the work: its agents,
+A **space file** describes a workspace in one YAML file, `NAME.workspace.yaml`, kept in git beside the work: its agents,
 its rooms, the brief, any folders and sandboxes. Each thing in it is either **owned** — the space makes it — or
 **external**: it exists already and is only referenced (`external:`). The file asks; Dozable decides: it holds the
 workspace's record (see [Workspaces](https://dozable.com/docs/workspaces.md)), and every rule the daemon keeps holds for a file too.
+
+Dozable writes space files as `NAME.workspace.yaml`. A file called `NAME.space.yaml` — the name Dozable used before —
+is read just the same, and always will be; you never need to rename one. When both are in one folder for the same NAME,
+`NAME.workspace.yaml` is read and `NAME.space.yaml` is ignored, and Dozable says so with a warning. The line inside,
+`doz: space/3.1`, is the same either way.
 
 Dozable reads, checks and plans a space file, sets the workspace up from it and takes it down again. Exactly what
 applies one in this version:
@@ -42,7 +47,7 @@ folders:
   scratch: {}                               # owned: made for each run, removed at down
 
 agents:
-  mira: { external: { bot: mira }, role: manager }
+  mira: { external: { agent: mira }, role: manager }
   writer:
     kind: claude-code
     isolation: fenced
@@ -60,17 +65,17 @@ persist:
 ## Looking at one
 
 ```bash
-doz space config launch-video.space.yaml     # the file merged with what it extends, each value with its file and line
-doz space plan -f launch-video.space.yaml    # what up would do: every step, the summary, what down will do
-doz space up -f launch-video.space.yaml --dry-run   # the same plan, as up shows it
+doz space config launch-video.workspace.yaml     # the file merged with what it extends, each value with its file and line
+doz space plan -f launch-video.workspace.yaml    # what up would do: every step, the summary, what down will do
+doz space up -f launch-video.workspace.yaml --dry-run   # the same plan, as up shows it
 ```
 
 `doz space` is `doz workspace` under a shorter name: `doz workspace plan -f FILE` and `doz workspace config FILE` are the
-same commands. Without `-f`, the one `*.space.yaml` in the current folder is used; with two or more there, name one.
+same commands. Without `-f`, the one `*.workspace.yaml` (or `*.space.yaml`) in the current folder is used; with two or more there, name one.
 `--profile NAME` (repeatable) includes the things the file marks `profiles: [NAME]`.
 
 Looking never starts the daemon and changes nothing. With no daemon running, what only a running daemon knows — whether a
-session or a bot runs now, the chat server's rooms — is marked "not known", and nothing is refused for it.
+session or an agent runs now, the chat server's rooms — is marked "not known", and nothing is refused for it.
 
 ## What is read
 
@@ -78,7 +83,8 @@ session or a bot runs now, the chat server's rooms — is marked "not known", an
   a loop is an error naming the chain). A defaults file (`doz: space-defaults/3`, or `space-defaults/3.1`, which holds the same) holds only `persist`, `archive`,
   `approvals` and `agent_defaults`: never agents, rooms, sandboxes, services, folders, secrets or the owner, so
   inheriting never starts anything the space file did not write.
-- **`NAME.space.override.yaml`** beside the file, when there is one: good for paths that differ from Mac to Mac.
+- **`NAME.workspace.override.yaml`** beside the file, when there is one: good for paths that differ from Mac to Mac. (A
+  `NAME.space.yaml` has its override as `NAME.space.override.yaml`: an override goes with the file of its own name.)
 - **`${VAR}`** in values, from the environment or the `.env` beside the file (`${VAR:-default}`; `$$` is a `$`). Never in
   keys and never under `secrets:`.
 - Maps merge by key; lists replace; `null` removes an inherited value (`persist: { memory: null }`).
@@ -116,8 +122,10 @@ agents:
   workspace's Network card shows. `allow:` holds host names (no port). A file that says none is `locked`. A later `up`
   of a changed `network:` changes the workspace's default (the plan names the change); an agent already running keeps
   the network it started with until it starts again.
-- An agent's own `network` outside a place, and **`restart`** (`no` or `on-failure`), are recorded and noted, not applied
-  in this version.
+- **`restart: on-failure`** keeps an agent on this Mac running: Dozable restarts it when its program dies, never when it
+  is quiet ([Keep an agent running](https://dozable.com/docs/keep-an-agent-running.md)); the held `x-dozable: { keep: {} }` says the same, and
+  `restart: no` beside it is refused. An agent in a Sandbox's `restart` is noted, not applied in this version. An agent's
+  own `network` outside a place is recorded and noted, not applied.
 - **The lifetime is not a 3.1 key**: it stays under `x-dozable` in either version and is never required (a file that says
   none is read as `runs`). A top-level `lifetime:` in a 3.1 file is refused (65) with the fix.
 - **`agent_defaults: { where: sandbox }`** runs every agent that does not say where in the workspace's own Sandbox, a sandbox
@@ -130,7 +138,56 @@ agents:
   file extends only `space-defaults/3` files.
 
 A brief written in the file is kept with the workspace and posted at the first up; `doz workspace show W --brief` reads
-it. `doz workspace doc W` (37) prints any workspace as a space/3.1 file.
+it. `doz workspace doc W` (37) prints any workspace as a space/3.2 file (below).
+
+### space/3.2: who owns what, places, kept agents, schedules
+
+**`doz: space/3.2`** reads every 3.1 key the same and adds these, first-class:
+
+```yaml
+doz: space/3.2
+space: team
+owner: ada
+lives: workspace              # who owns what it makes: workspace (kept from up to down; --purge forgets it) or run
+brief:
+  text: Keep the release green.
+  criteria:                   # each run's default "how we know it is done"
+    - { id: ci-green, text: CI is green on main, check: "gh run list --branch main --limit 1" }
+places:                       # as x-dozable.places was (below)
+  lab: { isolation: vm }
+  scratch: { isolation: vm, lives: run }
+agent_defaults:
+  instructions: [Use the headless shell only., Helpers never push.]
+agents:
+  keeper: { kind: claude-code, prompt: Watch the release., restart: always, keep: { at_login: true }, folders: [app], home: true }
+  reviewer: { kind: claude-code, prompt: Review the diff., where: scratch, lives: run }
+schedules:
+  morning: { to: keeper, every: 1d, prompt: Post the morning summary., quiet: "20:00-06:00" }
+```
+
+- **`lives`** says who owns a thing: `workspace` (it stays from `up` to `down`; `--purge` retires it) or `run` (the run's
+  `finish` removes it, archived first). At the top it is the default; a folder, agent, room or place can say otherwise.
+  **A file that says none:** space/3.2 lives with the workspace; space/3 and 3.1 files keep their meaning, the run's. Never
+  on anything `external:` (65: nobody here owns it). `lifetime:` is not a 3.2 key (65, with the fix).
+- **The dependency rule:** nothing that lives with the workspace may need something that lives with the run — an agent
+  `where:` a place that lives with the run, a room whose members include an agent that lives with the run → 65 with the
+  fix. The reverse is fine (a run's reviewer in the workspace's place).
+- **`restart: always`** restarts an agent on any exit, `/exit` included; **`restart: on-failure`** only when it fails
+  (never after exit 0). **`keep:`** (`{ at_login: true }`) is first-class. A kept agent with No fence that bypasses
+  its permissions is kept by whoever ups the file, when they may keep it (keeping is consenting: [Keep an agent running](https://dozable.com/docs/keep-an-agent-running.md)).
+- **`directs: [NAME…]`** on an agent names the helpers it directs (agents of the file; not itself; never in a circle).
+  Recorded; directing comes in a later version.
+- **`brief.criteria`**: `[{ id, text, check? }]`. A `check:` is a command, so the plan lists it as a risk (runs-commands).
+- Recorded and named in the plan, applied in a later version: `schedules:` (`{NAME: {to: AGENT, every: 15m|2h|1d` or
+  `at: ":04,:19,:34,:49"` (minutes past each hour) or `"09:00,17:30"` (times of day) — one of the two —, `prompt |
+  prompt_file, quiet?: "HH:MM-HH:MM", zone?: Australia/Sydney}}`; times and quiet hours are in `zone`, else this Mac's,
+  and the plan names it), an agent's `folders: [NAME…]` and `home: true`,
+  `agent_defaults.instructions`, the criteria.
+- **Moving a file to 3.2** (`doz workspace doc W --write` does it): `x-dozable.lifetime: standing` → `lives: workspace`,
+  `runs` (or none) → `lives: run`; a resource's `x-dozable.lifetime: run` → `lives: run`; each `persist:` entry that names
+  something the space owns → `lives: workspace` on it (a path entry stays); `x-dozable.places`, `.keep`, `.schedules` →
+  first-class; a layout entry's `sandboxes:` → `places:`. In a 3.2 file the held forms and `persist:` are still read this
+  release, each with a note.
 
 ### Dozable's other keys: `x-dozable`
 
@@ -211,17 +268,17 @@ discarded. A setting inherited from a defaults file is named as such: inheriting
 - **The owner** must be you, as the chat server knows you.
 - **A workspace made without a space file** is not taken over: `up` refuses a name already used by one (exit 4).
 
-Not in this version, and said so in the plan: owned services (refused), a manager that is not an Agent / Bot (refused),
+Not in this version, and said so in the plan: owned services (refused), a manager that is not an agent you keep (refused),
 secrets for an agent Dozable starts (refused), a preset other than `standard` or `bypass` (refused), and `model`,
 Remote Control, chat delivery, `resume: summary` and folder trust (noted, not applied).
 
 ## Up and down
 
 ```sh
-doz space up -f launch-video.space.yaml            # the plan, then it is set up
+doz space up -f launch-video.workspace.yaml            # the plan, then it is set up
 doz space down launch-video                        # end the run; archive it; remove what the run made
 doz space down launch-video --purge                # and what persists
-doz workspace show launch-video --space            # "Defined by launch-video.space.yaml": up or down
+doz workspace show launch-video --space            # "Defined by launch-video.workspace.yaml": up or down
 ```
 
 - **`up`** shows the plan and makes what is missing: the folders it keeps, the workspace (or the changes the plan

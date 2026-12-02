@@ -4,7 +4,7 @@ description: "doz doctor first; then find your error below by its words."
 url: https://dozable.com/docs/troubleshooting-and-faq
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 17
 ---
 # Troubleshooting and FAQ
@@ -61,8 +61,8 @@ Add `-v` to any command to see every step it takes.
 | "note: the doz daemon is X (this doz is Y)" | A daemon of the previous version still runs and answered: `doz daemon stop` (sandboxes hibernate, and wake on the new version). |
 | The menu bar app says "doz is not installed" | It looks for doz at `/opt/homebrew/bin/doz`, `/usr/local/bin/doz` and `~/.local/bin/doz`. Install doz with Homebrew (or `make install-cli`, which puts it in `~/.local/bin`). See [The menu bar app](https://dozable.com/docs/the-menu-bar-app.md). |
 | The menu bar app says doz is older than it needs | `doz upgrade -y`. Until then the menu still shows the daemon's state and offers Start, Stop, Restart and Open Dashboard. |
-| The menu bar app says "Daemon started from ssh — it cannot read your Keychain" | The daemon was started over ssh, so it cannot read your Claude login. Choose **Restart Daemon** in the menu (or `doz daemon restart` in Terminal on the Mac): the new one starts in your desktop session. |
-| The menu bar app says "Daemon runs an older build" | doz was upgraded while the daemon ran. **Restart Daemon** switches it (running sandboxes hibernate and wake on the new version). |
+| The menu bar app says "Dozable was started from ssh — it cannot read your Keychain" | The daemon was started over ssh, so it cannot read your Claude login. Choose **Restart Dozable** in the menu (or `doz daemon restart` in Terminal on the Mac): the new one starts in your desktop session. |
+| The menu bar app says "Dozable runs an older build" | doz was upgraded while the daemon ran. **Restart Dozable** switches it (running sandboxes hibernate and wake on the new version). |
 | `doz app install` says the copy "does not verify" | The app beside doz was changed after it was signed. Reinstall doz (`brew reinstall doz`, or a fresh tarball), then `doz app install` again. |
 
 ### Starting and waking
@@ -92,7 +92,7 @@ Add `-v` to any command to see every step it takes.
 
 | symptom | what to do |
 |---|---|
-| `doz workspace start` lists gaps | Each comes with the command that fixes it: chat on, a room (`doz workspace edit W --make-room`), a folder gone, a bot not ready. |
+| `doz workspace start` lists gaps | Each comes with the command that fixes it: chat on, a room (`doz workspace edit W --make-room`), a folder gone, an agent not ready. |
 | `doz workspace run` is refused, `run-open` | A unit of work is still open — `doz workspace reopen` opens one too. `doz workspace finish W` first. |
 | `dozchat journal add` exits 4, naming `journal.write` | An agent writes the journal only once you grant it: `doz grant AGENT reviewer --in W`. |
 | An entry is refused, `no-open-run` | The journal takes entries only while a unit of work is open: `doz workspace run W`. |
@@ -194,7 +194,9 @@ another session with no login) cannot read the login keychain — `doz account l
 so, naming the daemon. Run `doz daemon restart` from your logged-in session (a terminal on the Mac itself). A
 command over ssh that has to start the daemon warns first; `doz image bake` over ssh stops the daemon it started
 once nothing runs. With the login item (`doz daemon login-item on`) a command over ssh starts the daemon in your
-desktop session instead ("doz: started the daemon in your desktop session (login item)"), so it can read the login.
+desktop session instead ("doz: this is a background login (ssh): the daemon was started in your desktop login instead
+(its login item)"), so it can read the login — also the first command after an upgrade, and also when the login item was
+written but not loaded yet (it is loaded into your desktop login first, when you are logged in there).
 
 **`doz daemon restart` over ssh says "not restarted"?**
 The running daemon was started from your desktop and can read your login Keychain; one started over ssh could not.
@@ -227,6 +229,10 @@ and use the copy in `/Applications`.
 Run `doz doctor`. When `doz` was started at macOS background priority (by `taskpolicy -b`, or by a tool or agent that
 runs in the background), it and everything it starts run many times slower; doctor's `priority` line says so and how
 to move it out. A daemon started that way leaves the background priority by itself (`daemon priority` in doctor).
+When the daemon, or a session it holds on this Mac, runs at utility QoS, doctor says so too (`daemon priority`,
+`session QoS`): macOS then runs it mostly on the efficiency cores, so an agent's builds and tests are slower than
+the same work in a terminal. Stop the daemon (`doz daemon stop`), let a command from a normal terminal start it, then
+start the session again.
 
 **Exit codes?**
 `0` ok · `1` failed · `2` not found · `3` not possible now · `4` already exists · `5` not

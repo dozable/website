@@ -4,7 +4,7 @@ description: "Dozable does not come with a process. It gives you the parts — a
 url: https://dozable.com/docs/bring-your-own-process
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 42
 ---
 # Bring your own process: a worked example
@@ -231,7 +231,7 @@ which journal kinds stand for its steps.
 
 Who may write what is yours to grant: a reviewer may write the journal and propose lessons (`reviewer`), deciding lessons
 is `description.decide`, opening and finishing units of work `run.open` and `run.finish` — each off for an agent until
-you grant it. A manager agent can run the loop for you instead of you driving it: make it with `--manager BOT`, and grant
+you grant it. A manager agent can run the loop for you instead of you driving it: make it with `--manager AGENT`, and grant
 it what the process needs ([Workspaces](https://dozable.com/docs/workspaces.md#the-manager)).
 
 ## See also

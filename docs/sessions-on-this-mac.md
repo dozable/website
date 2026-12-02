@@ -4,7 +4,7 @@ description: "Every other page of this manual is about sandboxes: a program in i
 url: https://dozable.com/docs/sessions-on-this-mac
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-11-26
+updated: 2026-12-02
 chapter: 34
 ---
 # Sessions on this Mac
@@ -81,6 +81,9 @@ command (Dozable never starts a session for you from the page — you run the co
 | **Signing & notarisation** | no fence: Apple's signing and notary tools need your Keychain and their own networking | `doz run @mac -d --unfenced --folder ~/src/MyApp -- zsh -l` |
 | **Unfenced** | no isolation at all — your files, Keychain and network, as if you typed it yourself | `doz run @mac --unfenced --session shell` |
 
+A Claude Code conversation you already run in a terminal moves in with `doz agent new NAME --from claude:ID --no-fence`
+([Continue an agent you already run](https://dozable.com/docs/continue-an-agent-you-already-run.md)).
+
 More you can do with the command line (cards may come later): `--write DIR` for a second repository, `--ssh-agent` for
 git over ssh with your keys, `--permissions locked` for a research session that reaches only its AI model.
 
@@ -143,6 +146,22 @@ Each fenced session has a folder of its own, `~/Library/Application Support/Doza
 - **`etc`** — what Dozable writes for it and it may only read: its git settings (your name, email and ignore file,
   taken from yours; nothing else of your git config), the certificate the proxy uses, its shell's start-up file.
 - **`ssh/known_hosts`** — a copy of yours, made again at every start; host keys it learns stay here.
+
+It also has a short **runtime folder** of its own in your temporary folder (`dc-…`, its `XDG_RUNTIME_DIR`), emptied at
+every start and removed when the session is forgotten. Claude Code makes its messaging socket there, and that one
+folder is the only place a fenced program may listen on a socket of its own: it is how a room's messages reach a fenced
+Claude Code agent ([Chat](https://dozable.com/docs/chat.md#claude-code-sessions-on-this-mac)).
+
+**A fenced Claude Code agent sends only what its work needs.** It is started with Claude Code's own switch
+`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`: no error reports, no feature flags, no plugin downloads in the background.
+Not when its command asks for Remote Control (`--remote-control`), which needs that traffic. Remote Control or not, it is
+also started with `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1`, so it does not fetch Claude Code's plugin
+marketplace from GitHub into its own new folder at each start (GitHub itself stays reachable for the work). The same
+holds for Claude Code in a sandbox whose network goes through Dozable.
+
+**A locked login keychain is said as such.** When an agent's requests fail because Dozable cannot read this Mac's Claude
+login while the login keychain is locked, its error, its Needs you and its room's notice say "the login keychain is
+locked: open Keychain Access and unlock it, or log out and in" — not that its login has expired.
 
 Your own temporary folder, `/tmp`, `~/Library/Caches` and `~/Library/Developer` are not writable from inside — the
 exceptions are the few folders Apple's build tools insist on making in your temporary folder whatever they are told
@@ -514,8 +533,15 @@ for as long as it is listed. Fenced, the fence still holds; unfenced, such an ag
   left on its screen, and says "ended (exit N)" — until you end (forget) or restart it.
 - **A restart keeps the session's mode.** A fenced session restarts fenced, with the same grants and its folder made
   again; one opened unfenced — every session opened before fenced became the default included — restarts unfenced.
+- **An upgrade keeps fenced sessions talking.** A fenced session reaches the chat client (`dozchat`) and Dozable's git and
+  ssh helper through the path of the installed `doz` that an upgrade keeps (for Homebrew, the formula's `opt` folder),
+  and when the daemon starts after an upgrade it points every running fenced session at the new version, without
+  restarting it. A session started by a version before this one reaches the new chat client at once; its git over ssh
+  needs one restart of the session.
 - `doz sessions end @mac NAME` ends a program (hang-up, then terminate, then kill; fenced, every process of its fence,
   even ones that detached). Ending one that has already ended or is gone forgets it.
+- **A kept agent comes back by itself.** `doz run @mac --keep` (or `doz sessions keep @mac NAME`) has Dozable restart
+  the program whenever it exits or dies, never when it is quiet: [Keep an agent running](https://dozable.com/docs/keep-an-agent-running.md).
 
 ## Upgrading from a version without the fence
 

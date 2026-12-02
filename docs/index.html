@@ -72,6 +72,12 @@
 </ol>
 <h2>Where agents run</h2><ol>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a></li>
+<li><a href="keep-an-agent-running">Keep an agent running</a></li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a></li>
+<li><a href="services">Services</a></li>
+<li><a href="schedules">Schedules</a></li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a></li>
+<li><a href="workspace-groups">Workspace groups</a></li>
 <li><a href="sessions-on-this-mac">Sessions on this Mac</a></li>
 <li><a href="permissions-and-network">What the agent can do</a></li>
 <li><a href="security-model">Security model</a></li>
@@ -118,7 +124,7 @@
 <p class="eyebrow">User manual</p>
 <h1>The Dozable manual</h1>
 <p class="summary">Every chapter of the Dozable manual, for the <code>doz</code> command and its dashboard.</p>
-<p class="meta">44 chapters. Built from dozer-sandbox <a href="https://github.com/dozable/dozable/commit/b273a414">b273a414</a>.</p>
+<p class="meta">50 chapters. Built from dozer-sandbox <a href="https://github.com/dozable/dozable/commit/881dbede">881dbede</a>.</p>
 </header>
 <div class="prose">
 <!-- manual text -->
@@ -144,9 +150,9 @@
 <ul>
 <li><a href="workspaces">Workspaces</a>: where the work happens — its agents, rooms, brief and folders, made from a preset (<code>doz workspace new --preset …</code>; a table says what each sets up and what it does not); its lifecycle (new, start, stop, sleep, finish, archive, delete); adopting a sandbox or session you made; <code>reopen</code> opens a unit of work.</li>
 <li><a href="chat">Chat</a>: rooms on your Mac where you and your agents talk; workers and managers need it (<code>doz chat on</code>); each store has its own ports and tokens; Asks; an agent on another machine needs this Mac&#x27;s address, the port and its own token, and its replies go back to the server the message came from.</li>
-<li><a href="agents-and-bots">Agents / Bots</a>: an agent&#x27;s lasting identity — its name, agent program (Claude Code, Codex, …), model, account, where it runs and its token — made once and used as a workspace&#x27;s manager or worker.</li>
+<li><a href="agents-and-bots">Agents</a>: an agent&#x27;s lasting identity — its name, program (Claude Code, Codex, …), model, account, where it runs and its token — made once and used as a workspace&#x27;s manager or worker.</li>
 <li><a href="agents-and-accounts">Agents and accounts</a>: Claude Code, Codex and pi and the account each uses, the secret never inside; this Mac&#x27;s Claude login expires — <code>doz account keepalive</code> renews it, but not for a daemon started over SSH — and a setup-token account suits long unattended work.</li>
-<li><a href="space-files">Space files</a>: a whole workspace as one YAML file (NAME.space.yaml) kept in git beside the work — <code>doz space plan -f FILE</code> shows what it would do, <code>doz space up -f FILE</code> sets it up, <code>doz space down</code> takes it down; plain <code>doz up</code> is a project&#x27;s command and reads no space file.</li>
+<li><a href="space-files">Space files</a>: a whole workspace as one YAML file (NAME.workspace.yaml) kept in git beside the work — <code>doz space plan -f FILE</code> shows what it would do, <code>doz space up -f FILE</code> sets it up, <code>doz space down</code> takes it down; plain <code>doz up</code> is a project&#x27;s command and reads no space file.</li>
 <li><a href="history-and-retention">History and retention</a>: <code>doz timeline</code> — what happened on this Mac, as one timeline (actions, sessions, network, key use, workspace and permission logs, units of work, Asks), how long it is kept, and that none of it leaves the Mac.</li>
 <li><a href="runs-the-journal-and-lessons">Runs, the journal and lessons</a>: a run is one unit of work — <code>doz workspace run</code> opens it, <code>finish</code> closes and archives it; its journal of typed entries (each kind&#x27;s <code>--data</code>, evidence, follow, wait); retro, proposals and deciding; lessons that always carry into the next; what agents write with <code>dozchat</code>; times in UTC.</li>
 <li><a href="bring-your-own-process">Bring your own process: a worked example</a>: draft, render a still, review, revise — three units of work with two agents, one room and an Ask, every command and journal kind exact — and how to map a workflow you already have (pull requests, tickets, reviews) onto a workspace and its room.</li>
@@ -157,6 +163,12 @@
 <h3 id="where-agents-run">Where agents run<a class="anchor" href="#where-agents-run" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><a href="sandboxes-and-lifecycle">Sandboxes and their lifecycle</a>: the Sandbox choice — a Linux virtual machine with its own disk; running, paused, asleep, hibernated and off; the daemon that runs them.</li>
+<li><a href="keep-an-agent-running">Keep an agent running</a>: Dozable restarts a kept agent on this Mac when its program exits or dies (quitting it included), never when it is quiet — <code>doz run @mac --keep</code>, <code>doz sessions keep|unkeep</code>, a workspace&#x27;s <code>--keep-agent</code> or <code>restart: on-failure</code>; the backoff, &quot;stopped restarting&quot; after 5 quick restarts and its Ask; it keeps the daemon running.</li>
+<li><a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a>: when the Mac restarts, or macOS ends your login without restarting it, the login item replaces a Dozable left in the old login and resumes each kept agent as itself; agents not kept are listed as left in the old login; your one-time consent to start a kept No-fence agent that bypasses its permissions (<code>doz sessions consent</code>, <code>doz agent consent</code>); what a restart loses; network trouble.</li>
+<li><a href="services">Services</a>: programs on this Mac Dozable keeps running for a workspace or the Mac — <code>doz service add</code>, <code>ls</code>, <code>start</code>, <code>stop</code>, <code>pause</code> and <code>rm</code>; Fenced by default, kept running, health, ports refused when taken, secrets as files, a person&#x27;s stop and a deploy window, managed elsewhere (launchd), the tailnet; and the folders that last (<code>home:</code>, an agent&#x27;s <code>folders:</code>, <code>worktrees: allow</code>).</li>
+<li><a href="schedules">Schedules</a>: a prompt Dozable types into an agent on a timer, for a workspace or this Mac — <code>doz schedule add</code>, <code>ls</code>, <code>show</code>, <code>edit</code>, <code>pause</code>, <code>resume</code>, <code>run-now</code> and <code>rm</code>; only when the agent is idle, never a queue (sends that come due while it works collapse to one), quiet hours in the schedule&#x27;s zone, daylight saving with no doubled or lost run, a stopped agent&#x27;s sends skipped and said; a space file&#x27;s <code>schedules:</code>.</li>
+<li><a href="continue-an-agent-you-already-run">Continue an agent you already run</a>: a Claude Code conversation you started yourself, in a terminal, moved into Dozable as an agent — <code>doz agent new NAME --from claude:ID --no-fence</code>: the same conversation, Remote Control link, name, folder, flags and environment; it waits for the turn to end (a countdown, <code>--timeout</code>), ends the terminal&#x27;s copy with a hang-up and never two at once; what is lost and how to make it services and schedules first.</li>
+<li><a href="workspace-groups">Workspace groups</a>: several workspaces side by side under one group manager — <code>doz group new</code>, <code>ls</code>, <code>show</code>, <code>add</code>, <code>remove</code> and <code>rm</code>; the group manager&#x27;s seat in each member&#x27;s main room (it reads it: the Agents feed is posted there), a member with no manager reporting to it, the group room, a grant for every member (<code>--group G</code>), the group&#x27;s own services and schedules, the group&#x27;s page.</li>
 <li><a href="sessions-on-this-mac">Sessions on this Mac</a>: the on-your-Mac choice — fenced (held by macOS&#x27;s own sandbox to its project folder, no Keychain, the network only through Dozable&#x27;s proxy, this Mac&#x27;s ports only when given, the chat server&#x27;s among them) or unfenced (no isolation: it acts as you); its first section compares the three places an agent runs (Sandbox, fenced, as you: what each reaches, memory, start time, when to pick it); page 16 says exactly what the fence blocks.</li>
 <li><a href="permissions-and-network">What the agent can do: permissions and the network</a>: a sandbox&#x27;s network, and a fenced session&#x27;s, goes only through a proxy that checks each connection against plain-language permissions; inside, a refused HTTPS site answers 403 &quot;refused by Dozable&#x27;s network policy&quot; to a program that uses the proxy and looks like a DNS error (ENOTFOUND) to one that does not; <code>doz net NAME</code> names the host and the allow command; a browser&#x27;s own background requests swell the refused count and are no reason to allow them.</li>
 <li><a href="security-model">Security model</a>: what protects your Mac, credentials and data in each place an agent runs, what each boundary does and does not cover, and the deliberate ways in.</li>
@@ -209,6 +221,10 @@
 </tbody></table></div>
 <p>A doz of 0.51 and a daemon of an earlier version refuse each other: <code>doz daemon stop</code>, and the next command starts the new one. Also in 0.51: <code>daemon.idle_timeout_minutes</code> defaults to 5 again (it applies only when <code>daemon.always_on</code> is off).</p>
 </blockquote>
+<h2 id="words">Words<a class="anchor" href="#words" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Pre-trust</strong>: before a Claude Code agent with No fence starts in a folder, Dozable marks that folder trusted for Claude in your <code>~/.claude.json</code>, so Claude does not stop to ask. Only for someone who may start it that way; the setting <code>agent.pre_trust</code>; see <a href="keep-an-agent-running">Keep an agent running</a>.</li>
+</ul>
 <h2 id="conventions">Conventions<a class="anchor" href="#conventions" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Commands are shown as you type them: <code>doz up</code>. <code>NAME</code> is a sandbox&#x27;s name; <code>my-app</code> is an example.</li>
