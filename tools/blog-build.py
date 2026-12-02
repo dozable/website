@@ -189,7 +189,7 @@ class Post(docs.Page):
             if not line.strip():
                 continue
             k, sep, v = line.partition(':')
-            if not sep or k.strip() not in ('diagram', 'still', 'alt', 'mode', 'ambient', 'autoplay', 'reduced-motion', 'loop'):
+            if not sep or k.strip() not in ('diagram', 'still', 'alt', 'mode', 'ambient', 'autoplay', 'reduced-motion', 'loop', 'controls'):
                 fail(where, 'an isodiag block takes diagram:, still:, alt:, mode: and ambient: lines: %s' % line)
             spec[k.strip()] = v.strip()
         for k in ('diagram', 'still', 'alt'):
@@ -201,6 +201,8 @@ class Post(docs.Page):
             fail(where, 'ambient: is on or off')
         if spec.get('loop', 'off') not in ('on', 'off'):
             fail(where, 'loop: is on or off')
+        if spec.get('controls', 'off') not in ('on', 'off'):
+            fail(where, 'controls: is on (the player of a show: back, play, next, its steps) or off')
         if spec.get('reduced-motion', 'respect') not in ('respect', 'ignore'):
             fail(where, 'reduced-motion: is respect (the finished drawing, still) or ignore (it plays; a Motion off button)')
         if spec.get('autoplay', 'off') not in ('visible', 'on', 'off'):
@@ -218,7 +220,8 @@ class Post(docs.Page):
             self.lives = []
         self.lives.append({'yaml': text, 'mode': spec.get('mode', 'light'), 'alt': spec['alt'],
                            'ambient': spec.get('ambient', 'off'), 'autoplay': spec.get('autoplay', 'off'),
-                           'reduced': spec.get('reduced-motion', 'respect'), 'loop': spec.get('loop', 'off')})
+                           'reduced': spec.get('reduced-motion', 'respect'), 'loop': spec.get('loop', 'off'),
+                           'controls': spec.get('controls', 'off')})
         still = self.image({'src': spec['still'], 'alt': spec['alt'], 'ln': b['ln']})
         return still.replace('<figure class="shot">', '<figure class="shot" data-live="%d">' % len(self.lives), 1)
 
@@ -370,7 +373,8 @@ ZOOM_GLYPH = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true
               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>')
 
 
-ENGINE = 'isometric-engine-0.19.0'   # vendor/<ENGINE>/: isometric-diagram.js (npm 0.19.0, sha256 2004f85c…) + dozable-marks.js
+ENGINE = 'isometric-engine-0.49.0'   # vendor/<ENGINE>/: isometric-diagram.js + the stack and block parts it loads beside itself
+                                      # (npm 0.49.0, package-sha256 46504a7f…) + dozable-marks.js
 
 
 def live_md(spec):
@@ -391,6 +395,7 @@ def live_diagrams(html_body, lives):
         motion = ' ambient="on"' if live.get('ambient') == 'on' else ''
         play = {'visible': ' autoplay="visible"', 'on': ' autoplay'}.get(live.get('autoplay', 'off'), '')
         play += ' loop' if live.get('loop') == 'on' else ''
+        play += ' controls' if live.get('controls') == 'on' else ''
         # a reader who asked for less motion gets the finished drawing, still
         motion += play + (' reduced-motion="respect"' if (motion or play) and live.get('reduced') == 'respect' else '')
         return ('<figure class="shot live"><div class="frame"><isometric-diagram mode="%s"%s label="%s">'
@@ -670,6 +675,7 @@ def main():
     else:                                  # a preview copy: the page assets the pages link to
         for f in ('site.css', 'site.js', 'signup.js', 'nav.js', 'favicon.png', 'apple-touch-icon.png', 'og-image.png',
                   'docs/docs.css', 'docs/docs.js', 'vendor/%s/isometric-diagram.js' % ENGINE,
+                  'vendor/%s/isometric-stack.js' % ENGINE, 'vendor/%s/isometric-block.js' % ENGINE,
                   'vendor/%s/dozable-marks.js' % ENGINE):
             os.makedirs(os.path.dirname(os.path.join(out, f)) or out, exist_ok=True)
             shutil.copyfile(os.path.join(SITE, f), os.path.join(out, f))

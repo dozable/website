@@ -11,7 +11,7 @@ source: "Dozable blog"
 
 *2 December 2026 · Release news*
 
-![A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program's logo](https://dozable.com/blog/images/doz-v0.60.19/1-group.jpg)
+![Workspace groups, step by step: separate workspaces each with a manager; a group manager arrives on the roof; the workspaces become its floors; a problem in a member's room rises to the group manager and only what needs a person reaches you; the group's defaults, grants and services reach every member; a lead and its helpers split off into a floor of their own](1-group.jpg)
 
 Dozable 0.60.19 adds workspace groups. A group gathers several workspaces under one group manager, an agent that
 watches all of them, answers what their own managers can't, and brings to you only what needs a person.

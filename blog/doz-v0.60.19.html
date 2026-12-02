@@ -53,7 +53,1445 @@
 <header class="post-head"><p class="post-meta"><time datetime="2026-12-02">2 December 2026</time> <span class="chip">Release news</span></p>
 <h1>Dozable 0.60.19 - workspace groups</h1>
 <p class="post-summary">Dozable 0.60.19 gathers workspaces into groups under one manager, brings agents you already run under Dozable, and keeps your agents working through an upgrade.</p></header>
-<figure class="shot zoomable" id="fig-1"><div class="frame"><img src="images/doz-v0.60.19/1-group.jpg" alt="A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program&#x27;s logo" width="1240" height="800" loading="lazy" decoding="async"><a class="zoom-open" href="#zoom-1" aria-label="Enlarge: A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program&#x27;s logo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></a></div></figure>
+<figure class="shot live"><div class="frame"><isometric-diagram mode="light" autoplay loop controls reduced-motion="respect" label="Workspace groups, step by step: separate workspaces each with a manager; a group manager arrives on the roof; the workspaces become its floors; a problem in a member&#x27;s room rises to the group manager and only what needs a person reaches you; the group&#x27;s defaults, grants and services reach every member; a lead and its helpers split off into a floor of their own"><script type="text/yaml">stack: &a3
+  version: 1
+  id: studio
+  marking: studio
+  floors:
+    - id: engine
+      label: engine
+      manager:
+        id: engine--lead
+        name: lead
+        role: manager
+        state: unknown
+        agent:
+          shape: sphere
+          colour: "#e2ab8e"
+          mark: claude
+      members:
+        - id: engine--kit
+          name: kit
+          role: member
+          state: unknown
+          agent:
+            shape: sphere
+            colour: "#d7e2f2"
+            mark: codex
+        - id: engine--docs
+          name: docs
+          role: member
+          state: unknown
+          agent:
+            shape: sphere
+            colour: "#a9c8f2"
+            mark: antigravity
+        - id: engine--tests
+          name: tests
+          role: member
+          state: unknown
+          agent:
+            shape: sphere
+            colour: "#f4f4f2"
+            mark: cursor
+      resources:
+        - id: engine--web
+          kind: service
+          label: web
+          sub: :8180
+          state: unknown
+    - id: town
+      label: town
+      manager:
+        id: town--mayor
+        name: mayor
+        role: manager
+        state: unknown
+        agent:
+          shape: sphere
+          colour: "#d7e2f2"
+          mark: codex
+      members:
+        - id: town--builder
+          name: builder
+          role: member
+          state: unknown
+          agent:
+            shape: sphere
+            colour: "#f4f4f2"
+            mark: cursor
+        - id: town--painter
+          name: painter
+          role: member
+          state: unknown
+          agent:
+            shape: sphere
+            colour: "#a9c8f2"
+            mark: antigravity
+      resources:
+        - id: town--api
+          kind: service
+          label: api
+          sub: :8190
+          state: unknown
+    - id: switch
+      label: switch
+      manager:
+        id: switch--operator
+        name: operator
+        role: manager
+        state: unknown
+        agent:
+          shape: sphere
+          colour: "#e2ab8e"
+          mark: claude
+      members:
+        - id: switch--router
+          name: router
+          role: member
+          state: unknown
+          agent:
+            shape: sphere
+            colour: "#f4f4f2"
+            mark: grok
+      resources:
+        - id: switch--gateway
+          kind: service
+          label: gateway
+          sub: :8200
+          state: unknown
+  roof:
+    members:
+      - id: studio--gm
+        name: gm
+        role: manager
+        state: unknown
+        agent:
+          shape: sphere
+          colour: "#f4f4f2"
+          mark: grok
+    resources:
+      - id: studio--nightly
+        kind: schedule
+        label: nightly
+        sub: daily 02:00
+        state: unknown
+      - id: studio--you
+        kind: file
+        label: you
+        sub: the owner
+        state: unknown
+      - id: studio--defaults
+        kind: store
+        label: defaults
+        sub: grants · services
+        state: unknown
+  states:
+    down:
+      tone: critical
+      glyph: cross
+      eyes: down
+    drift:
+      tone: critical
+      glyph: cross
+      eyes: drift
+    needs-you:
+      tone: warning
+      glyph: ask
+      eyes: needs-you
+    working:
+      tone: working
+      glyph: play
+      eyes: working
+    starting:
+      tone: idle
+      glyph: dot
+      eyes: starting
+    idle:
+      tone: idle
+      glyph: dot
+      eyes: idle
+    asleep:
+      tone: done
+      glyph: pause
+      eyes: asleep
+    stopped:
+      tone: off
+      glyph: stop
+      eyes: stopped
+    unknown:
+      tone: idle
+      glyph: dot
+      eyes: unknown
+  words:
+    emptyDesk: desk · empty
+  agents: {}
+  links:
+    - from: studio--gm
+      to: engine--lead
+      kind: seat
+    - from: engine--lead
+      to: engine--kit
+      kind: manages
+    - from: engine--lead
+      to: engine--docs
+      kind: manages
+    - from: engine--lead
+      to: engine--tests
+      kind: manages
+    - from: studio--gm
+      to: town--mayor
+      kind: seat
+    - from: town--mayor
+      to: town--builder
+      kind: manages
+    - from: town--mayor
+      to: town--painter
+      kind: manages
+    - from: studio--gm
+      to: switch--operator
+      kind: seat
+    - from: switch--operator
+      to: switch--router
+      kind: manages
+    - from: town--builder
+      to: town--painter
+      kind: directs
+    - from: engine--kit
+      to: engine--tests
+      kind: directs
+    - from: studio--nightly
+      to: studio--gm
+      kind: prompts
+    - from: engine--web
+      to: engine--lead
+      kind: owns
+    - from: town--api
+      to: town--mayor
+      kind: owns
+    - from: switch--gateway
+      to: switch--router
+      kind: owns
+    - from: studio--gm
+      to: studio--you
+      kind: reports
+    - from: studio--defaults
+      to: engine
+      kind: applies
+    - from: studio--defaults
+      to: town
+      kind: applies
+    - from: studio--defaults
+      to: switch
+      kind: applies
+  linkKinds:
+    seat:
+      ink: "#7a7f8c"
+      dash: dotted
+    manages:
+      ink: "#3d6fd6"
+    directs:
+      ink: "#8a4fd8"
+      dash: dashed
+    prompts:
+      ink: "#c77d00"
+      dash: dashed
+    owns:
+      ink: "#1f8a6b"
+    reports: &a1
+      ink: "#c2185b"
+      dash: dashed
+    applies: &a2
+      ink: "#7d5fd3"
+      dash: dotted
+objects: &a4
+  - id: studio
+    kind: group
+    modelId: studio
+    name: studio
+  - id: engine
+    kind: workspace
+    modelId: engine
+    name: The engine
+  - id: engine/lead
+    kind: manager
+    modelId: engine--lead
+    floor: engine
+    name: lead
+  - id: engine/kit
+    kind: worker
+    modelId: engine--kit
+    floor: engine
+    name: kit
+  - id: engine/docs
+    kind: worker
+    modelId: engine--docs
+    floor: engine
+    name: docs
+  - id: engine/tests
+    kind: worker
+    modelId: engine--tests
+    floor: engine
+    name: tests
+  - id: engine/web
+    kind: service
+    modelId: engine--web
+    floor: engine
+    name: web
+  - id: engine/engine
+    kind: room
+    modelId: engine--engine
+    floor: engine
+    name: engine
+  - id: town
+    kind: workspace
+    modelId: town
+    name: The town
+  - id: town/mayor
+    kind: manager
+    modelId: town--mayor
+    floor: town
+    name: mayor
+  - id: town/builder
+    kind: worker
+    modelId: town--builder
+    floor: town
+    name: builder
+  - id: town/painter
+    kind: worker
+    modelId: town--painter
+    floor: town
+    name: painter
+  - id: town/api
+    kind: service
+    modelId: town--api
+    floor: town
+    name: api
+  - id: town/town
+    kind: room
+    modelId: town--town
+    floor: town
+    name: town
+  - id: switch
+    kind: workspace
+    modelId: switch
+    name: The switch
+  - id: switch/operator
+    kind: manager
+    modelId: switch--operator
+    floor: switch
+    name: operator
+  - id: switch/router
+    kind: worker
+    modelId: switch--router
+    floor: switch
+    name: router
+  - id: switch/gateway
+    kind: service
+    modelId: switch--gateway
+    floor: switch
+    name: gateway
+  - id: switch/switch
+    kind: room
+    modelId: switch--switch
+    floor: switch
+    name: switch
+  - id: studio/gm
+    kind: manager
+    modelId: studio--gm
+    name: gm
+  - id: studio/nightly
+    kind: schedule
+    modelId: studio--nightly
+    name: nightly
+  - id: studio/gm>engine/lead
+    kind: link
+    modelId: studio--gm>engine--lead
+    name: "seat: studio/gm → engine/lead"
+  - id: engine/lead>engine/kit
+    kind: link
+    modelId: engine--lead>engine--kit
+    name: "manages: engine/lead → engine/kit"
+  - id: engine/lead>engine/docs
+    kind: link
+    modelId: engine--lead>engine--docs
+    name: "manages: engine/lead → engine/docs"
+  - id: engine/lead>engine/tests
+    kind: link
+    modelId: engine--lead>engine--tests
+    name: "manages: engine/lead → engine/tests"
+  - id: studio/gm>town/mayor
+    kind: link
+    modelId: studio--gm>town--mayor
+    name: "seat: studio/gm → town/mayor"
+  - id: town/mayor>town/builder
+    kind: link
+    modelId: town--mayor>town--builder
+    name: "manages: town/mayor → town/builder"
+  - id: town/mayor>town/painter
+    kind: link
+    modelId: town--mayor>town--painter
+    name: "manages: town/mayor → town/painter"
+  - id: studio/gm>switch/operator
+    kind: link
+    modelId: studio--gm>switch--operator
+    name: "seat: studio/gm → switch/operator"
+  - id: switch/operator>switch/router
+    kind: link
+    modelId: switch--operator>switch--router
+    name: "manages: switch/operator → switch/router"
+  - id: town/builder>town/painter
+    kind: link
+    modelId: town--builder>town--painter
+    name: "directs: town/builder → town/painter"
+  - id: engine/kit>engine/tests
+    kind: link
+    modelId: engine--kit>engine--tests
+    name: "directs: engine/kit → engine/tests"
+  - id: studio/nightly>studio/gm
+    kind: link
+    modelId: studio--nightly>studio--gm
+    name: "prompts: studio/nightly → studio/gm"
+  - id: engine/web>engine/lead
+    kind: link
+    modelId: engine--web>engine--lead
+    name: "owns: engine/web → engine/lead"
+  - id: town/api>town/mayor
+    kind: link
+    modelId: town--api>town--mayor
+    name: "owns: town/api → town/mayor"
+  - id: switch/gateway>switch/router
+    kind: link
+    modelId: switch--gateway>switch--router
+    name: "owns: switch/gateway → switch/router"
+  - id: studio/you
+    kind: service
+    modelId: studio--you
+    name: you
+  - id: studio/defaults
+    kind: service
+    modelId: studio--defaults
+    name: defaults
+  - id: studio/gm>studio/you
+    kind: link
+    modelId: studio--gm>studio--you
+    name: "reports: studio/gm → you"
+  - id: studio/defaults>engine
+    kind: link
+    modelId: studio--defaults>engine
+    name: "applies: studio/defaults → engine"
+  - id: studio/defaults>town
+    kind: link
+    modelId: studio--defaults>town
+    name: "applies: studio/defaults → town"
+  - id: studio/defaults>switch
+    kind: link
+    modelId: studio--defaults>switch
+    name: "applies: studio/defaults → switch"
+buildings:
+  apart:
+    block:
+      version: 1
+      id: apart
+      marking: two workspaces
+      states:
+        down:
+          tone: critical
+          glyph: cross
+          eyes: down
+        drift:
+          tone: critical
+          glyph: cross
+          eyes: drift
+        needs-you:
+          tone: warning
+          glyph: ask
+          eyes: needs-you
+        working:
+          tone: working
+          glyph: play
+          eyes: working
+        starting:
+          tone: idle
+          glyph: dot
+          eyes: starting
+        idle:
+          tone: idle
+          glyph: dot
+          eyes: idle
+        asleep:
+          tone: done
+          glyph: pause
+          eyes: asleep
+        stopped:
+          tone: off
+          glyph: stop
+          eyes: stopped
+        unknown:
+          tone: idle
+          glyph: dot
+          eyes: unknown
+      words:
+        emptyDesk: desk · empty
+      agents: {}
+      buildings:
+        - id: engine-ws
+          label: engine
+          stack:
+            marking: engine
+            floors:
+              - id: engine
+                label: engine
+                manager:
+                  id: engine--lead
+                  name: lead
+                  role: manager
+                  state: unknown
+                  agent:
+                    shape: sphere
+                    colour: "#e2ab8e"
+                    mark: claude
+                members:
+                  - id: engine--kit
+                    name: kit
+                    role: member
+                    state: unknown
+                    agent:
+                      shape: sphere
+                      colour: "#d7e2f2"
+                      mark: codex
+                  - id: engine--docs
+                    name: docs
+                    role: member
+                    state: unknown
+                    agent:
+                      shape: sphere
+                      colour: "#a9c8f2"
+                      mark: antigravity
+                  - id: engine--tests
+                    name: tests
+                    role: member
+                    state: unknown
+                    agent:
+                      shape: sphere
+                      colour: "#f4f4f2"
+                      mark: cursor
+                resources:
+                  - id: engine--web
+                    kind: service
+                    label: web
+                    sub: :8180
+                    state: unknown
+        - id: town-ws
+          label: town
+          stack:
+            marking: town
+            floors:
+              - id: town
+                label: town
+                manager:
+                  id: town--mayor
+                  name: mayor
+                  role: manager
+                  state: unknown
+                  agent:
+                    shape: sphere
+                    colour: "#d7e2f2"
+                    mark: codex
+                members:
+                  - id: town--builder
+                    name: builder
+                    role: member
+                    state: unknown
+                    agent:
+                      shape: sphere
+                      colour: "#f4f4f2"
+                      mark: cursor
+                  - id: town--painter
+                    name: painter
+                    role: member
+                    state: unknown
+                    agent:
+                      shape: sphere
+                      colour: "#a9c8f2"
+                      mark: antigravity
+                resources:
+                  - id: town--api
+                    kind: service
+                    label: api
+                    sub: :8190
+                    state: unknown
+  two:
+    model:
+      version: 1
+      id: studio
+      marking: studio
+      floors:
+        - id: engine
+          label: engine
+          manager:
+            id: engine--lead
+            name: lead
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#e2ab8e"
+              mark: claude
+          members:
+            - id: engine--kit
+              name: kit
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#d7e2f2"
+                mark: codex
+            - id: engine--docs
+              name: docs
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#a9c8f2"
+                mark: antigravity
+            - id: engine--tests
+              name: tests
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#f4f4f2"
+                mark: cursor
+          resources:
+            - id: engine--web
+              kind: service
+              label: web
+              sub: :8180
+              state: unknown
+        - id: town
+          label: town
+          manager:
+            id: town--mayor
+            name: mayor
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#d7e2f2"
+              mark: codex
+          members:
+            - id: town--builder
+              name: builder
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#f4f4f2"
+                mark: cursor
+            - id: town--painter
+              name: painter
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#a9c8f2"
+                mark: antigravity
+          resources:
+            - id: town--api
+              kind: service
+              label: api
+              sub: :8190
+              state: unknown
+      roof:
+        members:
+          - id: studio--gm
+            name: gm
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#f4f4f2"
+              mark: grok
+        resources:
+          - id: studio--nightly
+            kind: schedule
+            label: nightly
+            sub: daily 02:00
+            state: unknown
+          - id: studio--you
+            kind: file
+            label: you
+            sub: the owner
+            state: unknown
+          - id: studio--defaults
+            kind: store
+            label: defaults
+            sub: grants · services
+            state: unknown
+      states:
+        down:
+          tone: critical
+          glyph: cross
+          eyes: down
+        drift:
+          tone: critical
+          glyph: cross
+          eyes: drift
+        needs-you:
+          tone: warning
+          glyph: ask
+          eyes: needs-you
+        working:
+          tone: working
+          glyph: play
+          eyes: working
+        starting:
+          tone: idle
+          glyph: dot
+          eyes: starting
+        idle:
+          tone: idle
+          glyph: dot
+          eyes: idle
+        asleep:
+          tone: done
+          glyph: pause
+          eyes: asleep
+        stopped:
+          tone: off
+          glyph: stop
+          eyes: stopped
+        unknown:
+          tone: idle
+          glyph: dot
+          eyes: unknown
+      words:
+        emptyDesk: desk · empty
+      agents: {}
+      links:
+        - from: studio--gm
+          to: engine--lead
+          kind: seat
+        - from: engine--lead
+          to: engine--kit
+          kind: manages
+        - from: engine--lead
+          to: engine--docs
+          kind: manages
+        - from: engine--lead
+          to: engine--tests
+          kind: manages
+        - from: studio--gm
+          to: town--mayor
+          kind: seat
+        - from: town--mayor
+          to: town--builder
+          kind: manages
+        - from: town--mayor
+          to: town--painter
+          kind: manages
+        - from: town--builder
+          to: town--painter
+          kind: directs
+        - from: engine--kit
+          to: engine--tests
+          kind: directs
+        - from: studio--nightly
+          to: studio--gm
+          kind: prompts
+        - from: engine--web
+          to: engine--lead
+          kind: owns
+        - from: town--api
+          to: town--mayor
+          kind: owns
+        - from: studio--gm
+          to: studio--you
+          kind: reports
+        - from: studio--defaults
+          to: engine
+          kind: applies
+        - from: studio--defaults
+          to: town
+          kind: applies
+      linkKinds:
+        seat:
+          ink: "#7a7f8c"
+          dash: dotted
+        manages:
+          ink: "#3d6fd6"
+        directs:
+          ink: "#8a4fd8"
+          dash: dashed
+        prompts:
+          ink: "#c77d00"
+          dash: dashed
+        owns:
+          ink: "#1f8a6b"
+        reports: *a1
+        applies: *a2
+    objects:
+      - id: studio
+        kind: group
+        modelId: studio
+        name: studio
+      - id: engine
+        kind: workspace
+        modelId: engine
+        name: The engine
+      - id: engine/lead
+        kind: manager
+        modelId: engine--lead
+        floor: engine
+        name: lead
+      - id: engine/kit
+        kind: worker
+        modelId: engine--kit
+        floor: engine
+        name: kit
+      - id: engine/docs
+        kind: worker
+        modelId: engine--docs
+        floor: engine
+        name: docs
+      - id: engine/tests
+        kind: worker
+        modelId: engine--tests
+        floor: engine
+        name: tests
+      - id: engine/web
+        kind: service
+        modelId: engine--web
+        floor: engine
+        name: web
+      - id: engine/engine
+        kind: room
+        modelId: engine--engine
+        floor: engine
+        name: engine
+      - id: town
+        kind: workspace
+        modelId: town
+        name: The town
+      - id: town/mayor
+        kind: manager
+        modelId: town--mayor
+        floor: town
+        name: mayor
+      - id: town/builder
+        kind: worker
+        modelId: town--builder
+        floor: town
+        name: builder
+      - id: town/painter
+        kind: worker
+        modelId: town--painter
+        floor: town
+        name: painter
+      - id: town/api
+        kind: service
+        modelId: town--api
+        floor: town
+        name: api
+      - id: town/town
+        kind: room
+        modelId: town--town
+        floor: town
+        name: town
+      - id: studio/gm
+        kind: manager
+        modelId: studio--gm
+        name: gm
+      - id: studio/nightly
+        kind: schedule
+        modelId: studio--nightly
+        name: nightly
+      - id: studio/gm>engine/lead
+        kind: link
+        modelId: studio--gm>engine--lead
+        name: "seat: studio/gm → engine/lead"
+      - id: engine/lead>engine/kit
+        kind: link
+        modelId: engine--lead>engine--kit
+        name: "manages: engine/lead → engine/kit"
+      - id: engine/lead>engine/docs
+        kind: link
+        modelId: engine--lead>engine--docs
+        name: "manages: engine/lead → engine/docs"
+      - id: engine/lead>engine/tests
+        kind: link
+        modelId: engine--lead>engine--tests
+        name: "manages: engine/lead → engine/tests"
+      - id: studio/gm>town/mayor
+        kind: link
+        modelId: studio--gm>town--mayor
+        name: "seat: studio/gm → town/mayor"
+      - id: town/mayor>town/builder
+        kind: link
+        modelId: town--mayor>town--builder
+        name: "manages: town/mayor → town/builder"
+      - id: town/mayor>town/painter
+        kind: link
+        modelId: town--mayor>town--painter
+        name: "manages: town/mayor → town/painter"
+      - id: town/builder>town/painter
+        kind: link
+        modelId: town--builder>town--painter
+        name: "directs: town/builder → town/painter"
+      - id: engine/kit>engine/tests
+        kind: link
+        modelId: engine--kit>engine--tests
+        name: "directs: engine/kit → engine/tests"
+      - id: studio/nightly>studio/gm
+        kind: link
+        modelId: studio--nightly>studio--gm
+        name: "prompts: studio/nightly → studio/gm"
+      - id: engine/web>engine/lead
+        kind: link
+        modelId: engine--web>engine--lead
+        name: "owns: engine/web → engine/lead"
+      - id: town/api>town/mayor
+        kind: link
+        modelId: town--api>town--mayor
+        name: "owns: town/api → town/mayor"
+      - id: studio/you
+        kind: service
+        modelId: studio--you
+        name: you
+      - id: studio/defaults
+        kind: service
+        modelId: studio--defaults
+        name: defaults
+      - id: studio/gm>studio/you
+        kind: link
+        modelId: studio--gm>studio--you
+        name: "reports: studio/gm → you"
+      - id: studio/defaults>engine
+        kind: link
+        modelId: studio--defaults>engine
+        name: "applies: studio/defaults → engine"
+      - id: studio/defaults>town
+        kind: link
+        modelId: studio--defaults>town
+        name: "applies: studio/defaults → town"
+  three:
+    model: *a3
+    objects: *a4
+  split:
+    model:
+      version: 1
+      id: studio
+      marking: studio
+      floors:
+        - id: engine
+          label: engine
+          manager:
+            id: engine--lead
+            name: lead
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#e2ab8e"
+              mark: claude
+          members:
+            - id: engine--kit
+              name: kit
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#d7e2f2"
+                mark: codex
+            - id: engine--docs
+              name: docs
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#a9c8f2"
+                mark: antigravity
+            - id: engine--tests
+              name: tests
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#f4f4f2"
+                mark: cursor
+          resources:
+            - id: engine--web
+              kind: service
+              label: web
+              sub: :8180
+              state: unknown
+        - id: town
+          label: town
+          manager:
+            id: town--mayor
+            name: mayor
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#d7e2f2"
+              mark: codex
+          members: []
+          resources:
+            - id: town--api
+              kind: service
+              label: api
+              sub: :8190
+              state: unknown
+        - id: build
+          label: build
+          manager:
+            id: build--builder
+            name: builder
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#f4f4f2"
+              mark: cursor
+          members:
+            - id: build--painter
+              name: painter
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#a9c8f2"
+                mark: antigravity
+        - id: switch
+          label: switch
+          manager:
+            id: switch--operator
+            name: operator
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#e2ab8e"
+              mark: claude
+          members:
+            - id: switch--router
+              name: router
+              role: member
+              state: unknown
+              agent:
+                shape: sphere
+                colour: "#f4f4f2"
+                mark: grok
+          resources:
+            - id: switch--gateway
+              kind: service
+              label: gateway
+              sub: :8200
+              state: unknown
+      roof:
+        members:
+          - id: studio--gm
+            name: gm
+            role: manager
+            state: unknown
+            agent:
+              shape: sphere
+              colour: "#f4f4f2"
+              mark: grok
+        resources:
+          - id: studio--nightly
+            kind: schedule
+            label: nightly
+            sub: daily 02:00
+            state: unknown
+          - id: studio--you
+            kind: file
+            label: you
+            sub: the owner
+            state: unknown
+          - id: studio--defaults
+            kind: store
+            label: defaults
+            sub: grants · services
+            state: unknown
+      states:
+        down:
+          tone: critical
+          glyph: cross
+          eyes: down
+        drift:
+          tone: critical
+          glyph: cross
+          eyes: drift
+        needs-you:
+          tone: warning
+          glyph: ask
+          eyes: needs-you
+        working:
+          tone: working
+          glyph: play
+          eyes: working
+        starting:
+          tone: idle
+          glyph: dot
+          eyes: starting
+        idle:
+          tone: idle
+          glyph: dot
+          eyes: idle
+        asleep:
+          tone: done
+          glyph: pause
+          eyes: asleep
+        stopped:
+          tone: off
+          glyph: stop
+          eyes: stopped
+        unknown:
+          tone: idle
+          glyph: dot
+          eyes: unknown
+      words:
+        emptyDesk: desk · empty
+      agents: {}
+      links:
+        - from: studio--gm
+          to: engine--lead
+          kind: seat
+        - from: engine--lead
+          to: engine--kit
+          kind: manages
+        - from: engine--lead
+          to: engine--docs
+          kind: manages
+        - from: engine--lead
+          to: engine--tests
+          kind: manages
+        - from: studio--gm
+          to: town--mayor
+          kind: seat
+        - from: studio--gm
+          to: build--builder
+          kind: seat
+        - from: build--builder
+          to: build--painter
+          kind: manages
+        - from: studio--gm
+          to: switch--operator
+          kind: seat
+        - from: switch--operator
+          to: switch--router
+          kind: manages
+        - from: engine--kit
+          to: engine--tests
+          kind: directs
+        - from: studio--nightly
+          to: studio--gm
+          kind: prompts
+        - from: engine--web
+          to: engine--lead
+          kind: owns
+        - from: town--api
+          to: town--mayor
+          kind: owns
+        - from: switch--gateway
+          to: switch--router
+          kind: owns
+        - from: studio--gm
+          to: studio--you
+          kind: reports
+        - from: studio--defaults
+          to: engine
+          kind: applies
+        - from: studio--defaults
+          to: town
+          kind: applies
+        - from: studio--defaults
+          to: build
+          kind: applies
+        - from: studio--defaults
+          to: switch
+          kind: applies
+      linkKinds:
+        seat:
+          ink: "#7a7f8c"
+          dash: dotted
+        manages:
+          ink: "#3d6fd6"
+        directs:
+          ink: "#8a4fd8"
+          dash: dashed
+        prompts:
+          ink: "#c77d00"
+          dash: dashed
+        owns:
+          ink: "#1f8a6b"
+        reports: *a1
+        applies: *a2
+    objects:
+      - id: studio
+        kind: group
+        modelId: studio
+        name: studio
+      - id: engine
+        kind: workspace
+        modelId: engine
+        name: The engine
+      - id: engine/lead
+        kind: manager
+        modelId: engine--lead
+        floor: engine
+        name: lead
+      - id: engine/kit
+        kind: worker
+        modelId: engine--kit
+        floor: engine
+        name: kit
+      - id: engine/docs
+        kind: worker
+        modelId: engine--docs
+        floor: engine
+        name: docs
+      - id: engine/tests
+        kind: worker
+        modelId: engine--tests
+        floor: engine
+        name: tests
+      - id: engine/web
+        kind: service
+        modelId: engine--web
+        floor: engine
+        name: web
+      - id: engine/engine
+        kind: room
+        modelId: engine--engine
+        floor: engine
+        name: engine
+      - id: town
+        kind: workspace
+        modelId: town
+        name: The town
+      - id: town/mayor
+        kind: manager
+        modelId: town--mayor
+        floor: town
+        name: mayor
+      - id: town/api
+        kind: service
+        modelId: town--api
+        floor: town
+        name: api
+      - id: town/town
+        kind: room
+        modelId: town--town
+        floor: town
+        name: town
+      - id: build
+        kind: workspace
+        modelId: build
+        name: The build team
+      - id: build/builder
+        kind: manager
+        modelId: build--builder
+        floor: build
+        name: builder
+      - id: build/painter
+        kind: worker
+        modelId: build--painter
+        floor: build
+        name: painter
+      - id: switch
+        kind: workspace
+        modelId: switch
+        name: The switch
+      - id: switch/operator
+        kind: manager
+        modelId: switch--operator
+        floor: switch
+        name: operator
+      - id: switch/router
+        kind: worker
+        modelId: switch--router
+        floor: switch
+        name: router
+      - id: switch/gateway
+        kind: service
+        modelId: switch--gateway
+        floor: switch
+        name: gateway
+      - id: switch/switch
+        kind: room
+        modelId: switch--switch
+        floor: switch
+        name: switch
+      - id: studio/gm
+        kind: manager
+        modelId: studio--gm
+        name: gm
+      - id: studio/nightly
+        kind: schedule
+        modelId: studio--nightly
+        name: nightly
+      - id: studio/gm>engine/lead
+        kind: link
+        modelId: studio--gm>engine--lead
+        name: "seat: studio/gm → engine/lead"
+      - id: engine/lead>engine/kit
+        kind: link
+        modelId: engine--lead>engine--kit
+        name: "manages: engine/lead → engine/kit"
+      - id: engine/lead>engine/docs
+        kind: link
+        modelId: engine--lead>engine--docs
+        name: "manages: engine/lead → engine/docs"
+      - id: engine/lead>engine/tests
+        kind: link
+        modelId: engine--lead>engine--tests
+        name: "manages: engine/lead → engine/tests"
+      - id: studio/gm>town/mayor
+        kind: link
+        modelId: studio--gm>town--mayor
+        name: "seat: studio/gm → town/mayor"
+      - id: studio/gm>build/builder
+        kind: link
+        modelId: studio--gm>build--builder
+        name: "seat: studio/gm → build/builder"
+      - id: build/builder>build/painter
+        kind: link
+        modelId: build--builder>build--painter
+        name: "manages: build/builder → build/painter"
+      - id: studio/gm>switch/operator
+        kind: link
+        modelId: studio--gm>switch--operator
+        name: "seat: studio/gm → switch/operator"
+      - id: switch/operator>switch/router
+        kind: link
+        modelId: switch--operator>switch--router
+        name: "manages: switch/operator → switch/router"
+      - id: engine/kit>engine/tests
+        kind: link
+        modelId: engine--kit>engine--tests
+        name: "directs: engine/kit → engine/tests"
+      - id: studio/nightly>studio/gm
+        kind: link
+        modelId: studio--nightly>studio--gm
+        name: "prompts: studio/nightly → studio/gm"
+      - id: engine/web>engine/lead
+        kind: link
+        modelId: engine--web>engine--lead
+        name: "owns: engine/web → engine/lead"
+      - id: town/api>town/mayor
+        kind: link
+        modelId: town--api>town--mayor
+        name: "owns: town/api → town/mayor"
+      - id: switch/gateway>switch/router
+        kind: link
+        modelId: switch--gateway>switch--router
+        name: "owns: switch/gateway → switch/router"
+      - id: studio/you
+        kind: service
+        modelId: studio--you
+        name: you
+      - id: studio/defaults
+        kind: service
+        modelId: studio--defaults
+        name: defaults
+      - id: studio/gm>studio/you
+        kind: link
+        modelId: studio--gm>studio--you
+        name: "reports: studio/gm → you"
+      - id: studio/defaults>engine
+        kind: link
+        modelId: studio--defaults>engine
+        name: "applies: studio/defaults → engine"
+      - id: studio/defaults>town
+        kind: link
+        modelId: studio--defaults>town
+        name: "applies: studio/defaults → town"
+      - id: studio/defaults>build
+        kind: link
+        modelId: studio--defaults>build
+        name: "applies: studio/defaults → build"
+      - id: studio/defaults>switch
+        kind: link
+        modelId: studio--defaults>switch
+        name: "applies: studio/defaults → switch"
+    as:
+      town/builder: build/builder
+      town/painter: build/painter
+show:
+  show: 1
+  title: Workspace groups
+  states:
+    exploded:
+      opening: all
+      open: true
+  timeline:
+    - say:
+        title: Separate workspaces
+        text: engine and town, each a workspace of its own, each with its own manager.
+      building: apart
+      hold: 3s
+    - say:
+        title: doz group new studio --manager gm
+        text: The group's manager comes down onto the roof; the two workspaces become
+          its floors.
+      building: two
+      state: exploded
+      hold: 4s
+    - say:
+        title: doz group add studio switch
+        text: A member added becomes a floor.
+      building: three
+      state: exploded
+      hold: 4s
+    - say:
+        title: A problem rises
+        text: switch's router needs a person; its manager asks gm, and gm answers. Only
+          what needs you reaches you.
+      set:
+        switch/router: needs-you
+        switch/operator>switch/router:
+          ants: true
+        studio/gm>switch/operator:
+          ants: true
+        studio/gm: working
+        studio/gm>studio/you:
+          ants: true
+      hold: 5s
+    - say:
+        title: Defaults for every member
+        text: The group's grants, services and schedules apply to every floor.
+      set:
+        switch/router: working
+        switch/operator>switch/router:
+          ants: false
+        studio/gm>switch/operator:
+          ants: false
+        studio/gm>studio/you:
+          ants: false
+        studio/defaults>engine:
+          ants: true
+        studio/defaults>town:
+          ants: true
+        studio/defaults>switch:
+          ants: true
+      hold: 4s
+    - say:
+        title: doz group split
+        text: A lead and its helpers move onto a floor of their own.
+      building: split
+      set:
+        studio/defaults>engine:
+          ants: false
+        studio/defaults>town:
+          ants: false
+        studio/defaults>switch:
+          ants: false
+      hold: 5s
+</script><img src="images/doz-v0.60.19/1-group.jpg" alt="Workspace groups, step by step: separate workspaces each with a manager; a group manager arrives on the roof; the workspaces become its floors; a problem in a member&#x27;s room rises to the group manager and only what needs a person reaches you; the group&#x27;s defaults, grants and services reach every member; a lead and its helpers split off into a floor of their own" width="1240" height="800" loading="lazy" decoding="async"></isometric-diagram></div></figure>
 <p>Dozable 0.60.19 adds workspace groups. A group gathers several workspaces under one group manager, an agent that watches all of them, answers what their own managers can&#x27;t, and brings to you only what needs a person.</p>
 <p>It&#x27;s on the <a href="https://dozable.com/docs/install-upgrade-uninstall">stable channel</a> now, as 0.60.19.</p>
 <h2 id="a-group-and-its-manager">A group and its manager<a class="anchor" href="#a-group-and-its-manager" aria-label="Link to this section">#</a></h2>
@@ -112,6 +1550,6 @@ doz group start studio</code></pre></figure>
   <p>Requires Apple silicon and macOS 26 or later.</p>
   <p>&copy; 2026 Johno Scott. Released under the MIT licence.</p>
 </div></footer>
-<div class="zoom-views"><div class="zoom-view" id="zoom-1" role="dialog" aria-label="A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program&#x27;s logo"><a class="zoom-backdrop" href="#fig-1" aria-label="Close" tabindex="-1"></a><figure><img src="images/doz-v0.60.19/1-group.jpg" alt="A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program&#x27;s logo" loading="lazy" decoding="async"><figcaption>A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program&#x27;s logo</figcaption></figure><a class="zoom-close" href="#fig-1" aria-label="Close">&times;</a></div></div>
+<script type="module" src="../vendor/isometric-engine-0.49.0/dozable-marks.js"></script>
 </body>
 </html>
