@@ -163,7 +163,13 @@
 <tbody>
 <tr><td>Dozable is running · 0.50.7</td><td>It runs, and this is its version. The next line says whether it stays running with nothing open (&quot;Always on&quot;) and how many sandboxes run.</td></tr><tr><td>Dozable is stopped</td><td>Nothing runs. <strong>Start Dozable</strong>, or any <code>doz</code> command, starts it.</td></tr><tr><td>Dozable is stopped until a doz command starts it</td><td>You stopped it with <code>doz daemon stop</code> (or the menu): it stays stopped until you start it — &quot;or your next login&quot; when a login item starts it at login.</td></tr><tr><td>Dozable was started from ssh — it cannot read your Keychain</td><td>It was started over ssh, where your login Keychain is locked, so it cannot use your Claude login. <strong>Restart Dozable</strong> starts a new one from your desktop session, which can.</td></tr><tr><td>Dozable runs an older build (0.50.6) — Restart to update</td><td>doz was upgraded while the daemon ran. <strong>Restart Dozable</strong> switches to the new version.</td></tr><tr><td>doz is not installed</td><td>The app found no doz (it looks at <code>/opt/homebrew/bin/doz</code>, <code>/usr/local/bin/doz</code> and <code>~/.local/bin/doz</code>). <strong>How to Install doz…</strong> opens this manual&#x27;s install page.</td></tr><tr><td>doz 0.50.3 is older than this app needs</td><td>Upgrade doz (<code>doz upgrade -y</code>). Meanwhile the menu still shows the state and offers Start, Stop, Restart and Open Dashboard.</td></tr>
 </tbody></table></div>
-<p>The icon is filled while the daemon runs, outlined when it is stopped, a warning triangle when a Restart is due, and hollow when there is no doz.</p>
+<p>The icon is Dozable&#x27;s toy bulldozer; its rear wheel is a light that shows the state:</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table: What the menu shows"><table>
+<thead><tr><th scope="col">the wheel</th><th scope="col">what it means</th></tr></thead>
+<tbody>
+<tr><td>green</td><td>The daemon runs.</td></tr><tr><td>amber</td><td>An agent needs you: it stopped restarting, waits for your consent or its account, or asks a question only you can answer. The line under the first says which; choosing it opens the dashboard.</td></tr><tr><td>grey (the icon dimmed)</td><td>The daemon is stopped.</td></tr><tr><td>red</td><td>Something needs attention: a Restart is due, the state cannot be read, or there is no doz. The menu&#x27;s first line says what.</td></tr><tr><td>none</td><td>The app has not read the state yet (a moment after it opens).</td></tr>
+</tbody></table></div>
+<p>The icon is drawn for a light and a dark menu bar, and follows when the menu bar changes.</p>
 <h2 id="what-it-does">What it does<a class="anchor" href="#what-it-does" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Start Dozable</strong> — the same as <code>doz daemon start</code>.</li>
@@ -208,7 +214,6 @@ doz daemon login-item           <span class="c"># who starts the daemon at login
 <h2 id="not-yet">Not yet<a class="anchor" href="#not-yet" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>It shows the default store only (the one <code>doz</code> uses when you give it no <code>--store</code>).</li>
-<li>Its icon is a placeholder.</li>
 </ul>
 <!-- /manual text -->
 </div>

@@ -260,6 +260,7 @@ schedules:
 folders:
   notes: { x-dozable: { lifetime: run } }                     # in a standing space: this one lasts one run
 agent_defaults: { x-dozable: { isolation: vm } }              # where a workspace&#x27;s new workers run (3.1: where: sandbox)</code></pre></figure>
+<p><code>x-dozable: { workers: { bypass: true } }</code> at the top makes the workspace&#x27;s No-fence Claude Code workers start with their permissions bypassed, as <code>doz workspace edit W --worker-bypass on</code> does (<a href="workspaces#workers">Workers</a>): each up sets the workspace&#x27;s setting as the file says (not written is off), the plan names it beside each No-fence agent, and an up that turns it on is yours, or an agent&#x27;s that runs as you, or a trusted agent&#x27;s.</p>
 <h3 id="places-x-dozableplaces-and-where">Places: <code>x-dozable.places</code> and <code>where:</code><a class="anchor" href="#places-x-dozableplaces-and-where" aria-label="Link to this section">#</a></h3>
 <p>A <strong>place</strong> is where an agent runs: a Sandbox, a fenced session on this Mac, or an unfenced one that acts as you. Declare your places under <code>x-dozable.places</code> and put each agent in one with <code>where:</code>:</p>
 <figure class="code"><figcaption data-gen><span>yaml</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (yaml)"><code>doz: space/3.1
