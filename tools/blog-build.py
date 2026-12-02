@@ -373,8 +373,8 @@ ZOOM_GLYPH = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true
               'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>')
 
 
-ENGINE = 'isometric-engine-0.49.0'   # vendor/<ENGINE>/: isometric-diagram.js + the stack and block parts it loads beside itself
-                                      # (npm 0.49.0, package-sha256 46504a7f…) + dozable-marks.js
+ENGINE = 'isometric-engine-0.49.2'   # vendor/<ENGINE>/: isometric-diagram.js + the stack and block parts it loads beside itself
+                                      # (npm 0.49.2, package-sha256 2fea5c29…) + dozable-marks.js
 
 
 def live_md(spec):
