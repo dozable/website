@@ -4,7 +4,7 @@ description: "In chat, every agent is someone: a participant with a name, and a 
 url: https://dozable.com/docs/tokens-and-identity
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 43
 ---
 # Tokens and identity

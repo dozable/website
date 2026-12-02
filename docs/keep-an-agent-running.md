@@ -4,7 +4,7 @@ description: "An agent you rely on — one you reach from your phone through Rem
 url: https://dozable.com/docs/keep-an-agent-running
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 45
 ---
 # Keep an agent running
@@ -245,5 +245,5 @@ This Mac's Needs you has it too, and each workspace that keeps agents gets a car
 "my helper is idle" from "my helper can't reach its model". All of it clears when the checks pass again. Nothing is
 restarted because of it.
 
-A Claude Code conversation you started yourself, in a terminal, can be moved into Dozable and kept from the start:
-`doz agent new gm --from claude:ID --no-fence --keep` ([Continue an agent you already run](https://dozable.com/docs/continue-an-agent-you-already-run.md)).
+A Claude Code conversation you started yourself, in a terminal, can be moved into Dozable, and it is kept from the start:
+`doz agent new gm --from claude:ID --no-fence` (`--no-keep` leaves it unkept; [Continue an agent you already run](https://dozable.com/docs/continue-an-agent-you-already-run.md)).

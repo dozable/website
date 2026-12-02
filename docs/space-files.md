@@ -4,7 +4,7 @@ description: "A space file describes a workspace in one YAML file, NAME.workspac
 url: https://dozable.com/docs/space-files
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 39
 ---
 # Space files

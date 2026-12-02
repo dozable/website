@@ -4,7 +4,7 @@ description: "Some settings need a tool inside the sandbox to be useful: \"GitHu
 url: https://dozable.com/docs/the-tools-layer
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 19
 ---
 # Managed tools

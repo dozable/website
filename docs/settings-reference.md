@@ -4,7 +4,7 @@ description: "This Mac's settings are in one file, ~/.config/doz/doz.toml (under
 url: https://dozable.com/docs/settings-reference
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 15
 ---
 # Settings reference

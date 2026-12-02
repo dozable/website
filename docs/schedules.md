@@ -4,7 +4,7 @@ description: "A schedule types a prompt into an agent on a timer: every 15 minut
 url: https://dozable.com/docs/schedules
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 48
 ---
 # Schedules

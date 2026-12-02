@@ -4,7 +4,7 @@ description: "Dozable does not come with a process. It gives you the parts — a
 url: https://dozable.com/docs/bring-your-own-process
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 42
 ---
 # Bring your own process: a worked example

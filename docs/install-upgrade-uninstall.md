@@ -4,7 +4,7 @@ description: "doz is one command-line program. It comes with everything it needs
 url: https://dozable.com/docs/install-upgrade-uninstall
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 2
 ---
 # Installing, upgrading and uninstalling

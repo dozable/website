@@ -4,7 +4,7 @@ description: "Dozable runs teams of AI coding agents on your Mac."
 url: https://dozable.com/docs/getting-started
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-02
+updated: 2026-12-03
 chapter: 1
 ---
 # Getting started

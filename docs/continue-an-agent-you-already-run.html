@@ -128,6 +128,8 @@
 </header>
 <details class="toc-m"><summary>On this page</summary>
 <ol>
+<li><a href="#kept-running">Kept running</a>
+</li>
 <li><a href="#what-stays-the-same">What stays the same</a>
 </li>
 <li><a href="#how-the-move-goes">How the move goes</a>
@@ -140,15 +142,20 @@
 </li>
 <li><a href="#when-the-start-fails">When the start fails</a>
 </li>
+<li><a href="#in-a-workspace-or-a-group">In a workspace or a group</a>
+</li>
 <li><a href="#what-is-refused-and-why">What is refused, and why</a>
 </li>
 </ol>
 </details>
 <div class="prose">
 <!-- manual text -->
-<p>You started Claude Code yourself, in a terminal, and it has been working for days: its conversation holds the whole history of the work, and maybe Remote Control is on. <code>doz agent new NAME --from claude:ID</code> moves it into Dozable as an agent — a lasting identity with its own name in chat and its own token — without losing anything: Dozable then keeps it running (<a href="keep-an-agent-running">Keep an agent running</a>), brings it back after a restart or a lost login (<a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a>), and it can become a group&#x27;s manager.</p>
+<p>You started Claude Code yourself, in a terminal, and it has been working for days: its conversation holds the whole history of the work, and maybe Remote Control is on. <code>doz agent new NAME --from claude:ID</code> moves it into Dozable as an agent — a lasting identity with its own name in chat and its own token — without losing anything: Dozable then keeps it running (<a href="keep-an-agent-running">Keep an agent running</a>), brings it back after a restart or a lost login (<a href="after-a-restart-or-a-lost-login">After a restart or a lost login</a>), and it can become a workspace&#x27;s or a group&#x27;s manager — in its own session, never as a second copy.</p>
 <figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>doz agent new gm --from claude:0b7c1f2e-… --no-fence --dry-run   <span class="c"># what would happen; nothing changes</span>
-doz agent new gm --from claude:0b7c1f2e-… --no-fence --keep      <span class="c"># move it, and keep it running</span></code></pre></figure>
+doz agent new gm --from claude:0b7c1f2e-… --no-fence             <span class="c"># move it; it is kept running</span>
+doz agent new gm --from claude:0b7c1f2e-… --no-fence --no-keep   <span class="c"># move it, but don&#x27;t keep it running</span></code></pre></figure>
+<h2 id="kept-running">Kept running<a class="anchor" href="#kept-running" aria-label="Link to this section">#</a></h2>
+<p>A moved agent is <strong>kept</strong> by default: when it dies Dozable restarts it, and after a restart of your Mac or a new login it comes back as itself — the same conversation, the same command. Keeping is your consent to that, so only someone who may run it as it runs may keep it: you, an agent that runs as you (while <code>trust.agents_act_as_you</code> is on), or a trusted agent. When an agent below that moves a conversation, the move still happens, but the agent is not kept, and the plan says so and who may keep it (<code>doz sessions keep @mac gm</code> keeps it later). <code>--keep</code> insists: below that line it is refused and nothing is done. <code>--no-keep</code> moves it unkept.</p>
 <p>The id is the conversation&#x27;s (Claude Code shows it with <code>/status</code>; <code>doz sessions find-conversation @mac --folder DIR</code> lists a folder&#x27;s). From inside Claude Code itself, <code>claude:self</code> names its own conversation.</p>
 <h2 id="what-stays-the-same">What stays the same<a class="anchor" href="#what-stays-the-same" aria-label="Link to this section">#</a></h2>
 <p>The agent sees nothing change:</p>
@@ -169,8 +176,8 @@ doz agent new gm --from claude:0b7c1f2e-… --no-fence --keep      <span class="
 <p>Two programs never hold one conversation: if two already have it open, the move is refused, naming both, and nothing changes.</p>
 <p><code>doz agent show gm</code> follows a move (and <code>--json</code> carries it as <code>move</code>). On a terminal the command follows it to its end; <code>--no-wait</code> returns once Dozable has taken it, and so does a run with no terminal (a script) unless you give <code>--wait</code>. An agent moving itself always returns once Dozable has taken it, <code>--wait</code> included (it says so): its own turn must end before the move can go on, so waiting for the move would only wait on itself.</p>
 <h2 id="an-agent-can-move-itself">An agent can move itself<a class="anchor" href="#an-agent-can-move-itself" aria-label="Link to this section">#</a></h2>
-<p>Run from Claude Code&#x27;s own tool shell, the command returns at once (&quot;Accepted: gm moves into Dozable when this turn ends&quot;), because its own turn must end first. The agent says what it did and ends its turn; Dozable then finishes the move by itself — even if Dozable restarts in between. The moved agent reads what happened with <code>doz agent show gm</code>.</p>
-<figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>doz agent new gm --from claude:self --no-fence --keep --yes --timeout 5m</code></pre></figure>
+<p>Run from Claude Code&#x27;s own tool shell, the command returns at once (&quot;Accepted: gm moves into Dozable when this turn ends and is kept running&quot;), because its own turn must end first. The agent says what it did and ends its turn; Dozable then finishes the move by itself — even if Dozable restarts in between. The moved agent reads what happened with <code>doz agent show gm</code>.</p>
+<figure class="code"><figcaption data-gen><span>bash</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (bash)"><code>doz agent new gm --from claude:self --no-fence --yes --timeout 5m</code></pre></figure>
 <h2 id="what-is-lost-and-how-to-keep-it">What is lost, and how to keep it<a class="anchor" href="#what-is-lost-and-how-to-keep-it" aria-label="Link to this section">#</a></h2>
 <p>The terminal&#x27;s copy ends, and with it:</p>
 <ul>
@@ -183,6 +190,8 @@ doz agent new gm --from claude:0b7c1f2e-… --no-fence --keep      <span class="
 <p>When the terminal&#x27;s copy has ended, Claude reconnects the resumed conversation to the Remote Control session it records, so the link stays the same. If Claude says the old session is gone, Dozable makes a new one (with <code>mac.remote_control reconnect</code>) and the move says plainly that the link is new — open it again on the phone.</p>
 <h2 id="when-the-start-fails">When the start fails<a class="anchor" href="#when-the-start-fails" aria-label="Link to this section">#</a></h2>
 <p>If the resumed Claude exits at once (a flag it no longer accepts, say), the move says so with its last lines and the exact command to run it by hand in a terminal (<code>cd ~/work/town &amp;&amp; claude --resume … (with its variables FOO, …)</code> — the variables are named, never shown). The conversation is intact: nothing deletes it. The agent stays.</p>
+<h2 id="in-a-workspace-or-a-group">In a workspace or a group<a class="anchor" href="#in-a-workspace-or-a-group" aria-label="Link to this section">#</a></h2>
+<p>The moved agent is one conversation in one session, and stays so. Make it a workspace&#x27;s manager (<code>doz workspace new town --folder ~/work/town --manager gm --manager-isolation unfenced</code>) or a group&#x27;s (<code>doz group new studio --manager gm</code>), and <code>start</code> <strong>binds</strong> the seat to its session: nothing new is started, chat reaches it by its inbox as before, its Remote Control stays, and the workspace&#x27;s brief arrives in it as the room&#x27;s first message. If its session has ended, <code>start</code> resumes it — the same conversation, with its own command and flags. A workspace&#x27;s seat must say the way it runs: one moved with <code>--no-fence</code> is named with <code>--manager-isolation unfenced</code> (start says so if not). It is never added as a worker: that would be a second copy of it.</p>
 <h2 id="what-is-refused-and-why">What is refused, and why<a class="anchor" href="#what-is-refused-and-why" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Another place:</strong> <code>--where</code> is <code>mac</code> only for now — a conversation started on this Mac can&#x27;t move into a Sandbox and stay the same.</li>
@@ -206,6 +215,8 @@ doz agent new gm --from claude:0b7c1f2e-… --no-fence --keep      <span class="
 <nav class="toc" aria-label="On this page">
 <h2>On this page</h2>
 <ol>
+<li><a href="#kept-running">Kept running</a>
+</li>
 <li><a href="#what-stays-the-same">What stays the same</a>
 </li>
 <li><a href="#how-the-move-goes">How the move goes</a>
@@ -217,6 +228,8 @@ doz agent new gm --from claude:0b7c1f2e-… --no-fence --keep      <span class="
 <li><a href="#remote-control">Remote Control</a>
 </li>
 <li><a href="#when-the-start-fails">When the start fails</a>
+</li>
+<li><a href="#in-a-workspace-or-a-group">In a workspace or a group</a>
 </li>
 <li><a href="#what-is-refused-and-why">What is refused, and why</a>
 </li>
