@@ -5,8 +5,38 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.19 - workspace groups</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.19</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.19"/>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>Dozable 0.60.19 gathers workspaces into groups under one manager, brings agents you already run under Dozable, and keeps your agents working through an upgrade.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.19/1-group.jpg" alt="A workspace group drawn as a building: the group manager at the top, each member workspace a floor below it with its manager at a desk, every agent shown by its program&amp;#x27;s logo" width="1240" height="800" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Dozable 0.60.19 adds workspace groups. A group gathers several workspaces under one group manager, an agent that watches all of them, answers what their own managers can&amp;#x27;t, and brings to you only what needs a person.&lt;/p&gt;
+&lt;p&gt;It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.19.&lt;/p&gt;
+&lt;h2 id="a-group-and-its-manager"&gt;A group and its manager&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.19#a-group-and-its-manager" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;doz group new studio --manager gm
+doz group add studio site docs tools
+doz group start studio&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;The group manager runs as a kept agent in the group&amp;#x27;s folder, or takes over one you already have running. It sits in each member&amp;#x27;s main room, so a problem with any member&amp;#x27;s agent reaches it. Settings you give the group with &lt;code&gt;doz group edit --defaults&lt;/code&gt; apply to every member, and grants, services and schedules can belong to a whole group. &lt;code&gt;doz group show&lt;/code&gt; says who watches each member. &lt;a href="https://github.com/dozable/dozable/blob/v0.60.19/docs/manual/50-workspace-groups.md"&gt;Workspace groups&lt;/a&gt; in the manual has the rest, including moving helpers into a new workspace with &lt;code&gt;doz group split&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="the-group-drawn"&gt;The group, drawn&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.19#the-group-drawn" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A group&amp;#x27;s page in the dashboard draws it as a building: the group on the ground, one floor for each member workspace, the manager&amp;#x27;s desk on top. Drag to move it, pinch or ⌘-scroll to zoom, and double-click to fit it again. Each agent is drawn by the program it runs, with that program&amp;#x27;s logo on its desk (Claude, Codex, Antigravity, Cursor and Grok), and clicking one opens its workspace.&lt;/p&gt;
+&lt;h2 id="bring-an-agent-you-already-run"&gt;Bring an agent you already run&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.19#bring-an-agent-you-already-run" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz agent new NAME --from claude:ID&lt;/code&gt; moves a Claude Code conversation you started in a terminal under Dozable. Nothing changes for it: the same conversation, folder and Remote Control link. Dozable waits for its turn to end before it moves. &lt;a href="https://github.com/dozable/dozable/blob/v0.60.19/docs/manual/49-continue-an-agent-you-already-run.md"&gt;Continue an agent you already run&lt;/a&gt; explains it. &lt;code&gt;doz bot&lt;/code&gt; is now &lt;code&gt;doz agent&lt;/code&gt;; the old name still works.&lt;/p&gt;
+&lt;h2 id="agents-keep-working-through-an-upgrade"&gt;Agents keep working through an upgrade&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.19#agents-keep-working-through-an-upgrade" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;After &lt;code&gt;doz upgrade&lt;/code&gt; (or &lt;code&gt;brew upgrade&lt;/code&gt;) the new daemon adopts every running agent without restarting it, and a message to a fenced agent arrives straight away. Agents Dozable runs are reached by inbox in their own session, so a question in a worker&amp;#x27;s room reaches the worker.&lt;/p&gt;
+&lt;h2 id="also-since-06010"&gt;Also since 0.60.10&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.19#also-since-06010" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fenced workers do their job:&lt;/strong&gt; a Fenced Claude Code worker may use every tool without asking, because the fence already limits which files and hosts it can reach. A No-fence worker, which acts as you, still asks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No folder-trust stop:&lt;/strong&gt; a No-fence Claude agent that you or a trusted agent start no longer stops at Claude&amp;#x27;s &amp;quot;trust this folder?&amp;quot; question.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clearer messages:&lt;/strong&gt; a locked login keychain is reported as locked, with how to unlock it, rather than as an expired login.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then open a group&amp;#x27;s page in the dashboard.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Services and schedules - what outlives your agent</title>
     <id>https://dozersandbox.com/blog/services-and-schedules</id>
