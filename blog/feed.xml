@@ -183,6 +183,30 @@ doz hold test -- npm test                  &lt;span class="c"&gt;# when it ends 
 &lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then try &lt;code&gt;doz hold claude&lt;/code&gt; in a project folder. &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;Terminals and sessions&lt;/a&gt; in the manual has every option.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <title>The Admin workspace template - one agent with your full access</title>
+    <id>https://dozersandbox.com/blog/admin-template</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/admin-template"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Dozable 0.60.47 adds the Admin workspace template, first in the list, with one Claude Code agent that runs unfenced and acts as you, for the jobs that need your whole Mac, and it says so plainly every time it starts.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;Every workspace template Dozable shipped until now kept its agents fenced: held to their folder, with the network through Dozable&amp;#x27;s proxy and your Keychain closed. That&amp;#x27;s the right default for agents working on a project. But some jobs are about the Mac itself, like tidying up, installing and updating tools, looking after other agents or signing a build, and a fence gets in the way of every one of them.&lt;/p&gt;
+&lt;p&gt;0.60.47 adds a template for that, first in the list: &lt;strong&gt;Admin&lt;/strong&gt;.&lt;/p&gt;
+&lt;h2 id="what-it-is"&gt;What it is&lt;a class="anchor" href="https://dozable.com/blog/admin-template#what-it-is" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;One Claude Code agent, named &lt;code&gt;admin&lt;/code&gt;, in a workspace with a room where you talk to it. It runs &lt;strong&gt;unfenced&lt;/strong&gt;: it acts as you, with your files, your Keychain and your network, just like a program you start in your own terminal. Nothing filters what it reaches.&lt;/p&gt;
+&lt;p&gt;That&amp;#x27;s a real choice, so Dozable shows it wherever the agent appears:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;In the dashboard&lt;/strong&gt;, the Admin card in New workspace carries &amp;quot;Unfenced — acts as you&amp;quot;. When you choose it, the screen says what that means, and &lt;strong&gt;Create and start&lt;/strong&gt; stays off until you tick &amp;quot;Yes, admin acts as me&amp;quot;. The tick is never set for you.&lt;/p&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;In the terminal&lt;/strong&gt;, &lt;code&gt;doz workspace templates&lt;/code&gt; lists it as &lt;code&gt;admin (unfenced · acts as you)&lt;/code&gt;, and making one needs &lt;code&gt;--yes&lt;/code&gt;, which is your confirmation:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz workspace new mac-admin --template admin --yes&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;At every start.&lt;/strong&gt; The confirmation isn&amp;#x27;t a one-time thing. Each time the workspace starts or wakes, the agent is confirmed again, and waking it from the dashboard asks for the same tick.&lt;/p&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="when-to-use-which"&gt;When to use which&lt;a class="anchor" href="https://dozable.com/blog/admin-template#when-to-use-which" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Use &lt;strong&gt;Admin&lt;/strong&gt; when the work is the Mac itself and you&amp;#x27;d otherwise do it in your own terminal. For work on a project, &lt;strong&gt;One agent&lt;/strong&gt; is right after it in the list: the same single agent, fenced to the project&amp;#x27;s folder. The other templates (a builder and a reviewer, fix-it, video) keep their agents fenced or in a Sandbox, as before.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then open New workspace in the dashboard, or run &lt;code&gt;doz workspace templates admin&lt;/code&gt; to see the whole template. &lt;a href="https://dozable.com/docs/workspaces"&gt;Workspaces&lt;/a&gt; in the manual has the details.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.19 - workspace groups</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.19</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.19"/>
