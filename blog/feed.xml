@@ -5,8 +5,154 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-02T00:00:00Z</updated>
+  <updated>2026-12-09T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>When an agent stops, the terminal stays</title>
+    <id>https://dozersandbox.com/blog/when-an-agent-stops</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/when-an-agent-stops"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>In Dozable 0.60.41 a terminal attached to an agent stays connected when its program ends, and a panel says what happened, counts down to a restart and offers the keys that apply.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/when-an-agent-stops/1-countdown.jpg" alt="A terminal attached to a kept worker whose program has just failed: under the Dozable wordmark and a countdown bar, a panel says it exited with code 1 and is restarting in 30 seconds, and explains restart now, end and detach" width="1756" height="1322" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Until now, when the program in a session ended, &lt;code&gt;doz attach&lt;/code&gt; ended too and dropped you back to your shell, with a line saying what happened. For an agent you keep running that was the wrong moment to leave: Dozable was about to start it again, and you had to attach again to see it.&lt;/p&gt;
+&lt;p&gt;In 0.60.41 the terminal stays. A panel is drawn over the program&amp;#x27;s last screen and says what happened and what comes next. When the next program starts, it appears in the same terminal.&lt;/p&gt;
+&lt;h2 id="what-the-panel-says"&gt;What the panel says&lt;a class="anchor" href="https://dozable.com/blog/when-an-agent-stops#what-the-panel-says" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A kept agent counts down to its restart, and Claude Code comes back with the same conversation. The bar under the wordmark is the time left. Nothing needs to be pressed: leave the terminal, and the program is back when the bar runs out.&lt;/p&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/when-an-agent-stops/2-ended.jpg" alt="A session that ended on its own and isn&amp;#x27;t kept: the panel says it ended normally and explains each key: restart it in this terminal, keep it running, or detach" width="1756" height="1322" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;A session that ended and isn&amp;#x27;t kept waits for you, and each key is explained where the terminal has room:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;r restart&lt;/strong&gt;: start it again now, in this terminal (the same conversation, for Claude Code).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;k keep running&lt;/strong&gt;: restart it now, and again whenever it exits.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;e end&lt;/strong&gt;: leave it ended, or cancel a restart that&amp;#x27;s counting down.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;d detach&lt;/strong&gt;: back to your shell. A kept agent still restarts, in the background.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If a restart can&amp;#x27;t happen, for example because the conversation is open in another Claude window, the panel says where it&amp;#x27;s open and offers &lt;strong&gt;f&lt;/strong&gt; to start it with a new conversation.&lt;/p&gt;
+&lt;h2 id="the-wordmark"&gt;The wordmark&lt;a class="anchor" href="https://dozable.com/blog/when-an-agent-stops#the-wordmark" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The panel&amp;#x27;s Dozable wordmark draws and erases itself, in a different style each time: a game of pong where the word stood, a starfield it assembles out of, a beetle that nibbles the letters, ants carrying the pixels away, a bulldozer that shoves it off the edge, a steam train that sets it down before a bullet train tears it away, and ten more.&lt;/p&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/when-an-agent-stops/3-wordmark.jpg" alt="The wordmark half-assembled out of a starfield" width="1756" height="642" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;It only moves while someone is watching: the terminal has focus, the Mac is in use and a key was pressed there in the last five minutes. During a countdown the word stands still and only the bar moves. To choose a style or stop the motion:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.wordmark_animation train     &lt;span class="c"&gt;# always this style; or random&lt;/span&gt;
+doz config set ui.motion reduced                &lt;span class="c"&gt;# keep it still&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;Terminals and sessions&lt;/a&gt; in the manual has every state the panel can show.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Watch a session, and keep a status line</title>
+    <id>https://dozersandbox.com/blog/watch-and-terminal-frame</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/watch-and-terminal-frame"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>In Dozable 0.60.41 you can attach to an agent read-only with doz attach --watch, and an optional terminal frame keeps one row for which session you're in, where it runs and whether you're in control, in six themes, with a click to open the menu.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/watch-and-terminal-frame/1-frame.jpg" alt="A Claude Code session in a terminal with Dozable&amp;#x27;s frame on its bottom row: the session&amp;#x27;s name, this Mac, in control, and the key for the menu" width="1756" height="1242" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Attaching to an agent from a second terminal used to mean two keyboards on one program. Every key you pressed went to the agent, and resizing your window resized its screen for the other terminal too. Two changes in 0.60.41 make a second terminal safe, and make it obvious which one you&amp;#x27;re in.&lt;/p&gt;
+&lt;h2 id="watching"&gt;Watching&lt;a class="anchor" href="https://dozable.com/blog/watch-and-terminal-frame#watching" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz attach @mac docs-site --watch&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;code&gt;--watch&lt;/code&gt; attaches read-only. You see everything the agent does, live, but your keys never reach it and your window&amp;#x27;s size never changes its screen. That&amp;#x27;s enforced by Dozable&amp;#x27;s daemon, not just by your terminal, so a watcher can&amp;#x27;t type into a session by accident. You&amp;#x27;re told you&amp;#x27;re watching when you attach, and again if you type.&lt;/p&gt;
+&lt;p&gt;To start typing, press Ctrl-] then &lt;strong&gt;c&lt;/strong&gt; to take control. &lt;strong&gt;w&lt;/strong&gt; goes back to watching.&lt;/p&gt;
+&lt;h2 id="the-terminal-frame"&gt;The terminal frame&lt;a class="anchor" href="https://dozable.com/blog/watch-and-terminal-frame#the-terminal-frame" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/watch-and-terminal-frame/2-frame-watching.jpg" alt="The same session watched from another terminal: the frame says watching, read only" width="1756" height="1242" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;The frame keeps the bottom row of your terminal for Dozable. It shows which session you&amp;#x27;re attached to, where it runs, whether you&amp;#x27;re in control or watching, and the key for the menu. The program is told it has one row fewer, so nothing it draws is hidden, and the row comes back whenever the program clears the screen.&lt;/p&gt;
+&lt;p&gt;It&amp;#x27;s off by default while we try it in more terminals. Turn it on for one attach, or for good:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz attach @mac docs-site --frame
+doz config set ui.terminal_frame on&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h3 id="themes"&gt;Themes&lt;a class="anchor" href="https://dozable.com/blog/watch-and-terminal-frame#themes" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The frame&amp;#x27;s row comes in six themes, all in Dozable&amp;#x27;s colours: plain, inverse, gradient, segments, badges and rule. Attach with the frame on, press Ctrl-] then &lt;strong&gt;t&lt;/strong&gt;, and move through the list to see each one. Enter keeps the one you like, and Esc leaves things as they were. You can also set it directly:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.terminal_frame_theme gradient&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h3 id="clicking-the-frame"&gt;Clicking the frame&lt;a class="anchor" href="https://dozable.com/blog/watch-and-terminal-frame#clicking-the-frame" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;When the program in the session uses the mouse (vim with &lt;code&gt;mouse=a&lt;/code&gt;, tmux with &lt;code&gt;mouse on&lt;/code&gt;, and most agents), a click on the frame&amp;#x27;s row opens the Ctrl-] menu, and a click on a line of the menu chooses it. A mark at the right end of the row shows whether the program has the mouse on. When it doesn&amp;#x27;t, your clicks go to your terminal as usual, so selecting text still works. To turn the clicks off:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.terminal_frame_mouse off&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;If you try it, we&amp;#x27;d like to hear how it looks in your terminal. &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;Terminals and sessions&lt;/a&gt; in the manual has the details.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Ctrl-] opens a menu</title>
+    <id>https://dozersandbox.com/blog/the-attach-menu</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/the-attach-menu"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>In Dozable 0.60.41 Ctrl-] in doz attach opens a panel with the session you're in, every session in the same place, and keys to switch, watch, keep, restart or end, each with a question first.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/the-attach-menu/1-menu.jpg" alt="The attach menu over a Claude Code session: the Dozable wordmark, the session you&amp;#x27;re attached to, the sessions running on this Mac and what each key does" width="1926" height="1482" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Ctrl-] has always been the way out of &lt;code&gt;doz attach&lt;/code&gt;. Pressed once, it showed a single line of keys over the bottom of your terminal; pressed twice, it detached. In 0.60.41 the single line is a menu that grows up from the bottom of the terminal.&lt;/p&gt;
+&lt;h2 id="what-it-shows"&gt;What it shows&lt;a class="anchor" href="https://dozable.com/blog/the-attach-menu#what-it-shows" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The session you&amp;#x27;re attached to comes first: its program, what the agent is doing (idle, working, done), whether Dozable keeps it running, and whether you&amp;#x27;re in control or watching. Under it are the sessions in the same place, each with its state and folder.&lt;/p&gt;
+&lt;p&gt;The program&amp;#x27;s screen is held while the menu is open. Close it and the screen comes back as it was, including anything the agent drew meanwhile.&lt;/p&gt;
+&lt;h2 id="the-keys"&gt;The keys&lt;a class="anchor" href="https://dozable.com/blog/the-attach-menu#the-keys" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;↑ ↓ and Enter&lt;/strong&gt;, or &lt;strong&gt;1–9&lt;/strong&gt;: switch to another session in the same terminal. &lt;strong&gt;n&lt;/strong&gt; and &lt;strong&gt;p&lt;/strong&gt; go to the next and previous.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;w&lt;/strong&gt; and &lt;strong&gt;c&lt;/strong&gt;: watch the session read-only, or take control.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;k&lt;/strong&gt;: keep it running, so Dozable restarts it whenever it exits, or stop keeping it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;r&lt;/strong&gt; and &lt;strong&gt;e&lt;/strong&gt;: restart it or end it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;t&lt;/strong&gt;: choose the &lt;a href="https://dozable.com/blog/watch-and-terminal-frame"&gt;terminal frame&amp;#x27;s&lt;/a&gt; theme, shown live.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;d&lt;/strong&gt;, or Ctrl-] again: detach. Esc goes back to the session.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;When the program uses the mouse, you can also click a line of the menu to choose it.&lt;/p&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/the-attach-menu/2-end.jpg" alt="The menu asking whether to end the session: Claude Code stops now and stays ended until you start it, with y to end it and n to cancel" width="1416" height="1082" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Restart and end never happen on one key. Each asks first, in the menu, and says what will happen: Claude Code comes back with the same conversation after a restart, and an ended session stays ended until you start it. If the agent is working, the question says that too. &lt;strong&gt;y&lt;/strong&gt; does it, and &lt;strong&gt;n&lt;/strong&gt; or Esc goes back.&lt;/p&gt;
+&lt;h2 id="any-size-of-terminal"&gt;Any size of terminal&lt;a class="anchor" href="https://dozable.com/blog/the-attach-menu#any-size-of-terminal" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/the-attach-menu/3-frame.jpg" alt="The menu in an 80 by 24 terminal with the terminal frame on: the keys on one line, the frame&amp;#x27;s row as the menu&amp;#x27;s bottom border" width="1416" height="1082" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;The menu fits itself to the terminal. The wordmark shows when there&amp;#x27;s room, each key is explained in a tall terminal, and a short one gets the keys on one line. With the &lt;a href="https://dozable.com/blog/watch-and-terminal-frame"&gt;terminal frame&lt;/a&gt; on, the menu opens from the frame&amp;#x27;s row. In a very small terminal it&amp;#x27;s still the old one-line menu.&lt;/p&gt;
+&lt;p&gt;Attach to any agent and press Ctrl-] to try it. &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;Terminals and sessions&lt;/a&gt; in the manual lists every key.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Chrome and test servers inside the fence</title>
+    <id>https://dozersandbox.com/blog/fence-chrome-and-local-ports</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/fence-chrome-and-local-ports"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>In Dozable 0.60.41 a fenced agent on your Mac can run headless Chrome with --chrome, and start servers on any port with --any-local-port, each opening only what that job needs.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;The fence keeps an agent on your Mac to its own folder, the hosts you allow and the ports you name. Two common jobs didn&amp;#x27;t fit inside it: running a browser for tests or screenshots, and starting a server on whatever port is free. In 0.60.41 each has its own option. Neither is on by default, and each opens only what that job needs.&lt;/p&gt;
+&lt;h2 id="chrome-for-browser-tests-and-screenshots"&gt;Chrome, for browser tests and screenshots&lt;a class="anchor" href="https://dozable.com/blog/fence-chrome-and-local-ports#chrome-for-browser-tests-and-screenshots" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz run @mac --chrome -- npx playwright test
+doz worker add site qa --chrome&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Without &lt;code&gt;--chrome&lt;/code&gt;, Chrome stops while it starts inside the fence. With it, the fence lets Chrome do the few things it needs to start, and lets the session read the browsers Playwright and Puppeteer download. Opening an app stays refused, so nothing it starts can run outside the fence.&lt;/p&gt;
+&lt;p&gt;Chrome&amp;#x27;s own sandbox can&amp;#x27;t run inside Dozable&amp;#x27;s fence, so start it with &lt;code&gt;--no-sandbox&lt;/code&gt;. Playwright already does this. A browser kept somewhere else in your home needs one setting:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set mac.fence_read .cache/NAME&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="servers-on-any-port"&gt;Servers on any port&lt;a class="anchor" href="https://dozable.com/blog/fence-chrome-and-local-ports#servers-on-any-port" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz run @mac --any-local-port -- npm test
+doz worker add site api --any-local-port&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;A fenced program normally listens only on the ports you name with &lt;code&gt;--local-port&lt;/code&gt;. Test suites often pick a free port for themselves, and that failed. With &lt;code&gt;--any-local-port&lt;/code&gt; the program can start servers on any port of this Mac and connect to them. Dozable&amp;#x27;s own ports stay closed to it: the dashboard, the chat server and its default ports.&lt;/p&gt;
+&lt;p&gt;It&amp;#x27;s a wider grant, and Dozable says so wherever it shows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;other programs&amp;#x27; local services on this Mac become reachable to it;&lt;/li&gt;
+&lt;li&gt;a server it opens on every address can be reached from your network;&lt;/li&gt;
+&lt;li&gt;another Dozable store kept beside this one isn&amp;#x27;t known to it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="kept-on-restart"&gt;Kept on restart&lt;a class="anchor" href="https://dozable.com/blog/fence-chrome-and-local-ports#kept-on-restart" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Both choices are recorded with the session and kept when it restarts. &lt;code&gt;doz sessions @mac&lt;/code&gt; shows them as &amp;quot;fenced · Chrome&amp;quot; and &amp;quot;fenced · any local port&amp;quot;, so you can see what each agent was given. &lt;a href="https://dozable.com/docs/sessions-on-this-mac"&gt;Sessions on this Mac&lt;/a&gt; in the manual describes the fence and every option.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Dozable 0.60.41 - a better terminal for your agents</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.41</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.41"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Dozable 0.60.41 keeps your terminal attached when an agent stops, lets you watch a session without typing into it, turns Ctrl-] into a menu that shows every session, and lets a fenced agent run Chrome and its own test servers.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.41/1-menu.jpg" alt="The attach menu over a Claude Code session: the Dozable wordmark, the session, the sessions running on this Mac and what each key does" width="1926" height="1482" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Most of this release is about the terminal: what you see when you attach to an agent with &lt;code&gt;doz attach&lt;/code&gt;, what happens when its program stops, and how you move between agents without leaving the terminal. It also lets a fenced agent do two jobs it couldn&amp;#x27;t do before.&lt;/p&gt;
+&lt;p&gt;It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.41.&lt;/p&gt;
+&lt;h2 id="whats-new"&gt;What&amp;#x27;s new&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.41#whats-new" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/when-an-agent-stops"&gt;When an agent stops, the terminal stays&lt;/a&gt;.&lt;/strong&gt; &lt;code&gt;doz attach&lt;/code&gt; no longer drops you back to your shell when the program ends. A panel says what happened, counts down to a kept agent&amp;#x27;s restart, and offers the keys that apply.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/watch-and-terminal-frame"&gt;Watch a session, and keep a status line&lt;/a&gt;.&lt;/strong&gt; &lt;code&gt;doz attach --watch&lt;/code&gt; follows a session read-only, and the new terminal frame keeps one row for Dozable: which session, where, and whether you&amp;#x27;re in control. It comes in six themes, and a click on it opens the menu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;[Ctrl-] opens a menu](https://dozable.com/blog/the-attach-menu).&lt;/strong&gt; The one-line menu is now a panel with every session in the same place, and restart, end and keep running, each with a question first.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/fence-chrome-and-local-ports"&gt;Chrome and test servers inside the fence&lt;/a&gt;.&lt;/strong&gt; &lt;code&gt;--chrome&lt;/code&gt; lets a fenced agent run headless Chrome, and &lt;code&gt;--any-local-port&lt;/code&gt; lets it start servers on any port of this Mac.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="also-since-06029"&gt;Also since 0.60.29&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.41#also-since-06029" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Restarts keep what was attached:&lt;/strong&gt; a terminal attached to a session stays attached through &lt;code&gt;doz sessions restart&lt;/code&gt; and shows the new program. A No-fence workspace agent gets its chat token back when it restarts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Two terminals on one session no longer flicker:&lt;/strong&gt; only what a person types changes the session&amp;#x27;s size now, not a terminal&amp;#x27;s own replies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A resumed conversation is kept:&lt;/strong&gt; a conversation resumed into a fenced session from another folder is copied back when the session ends.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then attach to an agent and press Ctrl-].&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Dozable 0.60.19 - workspace groups</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.19</id>
