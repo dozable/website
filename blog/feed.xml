@@ -154,6 +154,35 @@ doz worker add site api --any-local-port&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
 &lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then attach to an agent and press Ctrl-].&lt;/p&gt;</content>
   </entry>
   <entry>
+    <title>Hold a program in Dozable with doz hold</title>
+    <id>https://dozersandbox.com/blog/doz-hold</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-hold"/>
+    <published>2026-12-09T00:00:00Z</published>
+    <updated>2026-12-09T00:00:00Z</updated>
+    <summary>Dozable 0.60.45 adds doz hold, one command to run Claude Code, a dev server or any program in a session for the folder you're in, so it keeps running when your terminal closes and the same command brings you back to it.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;Most of the time you don&amp;#x27;t want to set anything up. You&amp;#x27;re in a project folder and you want Claude Code running there, or your dev server, or a test run, and you want it to still be there when you close the terminal. In 0.60.45 that&amp;#x27;s one command:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz hold claude&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;That starts Claude Code in a Dozable session for this folder and attaches your terminal to it. Close the terminal, or press Ctrl-] twice to detach, and Claude keeps working. Run &lt;code&gt;doz hold claude&lt;/code&gt; again, from this terminal or another one, and you&amp;#x27;re back in the same session, on the same screen.&lt;/p&gt;
+&lt;h2 id="anything-you-run"&gt;Anything you run&lt;a class="anchor" href="https://dozable.com/blog/doz-hold#anything-you-run" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz hold                                   &lt;span class="c"&gt;# your shell, in a session for this folder&lt;/span&gt;
+doz hold claude                            &lt;span class="c"&gt;# Claude Code&lt;/span&gt;
+doz hold claude -- --model opus            &lt;span class="c"&gt;# with your own flags&lt;/span&gt;
+doz hold web --keep -d -- npm run dev      &lt;span class="c"&gt;# a dev server, restarted if it dies; -d starts it without attaching&lt;/span&gt;
+doz hold logs -- tail -F log/development.log
+doz hold test -- npm test                  &lt;span class="c"&gt;# when it ends you see the exit code, and r runs it again&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Each session is named after the folder, plus the name you give it: in a folder called &lt;code&gt;my-app&lt;/code&gt; you get &lt;code&gt;my-app&lt;/code&gt;, &lt;code&gt;my-app-claude&lt;/code&gt;, &lt;code&gt;my-app-web&lt;/code&gt; and so on. &lt;code&gt;doz hold --list&lt;/code&gt; shows them, with what each runs and whether it&amp;#x27;s running. To come back to one, use the same words: &lt;code&gt;doz hold web&lt;/code&gt;. &lt;code&gt;--watch&lt;/code&gt; attaches read-only, so you can look at a server without typing into it, and &lt;code&gt;--in DIR&lt;/code&gt; holds a program in another folder.&lt;/p&gt;
+&lt;h2 id="done-with-it"&gt;Done with it&lt;a class="anchor" href="https://dozable.com/blog/doz-hold#done-with-it" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz unhold claude&lt;/code&gt; ends the session and releases it, after a question. Inside a session, Ctrl-] opens the menu, and &lt;strong&gt;q&lt;/strong&gt; quits and releases the hold session in one step, returning your terminal to the shell.&lt;/p&gt;
+&lt;h2 id="what-it-can-reach"&gt;What it can reach&lt;a class="anchor" href="https://dozable.com/blog/doz-hold#what-it-can-reach" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A held program runs on your Mac as you, with your files, Keychain and network, just like running it in a terminal yourself. That&amp;#x27;s the point: it&amp;#x27;s your own work, held for you. If you want the usual fence (the folder only, the network through Dozable&amp;#x27;s proxy), add &lt;code&gt;--fenced&lt;/code&gt;, or make it the default:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set hold.fence on&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="the-status-row-is-on"&gt;The status row is on&lt;a class="anchor" href="https://dozable.com/blog/doz-hold#the-status-row-is-on" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Every terminal attached to a session now keeps its bottom row for Dozable: which session it is, where it runs, whether you&amp;#x27;re in control or watching, and the key for the menu. If you&amp;#x27;d rather not have it, &lt;code&gt;--no-frame&lt;/code&gt; turns it off for one attach, and &lt;code&gt;doz config set ui.terminal_frame off&lt;/code&gt; turns it off for good.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then try &lt;code&gt;doz hold claude&lt;/code&gt; in a project folder. &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;Terminals and sessions&lt;/a&gt; in the manual has every option.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.19 - workspace groups</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.19</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.19"/>
