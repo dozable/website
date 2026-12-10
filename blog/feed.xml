@@ -5,8 +5,41 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.55 - a quieter frame for held sessions</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.55</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.55"/>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>Dozable 0.60.55 is on the stable channel with doz hold, a new neutral frame for every attached session, a theme picker that shows each theme's colours, and a border line you can turn off.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.55/1-hold-neutral.jpg" alt="Claude Code held by doz hold, asking to edit server.js, with Dozable&amp;#x27;s neutral frame on the bottom two rows: a thin line, then a dark grey bar with the session&amp;#x27;s name, this Mac, in control and the key for the menu" width="1400" height="1077" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;That&amp;#x27;s Claude Code started with &lt;code&gt;doz hold claude&lt;/code&gt; in a project folder, waiting for an answer about an edit. Close the terminal and it keeps waiting. Run &lt;code&gt;doz hold claude&lt;/code&gt; again in that folder and you&amp;#x27;re back on the same screen. Both are on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; in 0.60.55.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade
+cd my-app
+doz hold claude&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/blog/doz-hold"&gt;doz hold post&lt;/a&gt; covers the rest: dev servers, test runs, &lt;code&gt;--watch&lt;/code&gt; and &lt;code&gt;doz unhold&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="a-neutral-frame"&gt;A neutral frame&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.55#a-neutral-frame" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The bottom of every attached terminal belongs to Dozable: which session it is, where it runs, whether you&amp;#x27;re in control or watching, and the key for the menu. The new default theme, &lt;code&gt;neutral&lt;/code&gt;, keeps that out of the way. It&amp;#x27;s a dark grey bar with the information on the right, under a thin line when the terminal has 20 rows or more.&lt;/p&gt;
+&lt;p&gt;Colour only appears when it means something. The bar turns amber when you type while watching (your keys are ignored), or when you watch a session larger than your window, and red when the program crashes. When the program ends, the frame stays and says &amp;quot;ended&amp;quot; or &amp;quot;crashed&amp;quot;, with the exit code.&lt;/p&gt;
+&lt;p&gt;If you already chose a theme, you keep it.&lt;/p&gt;
+&lt;h2 id="every-theme-side-by-side"&gt;Every theme, side by side&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.55#every-theme-side-by-side" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.55/2-theme-picker.jpg" alt="The theme picker open over the same session: each of the seven themes as a row, neutral first and ticked, each with three colour chips and a preview of its frame" width="1400" height="1077" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;Press Ctrl-] then &lt;strong&gt;t&lt;/strong&gt; to open the picker. Each row shows the theme&amp;#x27;s real frame for your session. The three chips beside it are its colours for in control, watching, and a key ignored. Move with the arrows, Enter keeps one, and Esc leaves things as they were. &lt;strong&gt;b&lt;/strong&gt; turns the border line on or off for whichever theme you pick.&lt;/p&gt;
+&lt;figure class="shot"&gt;&lt;div class="frame"&gt;&lt;img src="https://dozable.com/blog/images/doz-v0.60.55/3-gradient.jpg" alt="The gradient theme: a blue bar fading to the right, with the same thin line above it" width="1400" height="350" loading="lazy" decoding="async"&gt;&lt;/div&gt;&lt;/figure&gt;
+&lt;p&gt;The border line is on by default in every theme. For a one-row frame:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.terminal_frame_border off&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="also-fixed"&gt;Also fixed&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.55#also-fixed" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The animated wordmark on the screen you see when a session isn&amp;#x27;t running no longer flickers.&lt;/li&gt;
+&lt;li&gt;256-colour terminals show the frame&amp;#x27;s greys as greys (they came out black), and bar themes reach the last column.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;doz daemon stop&lt;/code&gt; stays stopped: an open &lt;code&gt;doz attach&lt;/code&gt; no longer starts the daemon again behind your back, and &lt;code&gt;doz daemon status&lt;/code&gt; only looks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then press Ctrl-] then &lt;strong&gt;t&lt;/strong&gt; in any attached session. &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;Terminals and sessions&lt;/a&gt; in the manual has every setting.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>When an agent stops, the terminal stays</title>
     <id>https://dozersandbox.com/blog/when-an-agent-stops</id>
