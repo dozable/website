@@ -5,8 +5,103 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.64 - Antigravity on your Mac</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.64</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.64"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Dozable 0.60.64 is on the stable channel with doz hold agy for Google's Antigravity CLI, a one-key copy that hands a session to another agent, the folder in the terminal frame, and fixes for the menu bar dashboard and JetBrains' terminal.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;This release brings a third agent to &lt;code&gt;doz hold&lt;/code&gt; and makes it easier for one agent to pick up another&amp;#x27;s session. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.64.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="whats-new"&gt;What&amp;#x27;s new&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.64#whats-new" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/antigravity-on-your-mac"&gt;Antigravity on your Mac&lt;/a&gt;.&lt;/strong&gt; &lt;code&gt;doz hold agy&lt;/code&gt; runs Google&amp;#x27;s Antigravity CLI in a session for the folder you&amp;#x27;re in. Its folder is trusted for that session only, its state shows in &lt;code&gt;doz sessions&lt;/code&gt; and the dashboard, a restart continues its conversation, and it starts full screen with the mouse on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/copy-a-session-for-another-agent"&gt;Copy a session for another agent&lt;/a&gt;.&lt;/strong&gt; Ctrl-] then &lt;strong&gt;y&lt;/strong&gt; copies one paragraph another AI agent can act on to read, type into, wait for and watch the session. A click on the session&amp;#x27;s name does the same, and &lt;code&gt;doz sessions ref&lt;/code&gt; gives it to a script.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The folder in the frame.&lt;/strong&gt; The frame now shows where the session works, &lt;code&gt;claude · @mac · ~/code/app&lt;/code&gt;, and follows a shell that changes folder.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="also-since-06055"&gt;Also since 0.60.55&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.64#also-since-06055" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cmd-Q in the menu bar app&amp;#x27;s dashboard window quits the dashboard,&lt;/strong&gt; not the app. It&amp;#x27;s Quit Dashboard in the app menu: it closes the dashboard window and any chat windows it opened, and Dozable stays in the menu bar. Quit Dozable Menu is still in the app menu, without a key.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Notices are an orange toast on the frame.&lt;/strong&gt; A copy to the Mac&amp;#x27;s clipboard, or a link or file opened on the Mac, slides in as an orange block over the right end of the frame for three seconds, and the rest of the row stays as it was. Notices no longer start with &amp;quot;doz:&amp;quot;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Leaving an attach in JetBrains&amp;#x27; terminal is clean.&lt;/strong&gt; The screen no longer freezes until you press a key, and the prompt no longer shows a stray &lt;code&gt;[?2004l&lt;/code&gt; afterwards.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Quitting from the Ctrl-] menu no longer turns the program&amp;#x27;s mouse back on&lt;/strong&gt; for a moment before your terminal is put back, so a mouse move then can&amp;#x27;t reach your shell as text.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One adapter per agent.&lt;/strong&gt; Everything Dozable does differently for Claude Code, Codex or Antigravity on your Mac now goes through one adapter per vendor. Claude Code behaves exactly as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then try &lt;code&gt;doz hold agy&lt;/code&gt; in a project folder.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Copy a session for another agent</title>
+    <id>https://dozersandbox.com/blog/copy-a-session-for-another-agent</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/copy-a-session-for-another-agent"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>In Dozable 0.60.64 Ctrl-] then y copies a session's reference, most usefully one paragraph another AI agent can act on to read, type into, wait for and watch that session, and the frame now shows the folder each session works in.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;You have Claude Code working in one terminal and want a second agent to keep an eye on it, or to take over. In an attached terminal, press &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;]&lt;/kbd&gt; then &lt;strong&gt;y&lt;/strong&gt;:&lt;/p&gt;
+&lt;figure class="code diagram"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;│ Copy a reference to claude                                                      │
+│ ▸ 1  for an agent        A doz session `claude` (Claude Code) runs on this Mac… │
+│   2  its commands        doz sessions screen @mac claude · doz sessions send @… │
+│   3  the watch command   doz attach @mac claude --watch                         │
+│   4  its name            @mac/claude                                            │
+│   5  its folder          /Users/you/code/app                                    │&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Press &lt;strong&gt;1&lt;/strong&gt; to &lt;strong&gt;5&lt;/strong&gt;, or use the arrows and Enter, or click a row. The panel closes and the frame says what it copied.&lt;/p&gt;
+&lt;h2 id="a-paragraph-for-an-agent"&gt;A paragraph for an agent&lt;a class="anchor" href="https://dozable.com/blog/copy-a-session-for-another-agent#a-paragraph-for-an-agent" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;For an agent&lt;/strong&gt; is one paragraph the other agent can act on as it is:&lt;/p&gt;
+&lt;blockquote class="example"&gt;
+&lt;p&gt;A doz session &lt;code&gt;claude&lt;/code&gt; (Claude Code) runs on this Mac, fenced, in /Users/you/code/app. Read its screen: &lt;code&gt;doz sessions screen @mac claude&lt;/code&gt;. Type into it: &lt;code&gt;doz sessions send @mac claude --text &amp;quot;…&amp;quot; --enter&lt;/code&gt;. Wait for its turn: &lt;code&gt;doz sessions wait @mac claude --until idle&lt;/code&gt;. Watch it: &lt;code&gt;doz attach @mac claude --watch&lt;/code&gt;. More: &lt;code&gt;doz skill show doz&lt;/code&gt;.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Paste it into the other agent and it can drive the session from there. &lt;strong&gt;Its commands&lt;/strong&gt; is those four commands alone, &lt;strong&gt;its name&lt;/strong&gt; is &lt;code&gt;@mac/claude&lt;/code&gt; (or &lt;code&gt;SANDBOX/SESSION&lt;/code&gt; for a sandbox&amp;#x27;s session), and &lt;strong&gt;its folder&lt;/strong&gt; is the full path. A reference never holds the session&amp;#x27;s command line, its environment, a secret or a dashboard link. You can copy while watching, too.&lt;/p&gt;
+&lt;h2 id="by-click"&gt;By click&lt;a class="anchor" href="https://dozable.com/blog/copy-a-session-for-another-agent#by-click" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;When the program uses the mouse, as Claude Code does, a click on the session&amp;#x27;s name in the frame opens the same choices. Hold Option or Shift and it copies at once: the agent paragraph from the name, the folder from the folder. Many terminals keep Option- and Shift-clicks for selecting text, so there a plain click and a number is the way, and Ctrl-] then &lt;strong&gt;y&lt;/strong&gt; works everywhere.&lt;/p&gt;
+&lt;h2 id="from-a-script"&gt;From a script&lt;a class="anchor" href="https://dozable.com/blog/copy-a-session-for-another-agent#from-a-script" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz sessions ref @mac claude                    &lt;span class="c"&gt;# the paragraph for an agent&lt;/span&gt;
+doz sessions ref @mac claude --copy             &lt;span class="c"&gt;# ...and on the clipboard&lt;/span&gt;
+doz sessions ref react19 claude --as commands   &lt;span class="c"&gt;# the four commands alone, for a sandbox&amp;#x27;s session&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;code&gt;--as attach&lt;/code&gt;, &lt;code&gt;--as name&lt;/code&gt; and &lt;code&gt;--as folder&lt;/code&gt; give the other copies, and &lt;code&gt;--json&lt;/code&gt; gives them all. On your Mac, a copy goes to the clipboard. Over ssh, or in a terminal that is itself inside a doz session, it goes to your own terminal&amp;#x27;s clipboard instead, if your terminal allows it.&lt;/p&gt;
+&lt;h2 id="the-folder-in-the-frame"&gt;The folder in the frame&lt;a class="anchor" href="https://dozable.com/blog/copy-a-session-for-another-agent#the-folder-in-the-frame" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The frame at the bottom of an attached terminal now shows where the session works, after its name:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;Dozable  claude · @mac · ~/code/app  ● control  Ctrl-] menu ◉&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;For a session on your Mac it&amp;#x27;s the folder its program is in now, so a shell that changes folder is followed within a few seconds. On a narrow terminal the folder is shortened from the left, and it&amp;#x27;s the first thing to go.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, attach to any session and press Ctrl-] then &lt;strong&gt;y&lt;/strong&gt;. &lt;a href="https://dozable.com/v/0.60.64/14-letting-another-agent-drive.md"&gt;Letting another agent drive&lt;/a&gt; in the manual has more.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Run Antigravity on your Mac with doz hold agy</title>
+    <id>https://dozersandbox.com/blog/antigravity-on-your-mac</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/antigravity-on-your-mac"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>In Dozable 0.60.64 doz hold agy runs Google's Antigravity CLI in a session of its own, with its folder trusted for that session, its state in doz sessions and the dashboard, its conversation kept across a restart, and the mouse working full screen.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;&lt;code&gt;doz hold claude&lt;/code&gt; keeps Claude Code running in a session for the folder you&amp;#x27;re in. Antigravity&amp;#x27;s CLI, &lt;code&gt;agy&lt;/code&gt;, now works the same way:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;cd my-app
+doz hold agy             &lt;span class="c"&gt;# Antigravity in the session my-app-agy (doz hold antigravity also works)&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Close the terminal, or press Ctrl-] twice to detach, and agy keeps working. Run &lt;code&gt;doz hold agy&lt;/code&gt; again in that folder and you&amp;#x27;re back on the same screen.&lt;/p&gt;
+&lt;h2 id="set-up-to-get-on-with-the-work"&gt;Set up to get on with the work&lt;a class="anchor" href="https://dozable.com/blog/antigravity-on-your-mac#set-up-to-get-on-with-the-work" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz hold agy&lt;/code&gt; starts agy with its approval prompts off and its own terminal sandbox off, because that sandbox blocks the network, builds and &lt;code&gt;.git&lt;/code&gt;. The session is marked &lt;strong&gt;permissions bypassed&lt;/strong&gt; wherever it shows, like any session you start with a bypass flag. It&amp;#x27;s the one program &lt;code&gt;doz hold&lt;/code&gt; starts this way. To keep it inside Dozable&amp;#x27;s fence (the folder only, the network through Dozable&amp;#x27;s proxy), add &lt;code&gt;--fenced&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;agy&amp;#x27;s &amp;quot;Trust this folder?&amp;quot; question doesn&amp;#x27;t come up. The folder is trusted for that session only, in the session&amp;#x27;s own settings, and nothing is written to &lt;code&gt;~/.gemini&lt;/code&gt;. If you&amp;#x27;d rather answer it yourself:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set agent.pre_trust false
+doz sessions answer @mac my-app-agy trust    &lt;span class="c"&gt;# answers the question while agy shows it&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="what-its-doing"&gt;What it&amp;#x27;s doing&lt;a class="anchor" href="https://dozable.com/blog/antigravity-on-your-mac#what-its-doing" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;agy&amp;#x27;s state (idle, working, done, blocked, error) shows in the AGENT column of &lt;code&gt;doz sessions&lt;/code&gt;, in the dashboard, and to anything that waits on it. Each start shows &amp;quot;blocked: needs sign-in&amp;quot; for a moment, then idle.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz sessions send @mac my-app-agy --text &amp;quot;Make npm test pass&amp;quot; --enter
+doz sessions wait @mac my-app-agy --until idle&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;agy&amp;#x27;s status codes no longer show in your terminal as stray text. They&amp;#x27;re passed on as they&amp;#x27;re written, so a terminal that reads them, such as Deckosaurus, can show what agy is doing in its tab title. Other terminals ignore them.&lt;/p&gt;
+&lt;h2 id="restart-keeps-the-conversation"&gt;Restart keeps the conversation&lt;a class="anchor" href="https://dozable.com/blog/antigravity-on-your-mac#restart-keeps-the-conversation" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz sessions restart @mac my-app-agy&lt;/code&gt; starts agy again on its newest conversation in that folder (or the one you started it with, by &lt;code&gt;--conversation ID&lt;/code&gt;). When another agy session runs in the same folder, the restart starts fresh instead, and says why: it could otherwise open the other session&amp;#x27;s conversation.&lt;/p&gt;
+&lt;h2 id="full-screen-with-the-mouse"&gt;Full screen, with the mouse&lt;a class="anchor" href="https://dozable.com/blog/antigravity-on-your-mac#full-screen-with-the-mouse" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;agy starts full screen, so the mouse works in it. To select text, hold Shift or Option while you drag. To start it inline, without the mouse:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set agent.agy_full_screen false&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;A full-screen choice in your own &lt;code&gt;--settings&lt;/code&gt; after &lt;code&gt;--&lt;/code&gt; is kept.&lt;/p&gt;
+&lt;h2 id="one-adapter-per-agent"&gt;One adapter per agent&lt;a class="anchor" href="https://dozable.com/blog/antigravity-on-your-mac#one-adapter-per-agent" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Behind this, everything Dozable does differently for one agent on your Mac (what &lt;code&gt;doz hold&lt;/code&gt; runs, its environment, restart, folder trust, answers, status codes) now goes through one adapter per vendor: Claude Code, Codex and Antigravity today. Claude Code behaves exactly as before, and the &lt;code&gt;agent.pre_trust&lt;/code&gt; setting now covers every agent. Claude Code and Antigravity also have colour pixel icons in Dozable&amp;#x27;s icon set, beside their letter icons.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then run &lt;code&gt;doz hold agy&lt;/code&gt; in a project folder. &lt;code&gt;doz guide agy&lt;/code&gt; prints the short version, and &lt;a href="https://dozable.com/v/0.60.64/34-sessions-on-this-mac.md"&gt;Sessions on this Mac&lt;/a&gt; in the manual has the rest.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Dozable 0.60.55 - a quieter frame for held sessions</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.55</id>
