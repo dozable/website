@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Know when an agent needs you — Dozable blog</title>
+<meta name="description" content="In Dozable 0.60.65 every agent session is working, waiting on you, your turn or idle, and that one answer shows the same way in your terminal&#x27;s frame and title, in doz sessions and in the dashboard.">
+<link rel="canonical" href="https://dozable.com/blog/know-when-an-agent-needs-you">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dozable">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Know when an agent needs you — Dozable blog">
+<meta property="og:description" content="In Dozable 0.60.65 every agent session is working, waiting on you, your turn or idle, and that one answer shows the same way in your terminal&#x27;s frame and title, in doz sessions and in the dashboard.">
+<meta property="og:url" content="https://dozable.com/blog/know-when-an-agent-needs-you">
+<meta property="og:image" content="https://dozable.com/og-image.png">
+<meta property="og:image:secure_url" content="https://dozable.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Dozable sleeping bulldozer, with the name and the line: Fast, resumable, secure Linux sandboxes for AI coding agents on your Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Know when an agent needs you — Dozable blog">
+<meta name="twitter:description" content="In Dozable 0.60.65 every agent session is working, waiting on you, your turn or idle, and that one answer shows the same way in your terminal&#x27;s frame and title, in doz sessions and in the dashboard.">
+<meta name="twitter:image" content="https://dozable.com/og-image.png">
+<meta name="twitter:image:alt" content="The Dozable sleeping bulldozer, with the name and the line: Fast, resumable, secure Linux sandboxes for AI coding agents on your Mac.">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:tag" content="Release news">
+<meta property="article:tag" content="Tips and tricks">
+<link rel="alternate" type="text/markdown" href="https://dozable.com/blog/know-when-an-agent-needs-you.md">
+<link rel="alternate" type="application/atom+xml" title="Dozable blog" href="feed.xml">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css?v=3d56b4e9">
+<script src="../nav.js?v=4f745b91"></script>
+<link rel="stylesheet" href="../docs/docs.css?v=4bcad37f">
+<script defer src="../docs/docs.js?v=a2a39b76"></script>
+<script defer src="../signup.js?v=4c5f91c5"></script>
+</head>
+<body class="docs blog">
+<a class="skip" href="#main">Skip to the post</a>
+<header class="nav"><div class="nav-in">
+  
+  <a class="nav-name" href="../">Dozable</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <nav id="nav-panel" aria-label="Site"><a href="../#speed">Speed</a><a href="../#cli">CLI</a><a href="../#tour">Web UI</a><a href="../#compare">Compare</a><a href="../#security">Security</a><a href="../#uses">Use cases</a><a href="../#features">Features</a><a href="../timeline.html">Timeline</a><a href="./" aria-current="page">Blog</a><a href="../docs/">Docs</a><a class="nav-extra" href="https://github.com/dozable/dozable">GitHub</a></nav>
+  <a class="nav-gh" href="https://github.com/dozable/dozable" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+  <a class="pill" href="../#install">Install</a>
+</div></header>
+<main id="main">
+<article class="prose article post">
+<p class="crumbs"><a href="./">&lsaquo; All posts</a></p>
+<header class="post-head"><p class="post-meta"><time datetime="2026-12-11">11 December 2026</time> <span class="chip">Release news</span><span class="chip">Tips and tricks</span></p>
+<h1>Know when an agent needs you</h1>
+<p class="post-summary">In Dozable 0.60.65 every agent session is working, waiting on you, your turn or idle, and that one answer shows the same way in your terminal&#x27;s frame and title, in doz sessions and in the dashboard.</p></header>
+<p>Claude Code and Antigravity tell Dozable what they&#x27;re doing. Dozable now settles that into one answer to the question you care about, whether the agent needs you, and shows it the same way everywhere.</p>
+<h2 id="four-states">Four states<a class="anchor" href="#four-states" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Working:</strong> the agent is at work.</li>
+<li><strong>Waiting on you:</strong> it asks for a permission, asks you a question, or needs a sign-in.</li>
+<li><strong>Your turn:</strong> it finished and you haven&#x27;t looked yet. If it stopped because of an error, it says <strong>stopped with an error</strong>, in red.</li>
+<li><strong>Idle:</strong> nothing to do, including a finished turn once you&#x27;ve looked.</li>
+</ul>
+<p>Short blips never show. A prompt counts as waiting after half a second, and a sign-in after four seconds, never in a session&#x27;s first five, so agy&#x27;s sign-in check as it starts stays quiet. A program that reports nothing, such as Codex or a shell, shows &quot;—&quot;.</p>
+<p>Looking ends your turn: attaching (watching too), typing a key, your terminal coming to the front with the session in it, or the session&#x27;s tab shown in a dashboard window that has the focus. A dashboard tab in the background doesn&#x27;t count, and nor does an agent typing with <code>doz sessions send</code>.</p>
+<h2 id="in-the-terminals-frame">In the terminal&#x27;s frame<a class="anchor" href="#in-the-terminals-frame" aria-label="Link to this section">#</a></h2>
+<p>The frame at the bottom of an attached terminal says it in words, so colour never carries it alone:</p>
+<figure class="code"><figcaption data-gen><span>text</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (text)"><code>                Dozable  claude · @mac  ◆ waiting on you  +2 waiting  ● control  Ctrl-] menu ◉</code></pre></figure>
+<ul>
+<li><strong>◆ waiting on you</strong> flashes for about ten seconds when the agent starts waiting, then stays lit. Attach later and you see it lit and steady.</li>
+<li><strong>◇ your turn</strong>, in a muted green, goes as soon as you look.</li>
+<li><strong>⠋ working</strong> turns slowly, in a calm blue. It&#x27;s the first of these words to go on a narrow terminal.</li>
+<li><strong>+2 waiting</strong> means two other sessions are waiting on you.</li>
+</ul>
+<p>Each theme draws them its own way. On neutral, plain and rule the words are coloured; on inverse, gradient, segments and badges each is a block of its own, amber for waiting on you, so it stands out against the bar. To keep everything still, with the words lit at once and the spinner standing:</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz config set ui.motion reduced</code></pre></figure>
+<h2 id="your-terminal-app-hears-it-too">Your terminal app hears it too<a class="anchor" href="#your-terminal-app-hears-it-too" aria-label="Link to this section">#</a></h2>
+<p>While the session you&#x27;re attached to waits on you, your terminal&#x27;s title starts with <code>● waiting · </code>. A bell and a notification from your terminal (&quot;claude on @mac is waiting on you&quot;, plus a request for attention on iTerm2) are there to turn on. They&#x27;re off by default because they reach you even when the terminal isn&#x27;t in front.</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz config set ui.attention_bell on       <span class="c"># one bell when it starts waiting</span>
+doz config set ui.attention_notify on     <span class="c"># one notification from your terminal</span>
+doz config set ui.attention_title off     <span class="c"># no &quot;● waiting&quot; in the title</span></code></pre></figure>
+<p>None of them ever carries the agent&#x27;s message.</p>
+<h2 id="in-the-ctrl--menu">In the Ctrl-] menu<a class="anchor" href="#in-the-ctrl--menu" aria-label="Link to this section">#</a></h2>
+<p>The menu&#x27;s header says what the agent needs, such as &quot;● Claude Code · waiting on you · you are in control&quot;, and each session in its list says the same words. In the theme chooser (<strong>t</strong>), <strong>←</strong> and <strong>→</strong> show every theme&#x27;s sample in each state: working, waiting on you, your turn, stopped with an error, idle, and with &quot;+2 waiting&quot;. That&#x27;s a preview only; <kbd>Enter</kbd> saves the theme. <kbd>Shift</kbd>-<kbd>Q</kbd> now quits with no question, and <strong>q</strong> still asks first.</p>
+<h2 id="from-the-command-line">From the command line<a class="anchor" href="#from-the-command-line" aria-label="Link to this section">#</a></h2>
+<p><code>doz sessions</code> has an ATTENTION column beside AGENT:</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz sessions @mac                                         <span class="c"># the ATTENTION column</span>
+doz sessions status @mac claude                           <span class="c"># attention: waiting on you (question) for 2m</span>
+doz sessions wait @mac claude --until waiting,your-turn   <span class="c"># returns when it needs you</span></code></pre></figure>
+<p>A managing agent waiting with <code>--until waiting</code> gets the same settled signal you do.</p>
+<h2 id="in-the-dashboard">In the dashboard<a class="anchor" href="#in-the-dashboard" aria-label="Link to this section">#</a></h2>
+<p>A session&#x27;s chip pulses amber while it waits on you, the browser tab&#x27;s title counts them (&quot;(2) waiting · Dozable&quot;), and the sidebar says &quot;2 waiting on you&quot;; a click opens the one that has waited longest. Turn on desktop notifications from the sidebar&#x27;s <strong>⋯</strong> or in <strong>Settings</strong> (<code>ui.desktop_notifications</code>), and you get one when a session starts waiting while the dashboard&#x27;s tab is hidden. Your browser asks once, when you turn them on.</p>
+<p>Upgrade with <code>doz upgrade</code> and attach to an agent&#x27;s session. <a href="https://dozable.com/docs/terminals-and-sessions#what-it-needs-from-you">What it needs from you</a> in the manual has the details, and the <a href="https://dozable.com/docs/settings-reference">settings reference</a> lists every setting.</p>
+</article>
+<aside class="post-sub" aria-labelledby="sub-h"><div class="post-sub-in">
+<h2 id="sub-h">Get posts like this by email — tick what you’d like</h2>
+<p>Tick what you’d like to hear about. <a href="./">Read past issues &rarr;</a></p>
+<div class="signup-box signup" data-signup-root>
+<noscript><p class="note">This form needs JavaScript &mdash; or run <code>doz signup</code> in Terminal.</p></noscript>
+<form data-signup action="#" method="post">
+  <div class="field"><label for="post-email">Email</label>
+  <input id="post-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com"></div>
+  <fieldset><legend>What would you like to hear about? <span class="muted">Choose at least one.</span></legend>
+    <label class="check"><input type="checkbox" name="interests" value="release-news"><span><b>Release news</b><small>New versions and what changed.</small></span></label>
+    <label class="check"><input type="checkbox" name="interests" value="tool-news"><span><b>Tool news</b><small>New and updated tools you can try in Dozable.</small></span></label>
+    <label class="check"><input type="checkbox" name="interests" value="early-access"><span><b>Early access</b><small>Try beta and canary builds before they are released.</small></span></label>
+    <label class="check"><input type="checkbox" name="interests" value="tips"><span><b>Tips and tricks</b><small>Ways to get more out of Dozable, now and then.</small></span></label>
+  </fieldset>
+  <p class="msg" data-signup-error role="alert" hidden></p>
+  <button class="pill big" type="submit">Sign up</button>
+  <p class="fine-s">Email only. We confirm by email, and every email has a one-click unsubscribe. <a href="../privacy">Privacy &rarr;</a></p>
+</form>
+<div class="result" data-signup-result role="status" aria-live="polite" tabindex="-1" hidden><p class="result-title" data-signup-title></p><p data-signup-text></p></div>
+</div>
+</div></aside>
+</main>
+<footer class="foot"><div class="wrap">
+  <ul>
+    <li><a href="https://github.com/dozable/dozable">GitHub</a></li>
+    <li><a href="../docs/">Manual</a></li>
+    <li><a href="https://github.com/dozable/dozable/releases">Releases</a></li>
+    <li><a href="../timeline.html">Timeline</a></li>
+    <li><a href="../blog/">Blog</a></li>
+    <li><a href="../privacy">Privacy</a></li>
+    <li><a href="../signup">Sign up</a></li>
+    <li><a href="https://github.com/dozable/dozable/blob/main/LICENSE">MIT licence</a></li>
+    <li><a href="../LICENSES/lucide.txt">Icon licence</a></li>
+  </ul>
+  <p>Requires Apple silicon and macOS 26 or later.</p>
+  <p>&copy; 2026 Johno Scott. Released under the MIT licence.</p>
+</div></footer>
+</body>
+</html>

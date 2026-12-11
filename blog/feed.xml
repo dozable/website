@@ -8,6 +8,78 @@
   <updated>2026-12-11T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
   <entry>
+    <title>Know when an agent needs you</title>
+    <id>https://dozersandbox.com/blog/know-when-an-agent-needs-you</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/know-when-an-agent-needs-you"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>In Dozable 0.60.65 every agent session is working, waiting on you, your turn or idle, and that one answer shows the same way in your terminal's frame and title, in doz sessions and in the dashboard.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;Claude Code and Antigravity tell Dozable what they&amp;#x27;re doing. Dozable now settles that into one answer to the question you care about, whether the agent needs you, and shows it the same way everywhere.&lt;/p&gt;
+&lt;h2 id="four-states"&gt;Four states&lt;a class="anchor" href="https://dozable.com/blog/know-when-an-agent-needs-you#four-states" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Working:&lt;/strong&gt; the agent is at work.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Waiting on you:&lt;/strong&gt; it asks for a permission, asks you a question, or needs a sign-in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your turn:&lt;/strong&gt; it finished and you haven&amp;#x27;t looked yet. If it stopped because of an error, it says &lt;strong&gt;stopped with an error&lt;/strong&gt;, in red.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Idle:&lt;/strong&gt; nothing to do, including a finished turn once you&amp;#x27;ve looked.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Short blips never show. A prompt counts as waiting after half a second, and a sign-in after four seconds, never in a session&amp;#x27;s first five, so agy&amp;#x27;s sign-in check as it starts stays quiet. A program that reports nothing, such as Codex or a shell, shows &amp;quot;—&amp;quot;.&lt;/p&gt;
+&lt;p&gt;Looking ends your turn: attaching (watching too), typing a key, your terminal coming to the front with the session in it, or the session&amp;#x27;s tab shown in a dashboard window that has the focus. A dashboard tab in the background doesn&amp;#x27;t count, and nor does an agent typing with &lt;code&gt;doz sessions send&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="in-the-terminals-frame"&gt;In the terminal&amp;#x27;s frame&lt;a class="anchor" href="https://dozable.com/blog/know-when-an-agent-needs-you#in-the-terminals-frame" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The frame at the bottom of an attached terminal says it in words, so colour never carries it alone:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;                Dozable  claude · @mac  ◆ waiting on you  +2 waiting  ● control  Ctrl-] menu ◉&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;◆ waiting on you&lt;/strong&gt; flashes for about ten seconds when the agent starts waiting, then stays lit. Attach later and you see it lit and steady.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;◇ your turn&lt;/strong&gt;, in a muted green, goes as soon as you look.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;⠋ working&lt;/strong&gt; turns slowly, in a calm blue. It&amp;#x27;s the first of these words to go on a narrow terminal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;+2 waiting&lt;/strong&gt; means two other sessions are waiting on you.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Each theme draws them its own way. On neutral, plain and rule the words are coloured; on inverse, gradient, segments and badges each is a block of its own, amber for waiting on you, so it stands out against the bar. To keep everything still, with the words lit at once and the spinner standing:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.motion reduced&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="your-terminal-app-hears-it-too"&gt;Your terminal app hears it too&lt;a class="anchor" href="https://dozable.com/blog/know-when-an-agent-needs-you#your-terminal-app-hears-it-too" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;While the session you&amp;#x27;re attached to waits on you, your terminal&amp;#x27;s title starts with &lt;code&gt;● waiting · &lt;/code&gt;. A bell and a notification from your terminal (&amp;quot;claude on @mac is waiting on you&amp;quot;, plus a request for attention on iTerm2) are there to turn on. They&amp;#x27;re off by default because they reach you even when the terminal isn&amp;#x27;t in front.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.attention_bell on       &lt;span class="c"&gt;# one bell when it starts waiting&lt;/span&gt;
+doz config set ui.attention_notify on     &lt;span class="c"&gt;# one notification from your terminal&lt;/span&gt;
+doz config set ui.attention_title off     &lt;span class="c"&gt;# no &amp;quot;● waiting&amp;quot; in the title&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;None of them ever carries the agent&amp;#x27;s message.&lt;/p&gt;
+&lt;h2 id="in-the-ctrl--menu"&gt;In the Ctrl-] menu&lt;a class="anchor" href="https://dozable.com/blog/know-when-an-agent-needs-you#in-the-ctrl--menu" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The menu&amp;#x27;s header says what the agent needs, such as &amp;quot;● Claude Code · waiting on you · you are in control&amp;quot;, and each session in its list says the same words. In the theme chooser (&lt;strong&gt;t&lt;/strong&gt;), &lt;strong&gt;←&lt;/strong&gt; and &lt;strong&gt;→&lt;/strong&gt; show every theme&amp;#x27;s sample in each state: working, waiting on you, your turn, stopped with an error, idle, and with &amp;quot;+2 waiting&amp;quot;. That&amp;#x27;s a preview only; &lt;kbd&gt;Enter&lt;/kbd&gt; saves the theme. &lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;Q&lt;/kbd&gt; now quits with no question, and &lt;strong&gt;q&lt;/strong&gt; still asks first.&lt;/p&gt;
+&lt;h2 id="from-the-command-line"&gt;From the command line&lt;a class="anchor" href="https://dozable.com/blog/know-when-an-agent-needs-you#from-the-command-line" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz sessions&lt;/code&gt; has an ATTENTION column beside AGENT:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz sessions @mac                                         &lt;span class="c"&gt;# the ATTENTION column&lt;/span&gt;
+doz sessions status @mac claude                           &lt;span class="c"&gt;# attention: waiting on you (question) for 2m&lt;/span&gt;
+doz sessions wait @mac claude --until waiting,your-turn   &lt;span class="c"&gt;# returns when it needs you&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;A managing agent waiting with &lt;code&gt;--until waiting&lt;/code&gt; gets the same settled signal you do.&lt;/p&gt;
+&lt;h2 id="in-the-dashboard"&gt;In the dashboard&lt;a class="anchor" href="https://dozable.com/blog/know-when-an-agent-needs-you#in-the-dashboard" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A session&amp;#x27;s chip pulses amber while it waits on you, the browser tab&amp;#x27;s title counts them (&amp;quot;(2) waiting · Dozable&amp;quot;), and the sidebar says &amp;quot;2 waiting on you&amp;quot;; a click opens the one that has waited longest. Turn on desktop notifications from the sidebar&amp;#x27;s &lt;strong&gt;⋯&lt;/strong&gt; or in &lt;strong&gt;Settings&lt;/strong&gt; (&lt;code&gt;ui.desktop_notifications&lt;/code&gt;), and you get one when a session starts waiting while the dashboard&amp;#x27;s tab is hidden. Your browser asks once, when you turn them on.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt; and attach to an agent&amp;#x27;s session. &lt;a href="https://dozable.com/docs/terminals-and-sessions#what-it-needs-from-you"&gt;What it needs from you&lt;/a&gt; in the manual has the details, and the &lt;a href="https://dozable.com/docs/settings-reference"&gt;settings reference&lt;/a&gt; lists every setting.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Dozable 0.60.65 - know when an agent needs you</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.65</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.65"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Dozable 0.60.65 is on the stable channel and shows whether each agent is working, waiting on you, your turn or idle, the same in your terminal, in doz sessions and in the dashboard.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;This release answers one question at a glance: does an agent need you? It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.65.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="whats-new"&gt;What&amp;#x27;s new&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.65#whats-new" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/know-when-an-agent-needs-you"&gt;Know when an agent needs you&lt;/a&gt;.&lt;/strong&gt; Claude Code and Antigravity sessions are &lt;strong&gt;working&lt;/strong&gt;, &lt;strong&gt;waiting on you&lt;/strong&gt; (a permission, a question or a sign-in), &lt;strong&gt;your turn&lt;/strong&gt; (it finished and you haven&amp;#x27;t looked) or &lt;strong&gt;idle&lt;/strong&gt;. Short blips never show.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In the terminal.&lt;/strong&gt; The frame says &amp;quot;◆ waiting on you&amp;quot;, flashing then lit, &amp;quot;◇ your turn&amp;quot;, &amp;quot;⠋ working&amp;quot; with a slow spinner, and &amp;quot;+N waiting&amp;quot; for other sessions. The title starts with &amp;quot;● waiting&amp;quot; while it waits, and a bell or a terminal notification are there to turn on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In the Ctrl-] menu.&lt;/strong&gt; The header says what the agent needs, the theme chooser shows each state with ← and →, and &lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;Q&lt;/kbd&gt; quits with no question.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In &lt;code&gt;doz sessions&lt;/code&gt;.&lt;/strong&gt; An ATTENTION column, the attention in &lt;code&gt;doz sessions status&lt;/code&gt;, and &lt;code&gt;doz sessions wait --until waiting&lt;/code&gt; or &lt;code&gt;--until your-turn&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In the dashboard.&lt;/strong&gt; A pulsing chip, a count in the tab&amp;#x27;s title, &amp;quot;2 waiting on you&amp;quot; in the sidebar, and desktop notifications if you turn them on.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="also-since-06064"&gt;Also since 0.60.64&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.65#also-since-06064" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A finished turn&amp;#x27;s message is no longer repeated as a status.&lt;/strong&gt; Antigravity&amp;#x27;s carries its whole answer, which is already on the screen, so the chip, the &amp;quot;is done&amp;quot; notice and &lt;code&gt;--json&lt;/code&gt; leave it out.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/blog/doz-v0.60.64"&gt;0.60.64 post&lt;/a&gt; covers the release before this one. Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then attach to an agent&amp;#x27;s session.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.64 - Antigravity on your Mac</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.64</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.64"/>
