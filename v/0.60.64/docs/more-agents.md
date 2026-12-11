@@ -1,4 +1,4 @@
-> Dozable 0.60.64 — canary; not the Homebrew stable release. The stable manual is https://dozable.com/docs/ (https://dozable.com/llms.txt).
+> Dozable 0.60.64. The current stable manual is https://dozable.com/docs/ (https://dozable.com/llms.txt).
 
 # More agents: Antigravity CLI, Grok Build, OpenCode, GitHub Copilot CLI, Qwen Code, Goose, Kilo Code CLI, Mistral Vibe, Factory Droid, Dirac, Kimi Code, Cline CLI, OpenHands CLI, Letta Code, Docker Agent, Nanocoder, mini-swe-agent, Open Interpreter, Crush, MiMo Code, CodeWhale, Maki, oh-my-pi, Tau, Gemini CLI
 
