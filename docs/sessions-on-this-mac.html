@@ -168,6 +168,8 @@
 </li>
 <li><a href="#antigravity-agy-on-this-mac">Antigravity (agy) on this Mac</a>
 </li>
+<li><a href="#holding-an-agent-from-another-apps-terminal">Holding an agent from another app&#x27;s terminal</a>
+</li>
 <li><a href="#sleep-logout-restart">Sleep, logout, restart</a>
 </li>
 <li><a href="#upgrading-from-a-version-without-the-fence">Upgrading from a version without the fence</a>
@@ -414,6 +416,16 @@ doz sessions fg @mac agent                   <span class="c"># continue its prog
 <li><strong>An attached terminal</strong> gets agy&#x27;s status reports as they are written, so a terminal that reads them (Deckosaurus does) can show what agy is doing, for example in its tab title. Other terminals ignore them.</li>
 <li><code>doz guide agy</code> prints this in short.</li>
 </ul>
+<h2 id="holding-an-agent-from-another-apps-terminal">Holding an agent from another app&#x27;s terminal<a class="anchor" href="#holding-an-agent-from-another-apps-terminal" aria-label="Link to this section">#</a></h2>
+<p>Some apps give their own terminals a way for an agent to reach them — a command the agent runs to open a file in the app, say. A program <code>doz hold</code> holds runs outside that terminal, so the app would not know it. An app that offers a handoff sets <code>AGENT_HOST_HANDOFF</code> in its terminals, and then <code>doz hold claude</code> (or <code>agy</code>, <code>codex</code>) started there:</p>
+<ul>
+<li>asks the app what the agent needs (its variables, a folder on its PATH, a few lines for Claude Code&#x27;s prompt, its model) and starts the agent with them — checked first; nothing that would change how the session itself is built is taken;</li>
+<li>tells the app which program it is, and says <code>[doz] connected to &lt;the app&gt;</code>;</li>
+<li>reconnects it each time you come back to it from one of that app&#x27;s terminals (<code>doz hold claude</code> again, or <code>doz attach @mac SESSION</code>) — it then reaches the app you attached from. Detaching changes nothing;</li>
+<li>tells the app how to attach to it again (this <code>doz</code>, and the store it uses), so an app that restores its terminals can re-attach the session in the same tab after the app restarts — as one more viewer, never taking it from another;</li>
+<li>restarts it into the terminal&#x27;s app with <strong>Ctrl-] r</strong> (or the panel&#x27;s r) — a session started without the handoff is told so at attach.</li>
+</ul>
+<p>The app decides whom it lets in; Dozable only hands it the program&#x27;s process number. The lines for the prompt are passed on the agent&#x27;s command line, which other programs of yours can see (<code>ps</code>): an app must never put a secret there. A fenced session never takes a handoff (it says &quot;fenced: not connected&quot;). <code>doz config set mac.terminal_handoff off</code> turns it off.</p>
 <h2 id="sleep-logout-restart">Sleep, logout, restart<a class="anchor" href="#sleep-logout-restart" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Sleep and closing the lid: kept.</strong> Each session is held by its own small process (<code>deckhold-mac</code>), which simply pauses with the Mac.</li>
@@ -488,6 +500,8 @@ doz sessions fg @mac agent                   <span class="c"># continue its prog
 <li><a href="#bypass-only-when-asked">Bypass only when asked</a>
 </li>
 <li><a href="#antigravity-agy-on-this-mac">Antigravity (agy) on this Mac</a>
+</li>
+<li><a href="#holding-an-agent-from-another-apps-terminal">Holding an agent from another app&#x27;s terminal</a>
 </li>
 <li><a href="#sleep-logout-restart">Sleep, logout, restart</a>
 </li>
