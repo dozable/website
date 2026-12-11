@@ -56,6 +56,58 @@ doz sessions wait @mac claude --until waiting,your-turn   &lt;span class="c"&gt;
 &lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt; and attach to an agent&amp;#x27;s session. &lt;a href="https://dozable.com/docs/terminals-and-sessions#what-it-needs-from-you"&gt;What it needs from you&lt;/a&gt; in the manual has the details, and the &lt;a href="https://dozable.com/docs/settings-reference"&gt;settings reference&lt;/a&gt; lists every setting.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <title>Hold an agent from another app's terminal</title>
+    <id>https://dozersandbox.com/blog/hold-an-agent-from-an-apps-terminal</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/hold-an-agent-from-an-apps-terminal"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>In Dozable 0.60.68 an agent you start with doz hold in another app's terminal can still reach that app, through a small, neutral handoff the app offers.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;Some apps give the terminals inside them a way for an agent to reach the app: a command that opens a file in the app&amp;#x27;s editor, a briefing about the window it&amp;#x27;s in. A program &lt;code&gt;doz hold&lt;/code&gt; holds runs outside that terminal, in its own session, so until now the app never knew it was there.&lt;/p&gt;
+&lt;p&gt;From 0.60.68 an app can offer a &lt;strong&gt;handoff&lt;/strong&gt;, and &lt;code&gt;doz hold&lt;/code&gt; takes it.&lt;/p&gt;
+&lt;h2 id="how-it-works"&gt;How it works&lt;a class="anchor" href="https://dozable.com/blog/hold-an-agent-from-an-apps-terminal#how-it-works" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;An app that offers one sets &lt;code&gt;AGENT_HOST_HANDOFF&lt;/code&gt; in its terminals: the path of a small program of its own. Then, in one of those terminals:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz hold claude      &lt;span class="c"&gt;# or agy, or codex&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Dozable asks the app&amp;#x27;s program what the agent needs: some variables, a folder for its PATH, a few lines of briefing for Claude Code&amp;#x27;s prompt, a model. It checks the whole answer and starts the agent with it, then tells the app which process the agent is:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;[doz] connected to &amp;lt;the app&amp;gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;The agent can now reach the app. The app decides whom it lets in; Dozable only hands it the process number.&lt;/p&gt;
+&lt;h2 id="it-follows-you"&gt;It follows you&lt;a class="anchor" href="https://dozable.com/blog/hold-an-agent-from-an-apps-terminal#it-follows-you" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Come back from another of the app&amp;#x27;s terminals&lt;/strong&gt; (&lt;code&gt;doz hold claude&lt;/code&gt; again, or &lt;code&gt;doz attach @mac SESSION&lt;/code&gt;) and the agent is connected there. Detaching changes nothing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ctrl-] r&lt;/strong&gt; restarts the agent connected to the terminal you&amp;#x27;re in, on the same conversation. A session that started without a handoff tells you so when you attach.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An app that restores its terminals&lt;/strong&gt; after a restart can attach the session again in the same tab, as one more viewer.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="what-it-never-does"&gt;What it never does&lt;a class="anchor" href="https://dozable.com/blog/hold-an-agent-from-an-apps-terminal#what-it-never-does" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A fenced session never takes a handoff.&lt;/strong&gt; It says &amp;quot;fenced: not connected&amp;quot;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nothing that builds the session itself is taken.&lt;/strong&gt; PATH, HOME, your shell&amp;#x27;s and interpreters&amp;#x27; start-up variables, git&amp;#x27;s and Dozable&amp;#x27;s own are refused. A PATH folder must be yours or the system&amp;#x27;s, and writable by no one else.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Values are never recorded.&lt;/strong&gt; A session&amp;#x27;s record keeps who handed over and the variables&amp;#x27; names. The values live in a file only you can read, removed when the session is forgotten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;It never stops a start.&lt;/strong&gt; If the app&amp;#x27;s program fails, is slow or answers something Dozable refuses, the agent starts exactly as before and Dozable says why.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The briefing is passed on the agent&amp;#x27;s command line, which your other programs can see, so an app must never put a secret there. To turn the handoff off:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set mac.terminal_handoff off&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;. &lt;a href="https://dozable.com/docs/sessions-on-this-mac#holding-an-agent-from-another-apps-terminal"&gt;Holding an agent from another app&amp;#x27;s terminal&lt;/a&gt; in the manual has the details, including what an app&amp;#x27;s program is asked and must answer.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Dozable 0.60.68 - hold an agent from another app's terminal</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.68</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.68"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Dozable 0.60.68 is on the stable channel. An agent started with doz hold in another app's terminal can now reach that app, through a handoff the app offers.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;An agent held by Dozable can now stay connected to the app whose terminal you started it from. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.68.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="whats-new"&gt;What&amp;#x27;s new&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.68#whats-new" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/hold-an-agent-from-an-apps-terminal"&gt;Hold an agent from another app&amp;#x27;s terminal&lt;/a&gt;.&lt;/strong&gt; In a terminal that offers a handoff (&lt;code&gt;AGENT_HOST_HANDOFF&lt;/code&gt;), &lt;code&gt;doz hold claude&lt;/code&gt;, &lt;code&gt;agy&lt;/code&gt; or &lt;code&gt;codex&lt;/code&gt; asks the app what the agent needs, checks it whole, starts the agent with it and tells the app which process it is. A fenced session never takes one, and &lt;code&gt;mac.terminal_handoff off&lt;/code&gt; turns it off.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;It follows you.&lt;/strong&gt; Attaching from another of the app&amp;#x27;s terminals connects the agent there, and &lt;strong&gt;Ctrl-] r&lt;/strong&gt; restarts it connected to the terminal you&amp;#x27;re in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;It never stops a start.&lt;/strong&gt; If the handoff fails, the agent starts as before and Dozable says why. Only the variables&amp;#x27; names are recorded, never their values.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/blog/doz-v0.60.67"&gt;0.60.67 post&lt;/a&gt; covers the release before this one.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.67 - Ctrl-Z no longer strands an agent</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.67</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.67"/>
