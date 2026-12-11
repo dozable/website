@@ -1,4 +1,4 @@
-> Dozable 0.60.65 — canary; not the Homebrew stable release. The stable manual is https://dozable.com/docs/ (https://dozable.com/llms.txt).
+> Dozable 0.60.65. The current stable manual is https://dozable.com/docs/ (https://dozable.com/llms.txt).
 
 # The menu bar app
 
