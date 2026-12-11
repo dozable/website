@@ -56,6 +56,23 @@ doz sessions wait @mac claude --until waiting,your-turn   &lt;span class="c"&gt;
 &lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt; and attach to an agent&amp;#x27;s session. &lt;a href="https://dozable.com/docs/terminals-and-sessions#what-it-needs-from-you"&gt;What it needs from you&lt;/a&gt; in the manual has the details, and the &lt;a href="https://dozable.com/docs/settings-reference"&gt;settings reference&lt;/a&gt; lists every setting.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <title>Dozable 0.60.67 - Ctrl-Z no longer strands an agent</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.67</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.67"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Dozable 0.60.67 is on the stable channel. A held agent suspended with Ctrl-Z comes back by itself, and doz sessions fg or Ctrl-] z continues any stopped program.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;A small release with one fix you&amp;#x27;ll be glad of the first time your finger slips. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.67.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="whats-new"&gt;What&amp;#x27;s new&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.67#whats-new" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/ctrl-z-in-a-held-agent"&gt;Ctrl-Z no longer strands an agent&lt;/a&gt;.&lt;/strong&gt; Claude Code suspends itself on Ctrl-Z and waits for an &lt;code&gt;fg&lt;/code&gt; that a held session had no shell to give. Now Dozable continues it about a second later, and the frame says so. Programs that use Ctrl-Z for something else, and a held login shell&amp;#x27;s own job control, behave as before.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;doz sessions fg PLACE SESSION&lt;/code&gt;&lt;/strong&gt; and &lt;strong&gt;Ctrl-] z&lt;/strong&gt; continue a suspended or stopped program at any time. A fenced session stopped for a git config change still continues only with &lt;code&gt;doz sessions resume&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/blog/doz-v0.60.65"&gt;0.60.65 post&lt;/a&gt; covers the release before this one.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.65 - know when an agent needs you</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.65</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.65"/>
@@ -104,6 +121,39 @@ doz sessions wait @mac claude --until waiting,your-turn   &lt;span class="c"&gt;
 &lt;li&gt;&lt;strong&gt;One adapter per agent.&lt;/strong&gt; Everything Dozable does differently for Claude Code, Codex or Antigravity on your Mac now goes through one adapter per vendor. Claude Code behaves exactly as before.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;, then try &lt;code&gt;doz hold agy&lt;/code&gt; in a project folder.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Ctrl-Z no longer strands an agent</title>
+    <id>https://dozersandbox.com/blog/ctrl-z-in-a-held-agent</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/ctrl-z-in-a-held-agent"/>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>In Dozable 0.60.67 a Claude Code session suspended with Ctrl-Z comes back by itself, and doz sessions fg or Ctrl-] z continues any stopped program.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;Press Ctrl-Z in Claude Code by mistake and it suspends itself and asks for &lt;code&gt;fg&lt;/code&gt;:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;Claude Code has been suspended. Run `fg` to bring Claude Code back.&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;In a plain terminal your shell gives it that &lt;code&gt;fg&lt;/code&gt;. A program Dozable holds has no shell above it, so until now nothing could, and the session sat there waiting for ever. You had to find its process and send it a signal yourself.&lt;/p&gt;
+&lt;h2 id="it-comes-back-by-itself"&gt;It comes back by itself&lt;a class="anchor" href="https://dozable.com/blog/ctrl-z-in-a-held-agent#it-comes-back-by-itself" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;From 0.60.67, about a second after your Ctrl-Z, when the program says it&amp;#x27;s suspended and asks for &lt;code&gt;fg&lt;/code&gt;, Dozable continues it. It redraws, and the frame says what happened:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;claude was suspended (Ctrl-Z) — continued; nothing here can fg it&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Nothing is typed into the program. Dozable only continues it when all three are true:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;the Ctrl-Z reached the program itself;&lt;/li&gt;
+&lt;li&gt;the screen then says it was suspended and asks for &lt;code&gt;fg&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;it is not stopped for some other reason.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;So the things that use Ctrl-Z differently keep working as before:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Programs with their own Ctrl-Z&lt;/strong&gt;, such as Antigravity&amp;#x27;s undo, or vim and less run directly.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A held login shell&lt;/strong&gt; (&lt;code&gt;doz hold&lt;/code&gt; with nothing after it). Ctrl-Z, the shell&amp;#x27;s message and its &lt;code&gt;fg&lt;/code&gt; work as in any terminal, and Dozable stays out of the way.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A program stopped on purpose&lt;/strong&gt;, such as a debugger&amp;#x27;s stop, or a fenced session that Dozable stopped for a git config change. These are never continued by themselves.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="continue-one-yourself"&gt;Continue one yourself&lt;a class="anchor" href="https://dozable.com/blog/ctrl-z-in-a-held-agent#continue-one-yourself" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;To continue a suspended or stopped program at any time, press &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;]&lt;/kbd&gt; then &lt;strong&gt;z&lt;/strong&gt; in the session, or from any terminal:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz sessions fg @mac claude&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;That does what a shell&amp;#x27;s &lt;code&gt;fg&lt;/code&gt; would. The one exception is a fenced session stopped for a git config change: that stop is a guard&amp;#x27;s decision, so it still continues only with &lt;code&gt;doz sessions resume @mac SESSION&lt;/code&gt;, once the change is dealt with.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;. &lt;a href="https://dozable.com/docs/terminals-and-sessions#ctrl-z-in-a-session"&gt;Ctrl-Z in a session&lt;/a&gt; in the manual has the details.&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Copy a session for another agent</title>
