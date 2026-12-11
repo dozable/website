@@ -4,7 +4,7 @@ description: "/workspace inside a sandbox is not your shared folder itself: it i
 url: https://dozable.com/docs/the-workspace-view
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 21
 ---
 # The folder view (`dozview`)

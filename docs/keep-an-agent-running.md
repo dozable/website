@@ -4,7 +4,7 @@ description: "An agent you rely on — one you reach from your phone through Rem
 url: https://dozable.com/docs/keep-an-agent-running
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 45
 ---
 # Keep an agent running
@@ -45,7 +45,11 @@ works only in this Mac's own browser; another computer sees it, and is told to u
   again when you start it; **`restart: always`** (space/3.2) restarts any exit.
 - **You ending it never does.** `doz sessions end @mac admin`, `doz worker end`, a workspace's stop or sleep: the agent
   stays kept, but is not restarted until you start it again (`doz sessions restart @mac admin`, or the workspace's wake).
-  `doz sessions end` says so.
+  `doz sessions end` says so. Ending it while its restart is pending (it already exited, and the restart is due) cancels
+  that restart the same way.
+- **An attached terminal stays.** `doz attach` shows a panel while the program is not running — "restarting in 2 s",
+  counting down — and then the new program, in the same terminal; `e` there cancels the restart (see
+  [Sessions on this Mac](https://dozable.com/docs/sessions-on-this-mac.md), "When the program is not running").
 - **Silence never does.** There is no watchdog on what the agent prints. A long resume of a long conversation is not a
   death either: only the program ending counts.
 - **Shutting down your Mac is not a crash.** An agent that ends while Dozable itself is stopping (a shutdown, a restart,
@@ -177,7 +181,9 @@ for the agent.
   whoever starts it may start it that way — you, an agent that runs as you, or a trusted agent. Each pre-trust is in
   Done for you ("pre-trusted ~/work/x for Claude, for gm"). `doz config set agent.pre_trust false` turns it off: then
   such an agent waits at Claude's question (it reaches you, or its manager in the Agents feed), and
-  `doz worker answer W NAME trust` (or `doz sessions answer @mac NAME trust`) answers it.
+  `doz worker answer W NAME trust` (or `doz sessions answer @mac NAME trust`) answers it. Antigravity (`doz hold agy`)
+  is pre-trusted too, by the same setting, for that session only: its folder is given in its own session settings and
+  nothing is written.
 - **Answering Claude yourself, or by an agent.** `doz sessions answer @mac NAME trust|bypass|continue` and
   `doz worker answer W NAME trust|bypass|continue` answer only the question the agent's screen shows: its folder,
   bypass permissions, or its first-run security notes ("Press Enter to continue"). Any other answer is refused and

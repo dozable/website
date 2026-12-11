@@ -4,7 +4,7 @@ description: "An agent is a lasting identity in chat: a participant with a name 
 url: https://dozable.com/docs/agents-and-bots
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 38
 ---
 # Agents

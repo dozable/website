@@ -4,7 +4,7 @@ description: "Every sandbox starts from a baked image: a disk with a Linux syste
 url: https://dozable.com/docs/images-and-bases
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 8
 ---
 # Images and bases

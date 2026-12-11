@@ -4,7 +4,7 @@ description: "A workspace group is several workspaces run side by side under one
 url: https://dozable.com/docs/workspace-groups
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 50
 ---
 # Workspace groups

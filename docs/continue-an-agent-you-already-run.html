@@ -144,6 +144,8 @@
 </li>
 <li><a href="#in-a-workspace-or-a-group">In a workspace or a group</a>
 </li>
+<li><a href="#a-conversation-that-bypasses-its-permission-prompts">A conversation that bypasses its permission prompts</a>
+</li>
 <li><a href="#what-is-refused-and-why">What is refused, and why</a>
 </li>
 </ol>
@@ -192,6 +194,9 @@ doz agent new gm --from claude:0b7c1f2e-… --no-fence --no-keep   <span class="
 <p>If the resumed Claude exits at once (a flag it no longer accepts, say), the move says so with its last lines and the exact command to run it by hand in a terminal (<code>cd ~/work/town &amp;&amp; claude --resume … (with its variables FOO, …)</code> — the variables are named, never shown). The conversation is intact: nothing deletes it. The agent stays.</p>
 <h2 id="in-a-workspace-or-a-group">In a workspace or a group<a class="anchor" href="#in-a-workspace-or-a-group" aria-label="Link to this section">#</a></h2>
 <p>The moved agent is one conversation in one session, and stays so. Make it a workspace&#x27;s manager (<code>doz workspace new town --folder ~/work/town --manager gm --manager-isolation unfenced</code>) or a group&#x27;s (<code>doz group new studio --manager gm</code>), and <code>start</code> <strong>binds</strong> the seat to its session: nothing new is started, chat reaches it by its inbox as before, its Remote Control stays, and the workspace&#x27;s brief arrives in it as the room&#x27;s first message. If its session has ended, <code>start</code> resumes it — the same conversation, with its own command and flags. A workspace&#x27;s seat must say the way it runs: one moved with <code>--no-fence</code> is named with <code>--manager-isolation unfenced</code> (start says so if not). It is never added as a worker: that would be a second copy of it.</p>
+<h2 id="a-conversation-that-bypasses-its-permission-prompts">A conversation that bypasses its permission prompts<a class="anchor" href="#a-conversation-that-bypasses-its-permission-prompts" aria-label="Link to this section">#</a></h2>
+<p>A Claude Code started with <code>--dangerously-skip-permissions</code> (or <code>--permission-mode bypassPermissions</code>) guards itself: a message another program writes into it waits at its own prompt — &quot;Held message from another session … The sender did not attest its permission mode&quot; — unless the sender says it runs with the same permissions. Dozable says so only when it is true: <strong>your own messages</strong> in its rooms (the workspace&#x27;s brief included), Dozable&#x27;s own notices, and messages of another agent that also runs with No fence and its permissions bypassed on this Mac arrive at once. A message from an agent with fewer permissions — a Fenced or Sandbox agent, say — still waits for you there: press Deliver (or <code>ctrl+x a</code> to deliver every message for as long as that session runs), or Deny. <code>doz sessions</code> shows it as &quot;blocked: needs permission&quot;. Dozable never presses it for you and never changes Claude&#x27;s settings; to have Claude deliver every message in every session, that is your own <code>&quot;crossSessionInbound&quot;: &quot;accept&quot;</code> in <code>~/.claude/settings.json</code>.</p>
+<p>After an update, nothing needs restarting for this: when the daemon starts again (<code>doz daemon restart</code>, or by itself), it looks at the sessions it already holds and your messages into such a conversation arrive at once, as before the update.</p>
 <h2 id="what-is-refused-and-why">What is refused, and why<a class="anchor" href="#what-is-refused-and-why" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Another place:</strong> <code>--where</code> is <code>mac</code> only for now — a conversation started on this Mac can&#x27;t move into a Sandbox and stay the same.</li>
@@ -230,6 +235,8 @@ doz agent new gm --from claude:0b7c1f2e-… --no-fence --no-keep   <span class="
 <li><a href="#when-the-start-fails">When the start fails</a>
 </li>
 <li><a href="#in-a-workspace-or-a-group">In a workspace or a group</a>
+</li>
+<li><a href="#a-conversation-that-bypasses-its-permission-prompts">A conversation that bypasses its permission prompts</a>
 </li>
 <li><a href="#what-is-refused-and-why">What is refused, and why</a>
 </li>

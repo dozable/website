@@ -135,7 +135,10 @@
 <li><a href="#the-briefing">The briefing</a>
 </li>
 <li><a href="#then-ask-for-what-you-want">Then ask for what you want</a>
-</li>
+<ol>
+<li><a href="#hand-a-session-to-another-agent">Hand a session to another agent</a></li>
+<li><a href="#antigravity-agy-on-your-mac">Antigravity (agy) on your Mac</a></li>
+</ol></li>
 <li><a href="#guardrails">Guardrails</a>
 </li>
 <li><a href="#useful-json">Useful JSON</a>
@@ -219,6 +222,23 @@ doz exec react19 --json -- sh -c &#x27;cd /workspace &amp;&amp; npm test&#x27;
 doz hibernate react19</code></pre></figure>
 <p>Because <code>/workspace</code> is your project folder, the changes are already on your Mac when it finishes: review them with <code>git diff</code>. If they&#x27;re not what you wanted, <code>git checkout .</code> puts your files back and <code>doz point revert</code> resets the sandbox.</p>
 <p>You can watch it all in the dashboard (<code>doz ui</code>): the sandbox appears under <strong>Sandboxes</strong>, and <strong>All sessions</strong> shows the agent working, read-only.</p>
+<h3 id="hand-a-session-to-another-agent">Hand a session to another agent<a class="anchor" href="#hand-a-session-to-another-agent" aria-label="Link to this section">#</a></h3>
+<p>A session that is already running — yours or an agent&#x27;s — can be handed to another agent with one paste. In the attached terminal press <kbd>Ctrl</kbd>-<kbd>]</kbd> then <strong>y</strong> and <strong>1</strong> (or click the session&#x27;s name on the frame&#x27;s row); from a script,</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz sessions ref @mac claude                  <span class="c"># the paragraph for an agent</span>
+doz sessions ref @mac claude --copy           <span class="c"># …and on the clipboard</span>
+doz sessions ref react19 claude --as commands <span class="c"># the four commands alone</span></code></pre></figure>
+<p>The paragraph says where the session runs, its folder, and the commands to read its screen, type into it, wait for its turn and watch it:</p>
+<blockquote class="example">
+<p>A doz session <code>claude</code> (Claude Code) runs on this Mac, fenced, in /Users/you/code/app. Read its screen: <code>doz sessions screen @mac claude</code>. Type into it: <code>doz sessions send @mac claude --text &quot;…&quot; --enter</code>. Wait for its turn: <code>doz sessions wait @mac claude --until idle</code>. Watch it: <code>doz attach @mac claude --watch</code>. More: <code>doz skill show doz</code>.</p>
+</blockquote>
+<p>Paste it into the other agent and it can drive the session from there. It holds nothing secret: never the session&#x27;s command line, its environment, a secret or a dashboard link. <code>--as attach</code>, <code>--as name</code> and <code>--as folder</code> give just the watch command, the name (<code>@mac/claude</code>) or the folder; <code>--json</code> gives them all.</p>
+<h3 id="antigravity-agy-on-your-mac">Antigravity (agy) on your Mac<a class="anchor" href="#antigravity-agy-on-your-mac" aria-label="Link to this section">#</a></h3>
+<p>The same works with Google&#x27;s Antigravity CLI held on your Mac instead of a sandbox:</p>
+<figure class="code"><figcaption data-gen><span>sh</span><button class="copy" type="button">Copy</button></figcaption><pre tabindex="0" role="region" aria-label="Code (sh)"><code>doz hold agy --in ~/code/my-app -d                  <span class="c"># agy in my-app-agy, its folder trusted for that session</span>
+doz sessions send @mac my-app-agy --text &quot;Make npm test pass&quot; --enter
+doz sessions wait @mac my-app-agy --until idle      <span class="c"># its turn is over</span>
+doz sessions answer @mac my-app-agy trust           <span class="c"># only if it asks &quot;Trust this folder?&quot; (agent.pre_trust off)</span></code></pre></figure>
+<p>It runs with its permissions bypassed and its own terminal sandbox off (marked); <code>--fenced</code> holds it in Dozable&#x27;s fence.</p>
 <h2 id="guardrails">Guardrails<a class="anchor" href="#guardrails" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Keep permission changes and deletion for yourself.</strong> The briefing asks for that; you can make it a rule in your agent&#x27;s own settings too (for example, only allow it <code>doz</code> subcommands that don&#x27;t change permissions or delete).</li>
@@ -258,7 +278,10 @@ doz hibernate react19</code></pre></figure>
 <li><a href="#the-briefing">The briefing</a>
 </li>
 <li><a href="#then-ask-for-what-you-want">Then ask for what you want</a>
-</li>
+<ol>
+<li><a href="#hand-a-session-to-another-agent">Hand a session to another agent</a></li>
+<li><a href="#antigravity-agy-on-your-mac">Antigravity (agy) on your Mac</a></li>
+</ol></li>
 <li><a href="#guardrails">Guardrails</a>
 </li>
 <li><a href="#useful-json">Useful JSON</a>

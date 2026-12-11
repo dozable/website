@@ -4,7 +4,7 @@ description: "Your agents should be there after the Mac restarts, and after macO
 url: https://dozable.com/docs/after-a-restart-or-a-lost-login
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 46
 ---
 # After a restart or a lost login

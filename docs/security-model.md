@@ -4,7 +4,7 @@ description: "Dozable's job is to let an AI agent work freely — install things
 url: https://dozable.com/docs/security-model
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 16
 ---
 # Security model

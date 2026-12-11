@@ -4,7 +4,7 @@ description: "Every other page of this manual is about sandboxes: a program in i
 url: https://dozable.com/docs/sessions-on-this-mac
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 34
 ---
 # Sessions on this Mac
@@ -129,6 +129,8 @@ and other folders closed — doz run @mac --unfenced for none of this`; unfenced
 | `--github off\|read\|push` | GitHub as you, through the proxy (read refuses pushes) | — |
 | `--ssh-agent` | your SSH agent, for listing keys and signing only | — |
 | `--xcode`, `--simulator` | Xcode's build services; the Simulator too | — |
+| `--any-local-port` | it may listen on any port and connect to any port of this Mac's loopback — a test server on a free port — but never Dozable's own (this store's dashboards and chat server, and the chat server's default ports; another Dozable store you keep beside it is not known to it). Other programs' local services (a database, a dev server) become reachable to it, and a server it opens on every address is reachable from your network (macOS cannot keep it to the loopback); a worker takes it as `doz worker add … --any-local-port` | `mac.fence_loopback_listen` (listening only, every session) |
+| `--chrome` | Chrome and Chromium may run (browser tests, screenshots): run them with `--no-sandbox`; they still open no app | — |
 | `--open-url`, `--open-files`, `--clipboard` | the bridges (below) | `mac.open_url`, `mac.open_files`, `mac.clipboard` |
 
 ## Its files
@@ -352,7 +354,7 @@ or read), and host keys it learns stay in the session.
 | codesign, notarytool, tools that use Apple's own networking | fail | run them unfenced (the Signing & notarisation case) |
 | Java | fails | no proxy for Java yet |
 | Docker, Podman, VMs, `open`, `osascript`, `sudo` | refused | |
-| headless Chrome, Playwright | `--no-sandbox`, browsers in the session | Chrome's own sandbox cannot run inside another |
+| headless Chrome, Playwright, Puppeteer | `--chrome`, and Chrome started with `--no-sandbox` | without `--chrome` Chrome stops at its start (it registers with LaunchServices); Chrome's own sandbox cannot run inside another, so the fence is its sandbox; the browsers Playwright and Puppeteer download (`~/Library/Caches/ms-playwright`, `~/.cache/puppeteer`) are readable with `--chrome` — a browser kept elsewhere in your home needs `mac.fence_read` (or `--read`); a worker takes it as `doz worker add … --chrome`; a script can tell it runs fenced by `$DOZ_FENCE` |
 
 The list of macOS services Claude Code and Xcode may use inside the fence is still being settled from real sessions;
 a later version may open or close a few. `doz net log @mac --session NAME --fence` shows what was refused.
@@ -436,15 +438,93 @@ Said plainly, so you can decide:
 ```bash
 doz sessions @mac                            # the sessions: state (fenced, no isolation …), what the agent is doing, folder, command
 doz sessions @mac --json                     # each with its folder, argv, when it was opened, its fence and capabilities
-doz attach @mac build                        # Ctrl-] opens the menu (d detach · n next · p prev · s sessions)
+doz attach @mac build                        # Ctrl-] opens the menu: switch, watch, restart, end, keep running, detach
+doz attach @mac build --watch                # read-only: nothing typed reaches it, its size is never yours (Ctrl-] c takes control)
 doz sessions screen @mac build               # its screen as text, now
 doz sessions send @mac agent --text 'run the tests' --enter
 doz sessions wait @mac agent --until idle,done,blocked,error --timeout 90   # has it stopped working?
+doz sessions ref @mac agent --copy           # a paragraph another agent can act on, on the clipboard (Ctrl-] y in a terminal)
 ```
+
+`doz sessions @mac --json` gives a running session's `cwd` too when its program is no longer in the folder it started
+in (a shell that `cd`s) — read from the process only, nothing is run in the folder. The frame of an attached terminal
+shows that folder after the session's name ([Terminals and sessions](https://dozable.com/docs/terminals-and-sessions.md)), and `doz sessions
+ref @mac S --as folder` gives it.
 
 These are the same commands as for a sandbox's sessions ([Terminals and sessions](https://dozable.com/docs/terminals-and-sessions.md)).
 Looking (`doz sessions @mac`, `screen`) never starts a daemon. `doz ls` ends with one line for this Mac: how many run,
 fenced or not.
+
+### When the program is not running
+
+A session on this Mac is more than its program: its record keeps the command, the folder, the fence, its grants and the
+conversation, and the program comes and goes. When the program ends while you are attached with `doz attach` — Ctrl-C
+twice in Claude Code, `/exit`, a crash, or `doz sessions end` from another terminal — the terminal stays attached. Over
+the bottom of its last screen it draws a panel that says what happened and what comes next:
+
+```
+ ─ deckosaurus · not running ──────────────────────────────
+   Claude Code exited (exit 0) at 08:41.
+   Kept: restarting in 2 s — the same conversation.
+
+   r restart now    e end (no restart)    d detach
+ ──────────────────────────────────────────────────────────
+```
+
+What it says, by state:
+
+| It says | When | What comes next |
+|---|---|---|
+| Kept: restarting in N s | kept, and its restart is due (it counts down) or under way | the new program, in this terminal |
+| Kept, and waiting before it restarts | kept, and it waits for something (your login, your consent, a question, its conversation open elsewhere) | that thing; or you |
+| Kept, but stopped restarting | kept, and it died too often | you (`r`) |
+| Kept to restart only when it fails | kept with `restart: on-failure`, and it exited cleanly | you (`r`) |
+| Ended by you | you ended it (`doz sessions end`, or `e` here) | you (`r`) |
+| Not kept | not kept, and its program ended | you (`r`, or `k` to keep it running) |
+
+The keys (only those that apply are offered):
+
+- **r** restarts it now — exactly `doz sessions restart @mac SESSION` (Claude Code continues the same conversation). Its
+  new program appears in this terminal.
+- **e** ends it while a kept restart is pending — exactly `doz sessions end @mac SESSION --yes`: the restart is
+  cancelled, the session stays kept and is not restarted until you start it.
+- **k** keeps it running and starts it — exactly `doz sessions keep @mac SESSION`, then the restart.
+- **d** (or Ctrl-] twice) detaches, with exit status 0. Ctrl-] still opens the menu, to move to another session.
+
+A terminal that is watching (`--watch`, or **w** in the Ctrl-] menu) only looks: **r**, **e** and **k** do nothing there
+(the panel says so) until you take control with Ctrl-] **c**. With the frame on (`ui.terminal_frame`), the panel takes
+the whole screen while it shows, and the frame's row comes back with the program.
+
+Each key goes to the daemon as its command does; if the daemon refuses (a permission, a session that changed), the
+panel says why. When another terminal or the keeper starts the session again, its program appears here too. Resizing
+the terminal draws the panel again at the new size.
+
+**It moves only while you watch.** With room for the Dozable wordmark and 256 colours or more, the wordmark grows from
+the ground, stands, and sinks back, again and again — but only while someone is plausibly watching: the terminal has
+focus (when it reports focus), the Mac is unlocked and its screen is yours, you used it in the last minute and a half,
+and you pressed a key in this terminal in the last five minutes. Otherwise it stands still, and so it does with
+`ui.motion reduced` (`doz config set ui.motion reduced`, or `DOZ_MOTION=reduced`), with colour off and in 16 colours;
+`ui.motion always` animates it whenever it shows (a recording, a demo). Each
+cycle it is drawn and erased in another style — the pixels growing from the ground, a scan line, letters sliding in and out,
+rows from alternate sides, a game of pong played where the word stood, a sine wave, rain, a typewriter,
+a wave of visitors marching across, a starfield the word assembles out of, a beetle nibbling the letters, a moth that
+lands on one, ants carrying the pixels, a spider on its thread, and a bulldozer that shoves the word off the edge — which
+now and then also clears the word in place of another style's own ending — and a steam train that sets the letters
+down, followed by a bullet train that tears them away;
+`ui.wordmark_animation` keeps one style (or `random`).
+
+**For an agent (or a script).** The panel is drawn only in an attached terminal; it is never part of the session, so
+nothing typed with `doz sessions send` can press its keys (a session with no program refuses `send`: "not running").
+`doz sessions screen @mac SESSION --json` carries the same facts as data in `panel`: `state` (as in the table above),
+`reason` (`crashed` for a non-zero exit), `program`, `exitCode`, `at`, `kept`, `restartIn` (seconds, during a kept
+countdown), `pending` (`restarting` when a restart is under way), `why`, `says` (the panel's lines) and `actions` — exactly
+the keys the panel offers, each with its `key`, `id`, `label`, `does` (the panel's own words) and `command` (what to run
+instead of pressing it; none for detach). While no program runs, `panel` is the source of its state (`status`, which
+the program reports, has none). Without `--json`, one line on stderr says the same in words.
+
+This is for `doz attach` on a terminal. A foreground `doz run @mac … -- CMD` still ends when its program does, with the
+program's exit code, and so does `doz attach` when its output is not a terminal (a pipe or a file). A sandbox's sessions
+end the attach as before.
 
 ## What `@mac` is, and is not
 
@@ -508,6 +588,31 @@ asks for it itself — `claude --dangerously-skip-permissions`, `claude --permis
 `codex --dangerously-bypass-approvals-and-sandbox` — that is your choice and it is allowed, and the session is marked
 **permissions bypassed**: once on `doz run`'s output, and in `doz sessions @mac` (and `"bypassed": true` in `--json`)
 for as long as it is listed. Fenced, the fence still holds; unfenced, such an agent can harm your Mac.
+
+The one exception is **`doz hold agy`** (Antigravity): it runs
+`agy --dangerously-skip-permissions --settings '{"enableTerminalSandbox":false}'` — its approvals off and its own
+terminal sandbox off, because that sandbox blocks the network, builds and `.git`. It is marked **permissions bypassed**
+like any other. `doz hold agy --fenced` keeps the same command inside Dozable's fence.
+
+## Antigravity (agy) on this Mac
+
+`doz hold agy` holds Google's Antigravity CLI in a session of its own, in the folder you are in (`my-app-agy`):
+
+- **Its state** shows in the AGENT column (idle, working, done, blocked, error), and `doz sessions wait @mac my-app-agy
+  --until idle` waits for a turn to end. Each start shows **blocked: needs sign-in** for a moment, then idle.
+- **Its folder** is trusted for that session only (the setting `agent.pre_trust`, on by default): the folder is given
+  in the session's own settings — nothing is written to `~/.gemini`. With `doz config set agent.pre_trust false` agy
+  asks "Trust this folder?"; the session shows blocked, and `doz sessions answer @mac my-app-agy trust` answers it (only
+  while that question shows).
+- **It starts full screen** (the setting `agent.agy_full_screen`, on by default): the mouse works in it, and you select
+  text by holding Shift or Option. `doz config set agent.agy_full_screen false` starts it inline, without the mouse.
+  Your own `altScreenMode` in a `--settings` after `--` is kept.
+- **A restart continues its conversation**: `doz sessions restart @mac my-app-agy` starts it with `-c`, agy's newest
+  conversation in that folder (a `--conversation ID` in its command is kept; `--conversation ID` on the restart picks
+  one). When another agy session runs in the same folder, it starts fresh instead, and says so — `-c` could open the
+  other one's conversation.
+- **An attached terminal** gets agy's status reports as they are written, so a terminal that reads them (Deckosaurus does) can show what agy is doing, for example in its tab title. Other terminals ignore them.
+- `doz guide agy` prints this in short.
 
 ## Sleep, logout, restart
 

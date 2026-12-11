@@ -4,7 +4,7 @@ description: "You started Claude Code yourself, in a terminal, and it has been w
 url: https://dozable.com/docs/continue-an-agent-you-already-run
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 49
 ---
 # Continue an agent you already run
@@ -121,6 +121,21 @@ reaches it by its inbox as before, its Remote Control stays, and the workspace's
 message. If its session has ended, `start` resumes it — the same conversation, with its own command and flags. A
 workspace's seat must say the way it runs: one moved with `--no-fence` is named with `--manager-isolation unfenced`
 (start says so if not). It is never added as a worker: that would be a second copy of it.
+
+## A conversation that bypasses its permission prompts
+
+A Claude Code started with `--dangerously-skip-permissions` (or `--permission-mode bypassPermissions`) guards itself: a
+message another program writes into it waits at its own prompt — "Held message from another session … The sender did
+not attest its permission mode" — unless the sender says it runs with the same permissions. Dozable says so only when it
+is true: **your own messages** in its rooms (the workspace's brief included), Dozable's own notices, and messages of
+another agent that also runs with No fence and its permissions bypassed on this Mac arrive at once. A message from an
+agent with fewer permissions — a Fenced or Sandbox agent, say — still waits for you there: press Deliver (or `ctrl+x a`
+to deliver every message for as long as that session runs), or Deny. `doz sessions` shows it as "blocked: needs
+permission". Dozable never presses it for you and never changes Claude's settings; to have Claude deliver every message
+in every session, that is your own `"crossSessionInbound": "accept"` in `~/.claude/settings.json`.
+
+After an update, nothing needs restarting for this: when the daemon starts again (`doz daemon restart`, or by itself),
+it looks at the sessions it already holds and your messages into such a conversation arrive at once, as before the update.
 
 ## What is refused, and why
 

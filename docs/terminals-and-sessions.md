@@ -4,7 +4,7 @@ description: "A session is a terminal program running inside a sandbox: a shell,
 url: https://dozable.com/docs/terminals-and-sessions
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-03
+updated: 2026-12-11
 chapter: 7
 ---
 # Terminals and sessions
@@ -217,23 +217,60 @@ isolation at all with `--unfenced`: see [Sessions on this Mac](https://dozable.c
 
 ### Leaving: the Ctrl-] menu
 
-Press **Ctrl-]** in an attached session. One line appears over the bottom row:
+Press **Ctrl-]** in an attached session. A panel grows up from the bottom of your terminal: the session, where it
+runs, what its program is doing and whether you are in control or watching, then the sessions of the same place —
+the one you are on is marked "← here" — and the keys:
 
 ```
- doz: d detach · n next · p prev · s sessions · Esc back
+╭─ studio ──────────────────────────────── this Mac · fenced · Dozable™ v0.60.40 ─╮
+│ ● Claude Code · idle · kept running · you are in control                        │
+│                                                                                 │
+│ Sessions on this Mac                                                            │
+│ ▸ 1  studio    idle     ~/doz-workspaces/studio  ← here                         │
+│   2  engine    working  ~/projects/engine                                       │
+│   3  svc-gweb  running  ~/doz-workspaces/studio                                 │
+│                                                                                 │
+│ ↑↓ choose • enter switch • w watch • r restart • e end • k stop keeping         │
+│ y copy • t frame theme • d detach • esc back                                    │
+╰───────────────────────────────────────────────────────── Ctrl-] again detaches ─╯
 ```
 
 | key | what it does |
 |---|---|
+| **↑** / **↓**, **Enter** | choose a session in the list, and switch this terminal to it (in control, or watching, as now) |
+| **1**–**9** | switch to that session at once |
+| **n** / **p** | move this terminal to the next / previous session |
+| **w** / **c** | watch this session (read-only) / take control of it again — see below |
+| **r** | restart its program — after a question; Claude Code keeps the same conversation |
+| **e** | end its program — after a question; it stays ended until you start it |
+| **k** | keep it running (restarted whenever it exits), or stop keeping it — a session on this Mac |
+| **y** | copy a reference to this session — for another agent, its commands, its name, its folder (see "Copying a session's reference", below) |
+| **t** | the frame's theme: each one previewed with this session's words; ↑/↓ choose, **Enter** saves it, **Esc** goes back (see "The frame", below) |
 | **Ctrl-]** again (or **d**) | detach — the session keeps running |
-| **n** / **p** | move this terminal to the sandbox's next / previous session |
-| **s** | list the sessions on that line (`1 shell* · 2 claude · …`); a number switches |
-| **Esc** (or any other key) | back to the session |
+| **Esc** | back to the session |
+
+**r** and **e** are never one keystroke: the panel asks first ("End studio?"), says what happens — and, when the
+agent is working, that what it is doing is interrupted — and **y** does it, **n** or **Esc** goes back. They do
+exactly what `doz sessions restart` and `doz sessions end` do; a refusal is shown in the panel. Watching does not take
+them away: a watcher may restart, end or keep a session too, after the same question. Any other key is ignored, so a
+stray key never closes the panel.
+
+On a large terminal the panel has Dozable's wordmark at its top and explains each key on its own line; as the
+terminal gets smaller the wordmark goes, the keys go on one or two lines and the list shows fewer sessions (it scrolls,
+and says how many more there are). The program always keeps at least four rows of its screen above the panel; when
+even the smallest panel does not fit, the menu is the one line it has always been, over the bottom row:
+
+```
+ doz: d detach · n next · p prev · s sessions · w watch · Esc back
+```
+
+(there **s** lists the sessions on that line, and a number switches). The panel slides up as it opens unless colour is
+off or `ui.motion` is `reduced`.
 
 While the menu shows, the screen is held; when it goes, the screen is redrawn cleanly from the
 session's own, so nothing of the menu is left behind. **Ctrl-] twice, quickly, is always a plain
 detach**, and the key works however the program has set up your keyboard (Claude Code uses the kitty
-keyboard protocol, for example). The menu closes by itself after 15 seconds. If your input is a pipe
+keyboard protocol, for example). The menu closes by itself after 30 seconds without a key. If your input is a pipe
 rather than a terminal, Ctrl-] detaches at once.
 
 `--detach-key ctrl-x` picks another key; `--detach-key none` has none (close the terminal to leave).
@@ -241,6 +278,123 @@ rather than a terminal, Ctrl-] detaches at once.
 On the way out your terminal is put back exactly as it was — mouse, paste and keyboard modes — and
 the last line names the shortest command that comes back: `doz up` in the project folder,
 `doz attach NAME` for the sandbox's own session, or `doz attach NAME SESSION`.
+
+### Copying a session's reference
+
+To hand a session to someone else — most often another AI agent — press **Ctrl-]** then **y**. The panel lists what
+you can copy, each with its real text cut to one row:
+
+```
+│ Copy a reference to claude                                                      │
+│ ▸ 1  for an agent        A doz session `claude` (Claude Code) runs on this Mac… │
+│   2  its commands        doz sessions screen @mac claude · doz sessions send @… │
+│   3  the watch command   doz attach @mac claude --watch                         │
+│   4  its name            @mac/claude                                            │
+│   5  its folder          /Users/you/code/app                                    │
+```
+
+**1**–**5** (or ↑/↓ and **Enter**, or a click on a row) copies it, and **Esc** goes back. The panel closes and the
+frame says "copied — for an agent". **For an agent** is one paragraph another agent can act on as it is: where the
+session runs, its folder, and the commands that read its screen (`doz sessions screen @mac claude`), type into it
+(`doz sessions send @mac claude --text "…" --enter`), wait for its turn (`doz sessions wait @mac claude --until idle`)
+and watch it (`doz attach @mac claude --watch`). Paste it into the other agent and it can take it from there. **Its
+commands** is those four lines alone, **its name** is `@mac/claude` (or `SANDBOX/SESSION`), and **its folder** is the
+full path. A watcher may copy too.
+
+In this Mac's own terminal the copy goes to this Mac's clipboard. Over ssh, or in a terminal that is itself inside a
+doz session, it is sent to your own terminal's clipboard instead (OSC 52 — most terminals allow it, some ask first or
+need it turned on); over ssh that is the computer you are typing on, not the Mac you reached. A reference never holds
+the session's command line, its environment, a secret or a dashboard link. From a script, `doz sessions ref` prints
+the same texts (see [Letting another agent drive](https://dozable.com/docs/letting-another-agent-drive.md)).
+
+### Watching, and taking control
+
+`doz attach NAME SESSION --watch` attaches **read-only**: you see everything the program draws, but nothing you
+type reaches it, and your terminal never changes the session's size (whoever is in control keeps theirs). It is the
+daemon that holds you to it, not only `doz` — a watcher's keys and sizes are dropped before they reach the session.
+It is how a person looks over an agent's shoulder, or an agent over a person's, without either getting in the way.
+
+In the Ctrl-] menu, **w** switches this terminal to watching and **c** takes control again — the same session,
+reattached in the other mode. The mode is always said: on the frame's row (below) when it is on, otherwise when you
+attach and in the menu (`you are watching (read only)` in its panel, `◌ watching — read-only · d detach · …` in its
+one-line form). A key pressed while watching brings the
+read-only reminder back (at most every 3 seconds): on the frame's row, or over the bottom row without it. A watched
+session bigger than your terminal is not scaled: the frame or the reminder starts with its size ("session 100×30 is
+bigger than this terminal (60×20)"), and what is past your terminal's edge is not shown.
+
+### The frame: a row of your terminal for Dozable
+
+With `ui.terminal_frame` on — the default — the bottom of your terminal is Dozable's while you are attached, and
+the program is told the terminal is that much shorter (`doz attach --no-frame` leaves it off for one attach,
+`doz config set ui.terminal_frame off` or `DOZ_TERMINAL_FRAME=off` for good). With the default theme, **neutral**, it
+is two rows — a thin line, then a dark grey bar with Dozable's words at its right:
+
+```
+───────────────────────────────────────────────────────────────────────────────────────────────────
+                     Dozable  claude · @mac · ~/code/app  ● control  Ctrl-] menu ◉
+```
+
+It names the session, where it runs and its folder, the mode, and the key that opens the menu. The folder is the
+one the session runs in — for a session on this Mac, the folder its program is in now, so a shell that `cd`s is
+followed within a few seconds; for a sandbox's, the sandbox's folder on your Mac. On a narrower terminal the folder is
+shortened from the left (`…/app`) and is the first thing to go. The neutral frame is grey, and
+colour appears only where it means something: amber when you press a key while watching (it was ignored — and the
+line above the warning lights up too, for the same 3 seconds) and when the session you watch is bigger than your
+terminal, red when the program crashed. The line needs a terminal of at least 20 rows; from 10 to 19 rows the frame
+is the bar alone, and with fewer than ten rows there is no frame — the program gets every row back until the terminal
+grows again. It is drawn only on a terminal (input and output). `--no-frame` leaves it off for one attach. It applies
+to every terminal attached to a session (`doz attach`, `run`, `up`, `new`), from the next attach.
+
+The frame has seven themes (`ui.terminal_frame_theme`, or **t** in the Ctrl-] menu, which shows each one with this
+session's own words, three colour chips before each — in control, watching, a key ignored — and saves the one you
+pick):
+
+- **neutral** (the default): dark greys on a bar the width of the terminal, the words at the right;
+  with 16 colours there is no bar (the quiet parts in grey, the warning yellow, a crash red);
+- **plain**: coloured words on your terminal's own background
+  (` Dozable  claude · @mac  ● control  ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱  Ctrl-] menu`);
+- **inverse**: a solid bar the width of the terminal, blue while you are in control and amber while you are watching;
+- **gradient**: a bar that shades from deep to bright blue (amber, darker to lighter, while watching);
+- **segments**: a block of colour for each part — Dozable, the session, the mode and the key — with the hatch between
+  them on your terminal's background;
+- **badges**: the plain row, with "Dozable" and the mode as small coloured badges;
+- **rule**: a line like the Ctrl-] panel's border, with the words set into it
+  (`── Dozable ─ claude · @mac ─ ● control ──────── Ctrl-] menu ──`).
+
+Each says the same words and shortens the same way on a narrow terminal: the folder goes first, then "Dozable", then the key, then
+the mouse mark, and after that the end is cut with "…". With colour off (`NO_COLOR`, or a terminal without colour)
+every theme is plain, one row. `doz config set ui.terminal_frame_theme gradient` sets one by hand; a theme you set
+stays yours (neutral is the new default, but a `plain` you set earlier is still plain).
+
+**The line above.** Every theme draws the thin line above its row, in its own colours — grey for neutral, a dark
+blue for plain, badges and rule, and the bar's own colour for inverse, gradient and segments (amber while you watch,
+like the bar) — and the part above a warning lights up in every theme. It needs 20 rows, as above. `ui.terminal_frame_border`
+turns it off (`doz config set ui.terminal_frame_border off`, or `DOZ_TERMINAL_FRAME_BORDER=off`): then every theme,
+neutral too, is one row and the program gets that row back. In the theme chooser, **b** turns it on or off — the
+samples show it at once — and Enter saves it with the theme.
+
+**Clicking the frame.** When the program you are attached to uses the mouse itself (Claude Code, an editor, `tmux`
+with its mouse on), a click on the frame's row opens the Ctrl-] menu — the program never sees that click. A click on
+the session's name, or on its folder, opens the copy choices instead (above); with **Option** or **Shift** held it
+copies at once — the paragraph for an agent from the name, the folder from the folder — and the frame says "copied".
+Many terminals keep Option- and Shift-clicks for themselves (selecting text, moving the cursor), so there a plain
+click and a number is the way. When the program does not use the mouse, the frame gets no click at all: **Ctrl-] y**
+works everywhere. And while
+the menu's panel is open you can click it too: a session to switch to it, a key (**w**, **r**, **t** …) to press it,
+**y** or **n** in a question, a theme in the theme chooser; the wheel moves the choice, and a click above the panel
+closes it. The frame's last cell says which: **◉** when a click on the row reaches Dozable, **○** when it does not
+(the program has not turned the mouse on, so your terminal keeps its clicks for selecting text). Dozable never turns
+mouse reporting on for the program — only for its own panel while it is open, and puts the program's own back when
+it closes. `doz config set ui.terminal_frame_mouse off` turns all of this off, indicator included.
+
+The program is kept out of the row: when it clears all or part of the screen (a shell's prompt, `clear`), resets it,
+or switches to and from the alternate screen (an editor opening or closing), the row is drawn again. Dozable's notices show on the frame for three
+seconds: an orange block that slides in over the row's right end, the rest of the row still showing (on the two-line
+frame the border above it turns orange too). The Ctrl-] menu's panel ends on the row. While the not-running panel shows, the frame stays below it and says
+so — `■ ended — exit 0` in grey, or `■ crashed — exit 137` in red — so the bottom of your terminal always tells you
+what the session is doing. When you leave,
+your terminal gets its whole screen back and the row is cleared. If a program draws oddly with it on, `--no-frame`
+(or `doz config set ui.terminal_frame off`) gives it every row again.
 
 ### Your terminal's title
 
@@ -261,6 +415,47 @@ While Dozable sets the title, a program's own title (Claude Code sets one) isn't
 
 If the sandbox hibernates while you're attached, the terminal waits and reattaches by itself when it
 wakes. With `--no-wake`, `attach` waits for a sleeping sandbox instead of waking it.
+
+## Hold a program here
+
+`doz hold` runs a program in a session on this Mac, in the folder you are in, and the same command brings you back
+to it. Close the terminal, open another, type `doz hold` again: you are back in the same program, its screen as it
+is now.
+
+```sh
+doz hold                          # your login shell, in a session named after this folder (my-app)
+doz hold claude                   # Claude Code, in the session my-app-claude
+doz hold claude -- --model opus   # the same, with words added to its command
+doz hold agy                      # Antigravity (agy), in my-app-agy: permissions bypassed, its own sandbox off (marked)
+doz hold web -d --keep -- python3 -m http.server 8123   # a server in the background, restarted when it exits
+doz hold --in ~/src/site          # another folder
+doz hold --list                   # this folder's sessions: name, state, who made it, what it runs
+doz unhold claude                 # end my-app-claude and forget it (it asks first; --yes does not)
+```
+
+- **What runs.** With nothing after it, `doz hold` runs your login shell (the start line says what decided that). A
+  NAME it knows — `claude`, `codex`, `agy` (also `antigravity`) — runs that program, and words after `--` are added to it. Any other NAME needs
+  its command after `--` (`doz hold test -- make test`); `doz hold -- CMD` runs a command in the folder's own session.
+- **The session's name** is the folder's, made a name like the dashboard's (lower-case, other characters as `-`;
+  a long one shortened with a short hash), plus `-NAME` when you give one: `my-app`, `my-app-claude`. `--session S`
+  names it outright.
+- **Coming back.** When that session is already running in this folder, `doz hold` attaches to it — no second
+  program. A different command given now is not used: one line says what is running. When its program has ended,
+  you see why and can press **r** to restart it (never a silent restart).
+- **Another folder.** A session of that name in another folder is not joined: `doz hold` names this one
+  `<parent>-<folder>` (`work-my-app`) when that is free, and refuses when it is taken too, naming both and
+  suggesting `--session`. `doz hold` only ever joins a session it started itself: one opened by `doz run`, a
+  workspace's agent or manager is refused with what owns it (`doz attach @mac NAME` reaches it).
+- **Isolation.** A session `doz hold` starts runs with **no isolation**, as you — your files, Keychain and network —
+  in its folder (never your home). `--fenced` holds it to its folder like `doz run @mac --fenced`; the setting
+  `hold.fence` (`doz config set hold.fence on`, `DOZ_HOLD_FENCE`) makes that the default; `--unfenced` decides for
+  one session. `doz run @mac` keeps following `mac.fence`. A session keeps its mode when it is restarted.
+- **Options.** `-d` starts it (or says it runs) and returns; `--watch` attaches read-only; `--keep` keeps it running
+  (restarted when it exits or dies, never when it is quiet — as `doz run @mac --keep`); `--frame` / `--no-frame`
+  decide the [frame](#the-frame-a-row-of-your-terminal-for-dozable) for this attach; `--json` with `-d` or `--list`.
+  Ctrl-] opens the menu, Ctrl-] twice detaches and the program keeps running. In the menu, **q** quits and releases
+  the hold session (unhold): its program ends, the session is forgotten, and the terminal goes back to your shell —
+  after one question. `doz unhold [NAME]` does the same from the shell, for a session `doz hold` made in this folder.
 
 ## In the browser
 
@@ -375,8 +570,8 @@ Limits:
 ## The clipboard
 
 When a program in a session copies — Claude Code's copy, a yank in vim or tmux — the text goes onto
-**your Mac's clipboard**, and you're told every time: `my-app copied 42 chars` over the bottom row of
-`doz attach` for three seconds (then the screen is redrawn), or a message in the corner of the
+**your Mac's clipboard**, and you're told every time: `my-app copied 42 chars` on the frame of
+`doz attach` for three seconds (with the frame off, over the bottom row, then the screen is redrawn), or a message in the corner of the
 dashboard. When the output isn't a terminal (`doz run … > file`), the notice is a line on stderr.
 
 ![The clipboard notice in the dashboard](https://dozable.com/docs/images/clipboard-toast.png)
@@ -497,7 +692,7 @@ Limits:
 
 | symptom | what to do |
 |---|---|
-| Ctrl-] seems to do nothing | Look at the bottom row: the menu is there. Press Ctrl-] again (or `d`) to detach. |
+| Ctrl-] seems to do nothing | Look at the bottom of the terminal: the menu is there. Press Ctrl-] again (or `d`) to detach. |
 | After detaching, moving the mouse types odd characters | Shouldn't happen — Dozable turns the program's mouse mode off on the way out. If a crash left it on, run `reset` in your terminal. |
 | The title didn't come back (Terminal.app) | Terminal.app has no title stack; the next program that sets a title replaces it. |
 | A copy didn't reach the clipboard | Check the notice: off, too large or too many. `doz config show --sandbox NAME`. |
