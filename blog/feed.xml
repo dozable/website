@@ -5,8 +5,106 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-11T00:00:00Z</updated>
+  <updated>2026-12-14T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Follow your sessions from an app</title>
+    <id>https://dozersandbox.com/blog/follow-your-sessions-from-an-app</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/follow-your-sessions-from-an-app"/>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>In Dozable 0.60.76, doz sessions watch @mac --json sends one line each time a session on this Mac changes state, so an app can follow your agents without polling.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;An app that shows what your agents are doing, such as a terminal app with held sessions in its tabs, used to run &lt;code&gt;doz sessions ls @mac --json&lt;/code&gt; every few seconds. Each run started a &lt;code&gt;doz&lt;/code&gt; process and asked the daemon for every session, whether anything had changed or not.&lt;/p&gt;
+&lt;h2 id="one-command-that-keeps-talking"&gt;One command that keeps talking&lt;a class="anchor" href="https://dozable.com/blog/follow-your-sessions-from-an-app#one-command-that-keeps-talking" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz sessions watch @mac --json&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;It prints the whole list once, then one line per change, and nothing while nothing changes:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;text&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (text)"&gt;&lt;code&gt;{&amp;quot;v&amp;quot;:1,&amp;quot;type&amp;quot;:&amp;quot;snapshot&amp;quot;,&amp;quot;place&amp;quot;:&amp;quot;@mac&amp;quot;,&amp;quot;rows&amp;quot;:[{&amp;quot;name&amp;quot;:&amp;quot;api&amp;quot;,&amp;quot;pid&amp;quot;:4821,&amp;quot;ended&amp;quot;:false,&amp;quot;status&amp;quot;:{&amp;quot;app&amp;quot;:&amp;quot;claude-code&amp;quot;,&amp;quot;attention&amp;quot;:{&amp;quot;state&amp;quot;:&amp;quot;working&amp;quot;}}}]}
+{&amp;quot;v&amp;quot;:1,&amp;quot;type&amp;quot;:&amp;quot;changed&amp;quot;,&amp;quot;place&amp;quot;:&amp;quot;@mac&amp;quot;,&amp;quot;row&amp;quot;:{&amp;quot;name&amp;quot;:&amp;quot;api&amp;quot;,&amp;quot;pid&amp;quot;:4821,&amp;quot;ended&amp;quot;:false,&amp;quot;status&amp;quot;:{&amp;quot;app&amp;quot;:&amp;quot;claude-code&amp;quot;,&amp;quot;attention&amp;quot;:{&amp;quot;state&amp;quot;:&amp;quot;waiting&amp;quot;,&amp;quot;reason&amp;quot;:&amp;quot;permission&amp;quot;}}}}
+{&amp;quot;v&amp;quot;:1,&amp;quot;type&amp;quot;:&amp;quot;removed&amp;quot;,&amp;quot;place&amp;quot;:&amp;quot;@mac&amp;quot;,&amp;quot;name&amp;quot;:&amp;quot;old-shell&amp;quot;}&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;A row uses the same names as &lt;code&gt;doz sessions ls @mac --json&lt;/code&gt;, so the code that reads one reads both. In a test, a change reached the app in about 12 ms.&lt;/p&gt;
+&lt;h2 id="made-to-run-in-the-background"&gt;Made to run in the background&lt;a class="anchor" href="https://dozable.com/blog/follow-your-sessions-from-an-app#made-to-run-in-the-background" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;It never starts the daemon.&lt;/strong&gt; With none running it prints &lt;code&gt;{&amp;quot;v&amp;quot;:1,&amp;quot;type&amp;quot;:&amp;quot;daemon&amp;quot;,&amp;quot;state&amp;quot;:&amp;quot;stopped&amp;quot;}&lt;/code&gt; once and waits; when one starts, it reconnects and sends a fresh snapshot. A daemon restart or upgrade works the same way.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;It ends with its app.&lt;/strong&gt; It exits when its input closes, on SIGTERM, or when the program that started it goes away.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The daemon works out each change once&lt;/strong&gt;, however many apps watch.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The format only grows.&lt;/strong&gt; New fields may be added; a new kind of line is skipped by a reader that doesn&amp;#x27;t know it; a change of meaning would be &lt;code&gt;&amp;quot;v&amp;quot;:2&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If you build on it, run one watch per app and read its lines; an older &lt;code&gt;doz&lt;/code&gt; without &lt;code&gt;watch&lt;/code&gt; exits at once, so you can fall back to &lt;code&gt;doz sessions ls @mac --json -q&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;. &lt;a href="https://dozable.com/docs/sessions-on-this-mac#following-this-macs-sessions-from-an-app-doz-sessions-watch"&gt;Following this Mac&amp;#x27;s sessions from an app&lt;/a&gt; in the manual has the full format.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Dozable 0.60.76 - pick a session, and a lighter daemon</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.76</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.76"/>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>Dozable 0.60.76 is on the stable channel. doz attach with no name lets you choose a session from a list, the daemon no longer grows in memory, and apps can follow your sessions without polling.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;This release is about getting into your sessions quickly and keeping the daemon small while they run. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.76.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="whats-new"&gt;What&amp;#x27;s new&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.76#whats-new" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/choose-a-session"&gt;Choose a session from a list&lt;/a&gt;.&lt;/strong&gt; &lt;code&gt;doz attach&lt;/code&gt; with no name (or &lt;code&gt;doz a&lt;/code&gt;) shows every session, the ones waiting on you first; &lt;code&gt;doz a -w&lt;/code&gt; goes straight to the one that has waited longest. The menu bar app gains &lt;strong&gt;Open in Terminal&lt;/strong&gt; for each session and &lt;strong&gt;Sessions…&lt;/strong&gt; for the list.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/a-lighter-daemon"&gt;A lighter daemon&lt;/a&gt;.&lt;/strong&gt; While fenced sessions ran, the daemon kept growing, by gigabytes a day. It now stays at about 20 MB, and its idle CPU fell from about 45% of a core to a few percent.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://dozable.com/blog/follow-your-sessions-from-an-app"&gt;Follow your sessions from an app&lt;/a&gt;.&lt;/strong&gt; &lt;code&gt;doz sessions watch @mac --json&lt;/code&gt; sends a line each time a session&amp;#x27;s state changes, so an app no longer has to ask every few seconds.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Who is waiting.&lt;/strong&gt; The terminal frame names the session waiting on you (&lt;code&gt;api waiting&lt;/code&gt;, or &lt;code&gt;+2 waiting: api&lt;/code&gt; for several), and the Ctrl-] menu lists the sessions that need you first. &lt;code&gt;ui.attention_others off&lt;/code&gt; shows only the attached session&amp;#x27;s own state.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A fresh store starts empty.&lt;/strong&gt; A store made again at the same path no longer lists the old store&amp;#x27;s ended sessions on this Mac.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/blog/doz-v0.60.68"&gt;0.60.68 post&lt;/a&gt; covers the release before this one.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Choose a session from a list</title>
+    <id>https://dozersandbox.com/blog/choose-a-session</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/choose-a-session"/>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>In Dozable 0.60.76, doz attach with no name shows every session with the ones waiting on you first, doz a -w jumps to the one that has waited longest, and the menu bar opens any session in a terminal.</summary>
+    <category term="release-news" label="Release news"/>
+    <category term="tips" label="Tips and tricks"/>
+    <content type="html">&lt;p&gt;Once you&amp;#x27;re attached to a session, the Ctrl-] menu moves between sessions in a keystroke. Getting there in the first place meant knowing a session&amp;#x27;s name, or starting a new one with &lt;code&gt;doz hold&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="doz-a"&gt;doz a&lt;a class="anchor" href="https://dozable.com/blog/choose-a-session#doz-a" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz attach&lt;/code&gt; with no name, or its short form &lt;code&gt;doz a&lt;/code&gt;, now fills the terminal with every session you have, on this Mac and in each sandbox:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz a&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;They&amp;#x27;re in the Ctrl-] menu&amp;#x27;s order: the ones waiting on you first, the longest wait at the top, then the ones whose turn it is, then the rest. Each row says where the session runs, what it&amp;#x27;s doing and how long it has waited.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;↑ / ↓&lt;/strong&gt; (or Ctrl-P / Ctrl-N) choose a row, and &lt;kbd&gt;Enter&lt;/kbd&gt; attaches. The Ctrl-] menu then works as always.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Type&lt;/strong&gt; to keep only the sessions whose name has what you typed; &lt;strong&gt;Backspace&lt;/strong&gt; edits it.&lt;/li&gt;
+&lt;li&gt;&lt;kbd&gt;Esc&lt;/kbd&gt; or &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;C&lt;/kbd&gt; leaves, and your terminal is as it was.&lt;/li&gt;
+&lt;li&gt;With no session at all, it offers to start one in this folder: &lt;code&gt;h&lt;/code&gt; for a shell, &lt;code&gt;c&lt;/code&gt; for Claude Code.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="straight-to-the-one-that-needs-you"&gt;Straight to the one that needs you&lt;a class="anchor" href="https://dozable.com/blog/choose-a-session#straight-to-the-one-that-needs-you" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz a -w&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;code&gt;--waiting&lt;/code&gt; (&lt;code&gt;-w&lt;/code&gt;) skips the list and attaches to the session that has waited on you longest. When nothing is waiting, it says so and exits with code 2, so a script can tell.&lt;/p&gt;
+&lt;h2 id="from-the-menu-bar"&gt;From the menu bar&lt;a class="anchor" href="https://dozable.com/blog/choose-a-session#from-the-menu-bar" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The menu bar app lists your sessions too. Under each one, &lt;strong&gt;Open in Terminal&lt;/strong&gt; opens a terminal window attached to it, and &lt;strong&gt;Sessions…&lt;/strong&gt; opens the list in a terminal.&lt;/p&gt;
+&lt;p&gt;The list carries the Dozable wordmark when the terminal has room; &lt;code&gt;doz a --no-wordmark&lt;/code&gt; leaves it out.&lt;/p&gt;
+&lt;p&gt;Upgrade with &lt;code&gt;doz upgrade&lt;/code&gt;. &lt;a href="https://dozable.com/docs/terminals-and-sessions#choosing-a-session-doz-attach-with-no-name"&gt;Choosing a session&lt;/a&gt; in the manual has the details.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>A lighter daemon</title>
+    <id>https://dozersandbox.com/blog/a-lighter-daemon</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/a-lighter-daemon"/>
+    <published>2026-12-14T00:00:00Z</published>
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary>In Dozable 0.60.76 the daemon no longer grows while fenced sessions run, and its idle CPU fell from about 45% of a core to a few percent.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;On a Mac running about twenty agent sessions, the Dozable daemon had grown to 14 GB in under three days, almost all of it pushed out to swap, and it used about 45% of a CPU core while nothing in particular was happening. On the same Mac with 0.60.76, an hour after a restart, it uses 21 MB and about 2.5% of a core.&lt;/p&gt;
+&lt;h2 id="what-was-wrong"&gt;What was wrong&lt;a class="anchor" href="https://dozable.com/blog/a-lighter-daemon#what-was-wrong" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Memory.&lt;/strong&gt; Fenced sessions are held to their folders by macOS&amp;#x27;s sandbox, and the daemon reads the system log to show you what the fence refused. That reader kept every line it read, about 18 KB each, several times a second, including lines about other programs&amp;#x27; refusals. It now asks the log for its own fence&amp;#x27;s lines only, and frees each one.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;CPU.&lt;/strong&gt; Three things added up:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Every date the daemon read or wrote built a new date formatter, which is slow and takes a system-wide lock. It now uses one.&lt;/li&gt;
+&lt;li&gt;Each attached terminal asked for the whole list of sessions every five seconds to learn its own folder. It now asks for its own session only.&lt;/li&gt;
+&lt;li&gt;The list of this Mac&amp;#x27;s sessions was read from disk three to five times per request. It&amp;#x27;s now read once, until the file changes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="getting-it"&gt;Getting it&lt;a class="anchor" href="https://dozable.com/blog/a-lighter-daemon#getting-it" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Upgrade, then restart the daemon so the new build runs (it also frees whatever the old one had grown to):&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade
+doz daemon restart&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Sessions on this Mac keep running through the restart; running sandboxes hibernate and wake on the new build when you next use them.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Know when an agent needs you</title>
     <id>https://dozersandbox.com/blog/know-when-an-agent-needs-you</id>
