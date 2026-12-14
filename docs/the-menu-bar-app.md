@@ -4,7 +4,7 @@ description: "Dozable's daemon is the background process that runs your sandboxe
 url: https://dozable.com/docs/the-menu-bar-app
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-14
+updated: 2026-12-15
 chapter: 35
 ---
 # The menu bar app
@@ -153,7 +153,7 @@ Homebrew updates doz and the copy that comes with it, never the app in Applicati
 0.60.10, older than doz 0.60.11 — doz app install --open updates it"), and `doz app status` and `doz doctor` say it
 every time until it is updated.
 
-`--open` quits any older copy of the app that is running, wherever it was opened from, before it opens the new one.
+`--open` quits any older copy of the app that is running, wherever it was opened from, before it opens the new one, and says which version is running and its process id. It finds the old copy even when an earlier `doz app install` already replaced its files. It never touches the dev app.
 If the old one does not quit, it says so and opens nothing (macOS would only bring the old one forward): choose
 **Quit** in its menu, then open the new one.
 

@@ -9,6 +9,7 @@ source: "Dozable blog"
 
 News, early access and tips and tricks. Every post is also sent by email to the people who asked for that kind of news. [Atom feed](https://dozable.com/blog/feed.xml) · [Sign up](https://dozable.com/signup.md)
 
+- [Dozable 0.60.81 - quieter fenced sessions, and a menu bar app that upgrades cleanly](https://dozable.com/blog/doz-v0.60.81.md) — 15 December 2026 — Release news: Dozable 0.60.81 is on the stable channel. Fenced sessions stop filling the system log with refusals, doz app install --open replaces a running menu bar app, and the daemon does less work again.
 - [Follow your sessions from an app](https://dozable.com/blog/follow-your-sessions-from-an-app.md) — 14 December 2026 — Release news, Tips and tricks: In Dozable 0.60.76, doz sessions watch @mac --json sends one line each time a session on this Mac changes state, so an app can follow your agents without polling.
 - [Dozable 0.60.76 - pick a session, and a lighter daemon](https://dozable.com/blog/doz-v0.60.76.md) — 14 December 2026 — Release news: Dozable 0.60.76 is on the stable channel. doz attach with no name lets you choose a session from a list, the daemon no longer grows in memory, and apps can follow your sessions without polling.
 - [Choose a session from a list](https://dozable.com/blog/choose-a-session.md) — 14 December 2026 — Release news, Tips and tricks: In Dozable 0.60.76, doz attach with no name shows every session with the ones waiting on you first, doz a -w jumps to the one that has waited longest, and the menu bar opens any session in a terminal.

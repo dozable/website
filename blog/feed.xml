@@ -5,8 +5,28 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-14T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.81 - quieter fenced sessions, and a menu bar app that upgrades cleanly</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.81</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.81"/>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Dozable 0.60.81 is on the stable channel. Fenced sessions stop filling the system log with refusals, doz app install --open replaces a running menu bar app, and the daemon does less work again.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;A day after 0.60.76, this release finishes the work on a quiet, small daemon and fixes the upgrade of the menu bar app. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.81.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="whats-fixed"&gt;What&amp;#x27;s fixed&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.81#whats-fixed" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fenced sessions no longer log refusals.&lt;/strong&gt; Each time &lt;code&gt;doz&lt;/code&gt; or the chat client started inside a fenced session, macOS&amp;#x27;s own start-up check tried to write one line to the system log, and the fence refused it. On a busy Mac that came to tens of thousands of refusals a day. The fence now lets a fenced program send to the system logger&amp;#x27;s socket, and only that socket, as Apple&amp;#x27;s own sandbox base profile does. Everything else stays closed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;doz app install --open&lt;/code&gt; replaces a running menu bar app.&lt;/strong&gt; It finds the copy that is running, even after an earlier install moved it, asks it to quit, opens the new one and tells you which version is now running.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;doz sessions watch&lt;/code&gt; can&amp;#x27;t hold the daemon up.&lt;/strong&gt; An app that stops reading its watch is disconnected after 256 waiting events. It reconnects and is sent a fresh snapshot, so it misses nothing, and other watchers are never slowed by it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Less work for the daemon.&lt;/strong&gt; Dozable reused nothing when it read or wrote a date: about 44 places built a new date formatter every time, the history index among them every 30 seconds. They now share one per format, with the same output as before.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;On our own Mac, with 18 sessions held, the daemon now sits at about 23 MB and a few percent of one core. &lt;a href="https://dozable.com/blog/a-lighter-daemon"&gt;A lighter daemon&lt;/a&gt; tells the story of how it got there.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/blog/doz-v0.60.76"&gt;0.60.76 post&lt;/a&gt; covers the release before this one.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Follow your sessions from an app</title>
     <id>https://dozersandbox.com/blog/follow-your-sessions-from-an-app</id>

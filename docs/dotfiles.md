@@ -4,7 +4,7 @@ description: "A new sandbox has a stock shell: no aliases, no prompt of yours, n
 url: https://dozable.com/docs/dotfiles
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-14
+updated: 2026-12-15
 chapter: 31
 ---
 # Your dotfiles
