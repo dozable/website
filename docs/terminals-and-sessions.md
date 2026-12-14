@@ -4,7 +4,7 @@ description: "A session is a terminal program running inside a sandbox: a shell,
 url: https://dozable.com/docs/terminals-and-sessions
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-11
+updated: 2026-12-14
 chapter: 7
 ---
 # Terminals and sessions
@@ -32,6 +32,8 @@ sandbox sleeps or hibernates.
 ## In the terminal
 
 ```sh
+doz attach                        # choose a session from every session you have (also: doz a)
+doz attach --waiting              # straight to the one that has waited on you longest (also: doz a -w)
 doz attach my-app                 # the sandbox's own session (opened first when it is not running)
 doz attach my-app server          # a session by name
 doz run my-app -- htop            # a NEW session running a program, attached
@@ -61,6 +63,30 @@ doz exec my-app -- ls /workspace  # a one-off command: no terminal, output and e
 - A program the sandbox does not have is said plainly — "`sudo` is not installed in this sandbox's
   image (not on its PATH)" — and `doz` exits `125`. There is no `sudo` in the lab; it isn't needed
   there: `exec` already runs as root unless `--user` names another user.
+
+### Choosing a session: `doz attach` with no name
+
+`doz attach` (or `doz a`) with no name fills the terminal with every session you have — on this Mac (`@mac`) and in
+each sandbox — in the same order as the Ctrl-] menu: the ones waiting on you first (the longest wait at the top), then
+the ones whose turn it is, then the rest. Each row says where the session runs, what it is doing, how long it has
+waited, and its folder.
+
+- **↑ / ↓** (or Ctrl-P / Ctrl-N) choose a row; **Enter** attaches to it, as `doz attach PLACE SESSION` would — the
+  Ctrl-] menu then works as always.
+- **Type** to keep only the sessions whose name has what you typed; **Backspace** edits it, Ctrl-U clears it.
+- **Esc** or **Ctrl-C** leaves, and your terminal is as it was.
+- A session in a sleeping sandbox is listed as asleep; choosing it wakes the sandbox. Ended sessions are not listed.
+- On a terminal of at least 48 columns and 18 rows the list has the Dozable wordmark at the top, as the Ctrl-] menu
+  does. `doz attach --no-wordmark` leaves it off.
+- With no session at all it offers to start one in this folder: `h` for a shell (`doz hold`), `c` for Claude Code
+  (`doz hold claude`), any other key to leave.
+
+`doz attach --waiting` (`doz a -w`) skips the list and attaches to the session that has waited on you longest. When
+nothing is waiting it says so and exits 2.
+
+Not on a terminal (a pipe, a script), `doz attach` with no name prints the same list as a table and exits 64 — name the
+session to attach. `doz attach --json` prints it as a document (`{"sessions": [{"place", "session", "state", "words",
+"since", "folder"}]}`), in the same order.
 
 ### Copying files in and out: `doz get`, `doz put`, `doz cp`
 
@@ -434,12 +460,15 @@ never carries it alone):
 - **⠋ working** (a calm blue): the agent is at work; the dots turn, four steps a second, only that one character drawn
   again (never the program's own output held, never a byte to the program). `ui.motion reduced` shows a still
   **⠿ working**, and with colour off the word alone. It is the first of these words to go on a narrow terminal.
-- **+2 waiting**: two other sessions are waiting on you. It is the first of these words to go on a narrow terminal
-  (after "Dozable"); the attention word itself goes only when the end of the row is cut.
+- **+2 waiting**: two other sessions are waiting on you. While there is room it names the one that has waited longest:
+  `misty-vault waiting` for one, `+2 waiting: misty-vault` for several. It is the first of these words to go on a narrow
+  terminal (after "Dozable" and the name); the attention word itself goes only when the end of the row is cut. Only the
+  attached session's own state shows with `doz config set ui.attention_others off`.
 
 While the agent sits idle, the frame adds nothing. A sign-in check that an agent makes by itself as it starts
 (agy does, for a moment) never shows as waiting; a sign-in left unanswered for a few seconds does. In the Ctrl-] menu's
-list of sessions, each row says the same words.
+list of sessions, each row says the same words, and the list puts what needs you first: the sessions waiting on you
+(longest first), then the one you are attached to, then those that are your turn, then the rest.
 
 **Your terminal app hears it too.** When the session you are attached to starts waiting on you, Dozable can tell your
 terminal app itself — once, with words only, never the agent's message:
@@ -595,6 +624,32 @@ same signal you do. `doz sessions status @mac SESSION` says it with how long: `a
 
 `doz events` prints each change as it happens; `--json` on `ls`, `sessions` and `inspect` carries the
 full status.
+
+### Following this Mac's sessions from an app: `doz sessions watch`
+
+`doz sessions watch @mac --json` is for an app or a script that shows what your agents on this Mac are doing. Run it
+once and keep it running: the daemon pushes each change to it, so nothing polls. It prints every session first, then one
+line per change, and nothing while nothing changes:
+
+```
+{"v":1,"type":"snapshot","place":"@mac","rows":[{"name":"claude","pid":4242,"ended":false,"status":{"session":"claude","state":"working","app":"claude-code","updatedAt":"…","attention":{"state":"working","since":"…"}}}]}
+{"v":1,"type":"changed","place":"@mac","row":{"name":"claude","pid":4242,"ended":false,"status":{…,"state":"blocked","kind":"permission",…}}}
+{"v":1,"type":"removed","place":"@mac","name":"old-shell"}
+{"v":1,"type":"daemon","state":"stopped"}
+```
+
+- A row uses the same names as `doz sessions ls @mac --json`: `name`, `pid`, `ended`, `gone`, and `status` with `state`,
+  `kind`, `app` (the agent), `updatedAt` and `attention`. The agent's own words (its message and title) are not in it —
+  `doz sessions status @mac SESSION` shows them.
+- `snapshot` replaces everything you knew; `changed` carries the whole row; `removed` names a session no longer listed.
+- It never starts the daemon. While none runs it prints `{"v":1,"type":"daemon","state":"stopped"}` once and tries again
+  every few seconds; when one answers (started, restarted or upgraded) it prints a new snapshot. A daemon from before
+  this command says `"state":"unsupported"` instead, until it is restarted (`doz daemon stop`, and the next command
+  starts the new one).
+- It stops when its standard input closes (when it is a pipe or a terminal), on SIGTERM, or when the program that started
+  it ends. Each line is written whole, at once.
+- `"v"` is the format's version: a later version may add fields and types — skip what you do not know. Without `--json`
+  it prints a short line per change for people.
 
 Which agents say it:
 
@@ -759,6 +814,7 @@ Limits:
 | `ui.attention_title` | `on` | While the attached session waits on you, the title starts with `● waiting · `. |
 | `ui.attention_bell` | `off` | One bell when the attached session starts waiting on you. |
 | `ui.attention_notify` | `off` | One notification from your terminal (OSC 9; iTerm2 also asks for attention) when it starts waiting. |
+| `ui.attention_others` | `on` | The frame also says when other sessions wait on you, by name while there is room. `off`: only the attached session's own state. |
 | `sandbox.clipboard` | `write` | `write`: copies reach your Mac's clipboard, with a notice. `off`: never. Per sandbox too. |
 | `sandbox.open_files` | `on` | `on`: `xdg-open PATH` opens a `/workspace` document in its app, or a folder in the Finder, on your Mac, with a notice. `off`: never. Per sandbox too. |
 | `bridges.open_apps` | `""` | The apps a sandbox may name to open a file in (`doz-open --app NAME`). Empty: default apps only. |

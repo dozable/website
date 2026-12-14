@@ -4,7 +4,7 @@ description: "A sandbox is one Linux virtual machine with its own disks."
 url: https://dozable.com/docs/sandboxes-and-lifecycle
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-11
+updated: 2026-12-14
 chapter: 5
 ---
 # Sandboxes and their lifecycle

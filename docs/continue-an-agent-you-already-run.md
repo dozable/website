@@ -4,7 +4,7 @@ description: "You started Claude Code yourself, in a terminal, and it has been w
 url: https://dozable.com/docs/continue-an-agent-you-already-run
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-11
+updated: 2026-12-14
 chapter: 49
 ---
 # Continue an agent you already run

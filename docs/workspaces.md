@@ -4,7 +4,7 @@ description: "A workspace is an environment set up for getting work done: its ag
 url: https://dozable.com/docs/workspaces
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-11
+updated: 2026-12-14
 chapter: 37
 ---
 # Workspaces

@@ -4,7 +4,7 @@ description: "A service is a program on this Mac that Dozable keeps running for 
 url: https://dozable.com/docs/services
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-11
+updated: 2026-12-14
 chapter: 47
 ---
 # Services
