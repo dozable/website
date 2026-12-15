@@ -201,10 +201,15 @@ doz exec my-app -- ls /workspace  <span class="c"># a one-off command: no termin
 </ul>
 <h3 id="choosing-a-session-doz-attach-with-no-name">Choosing a session: <code>doz attach</code> with no name<a class="anchor" href="#choosing-a-session-doz-attach-with-no-name" aria-label="Link to this section">#</a></h3>
 <p><code>doz attach</code> (or <code>doz a</code>) with no name fills the terminal with every session you have — on this Mac (<code>@mac</code>) and in each sandbox — in the same order as the Ctrl-] menu: the ones waiting on you first (the longest wait at the top), then the ones whose turn it is, then the rest. Each row says where the session runs, what it is doing, how long it has waited, and its folder.</p>
+<p>The rows are numbered, as in the Ctrl-] menu, and each key acts at once:</p>
 <ul>
-<li><strong>↑ / ↓</strong> (or Ctrl-P / Ctrl-N) choose a row; <kbd>Enter</kbd> attaches to it, as <code>doz attach PLACE SESSION</code> would — the Ctrl-] menu then works as always.</li>
-<li><strong>Type</strong> to keep only the sessions whose name has what you typed; <strong>Backspace</strong> edits it, Ctrl-U clears it.</li>
-<li><kbd>Esc</kbd> or <kbd>Ctrl</kbd>-<kbd>C</kbd> leaves, and your terminal is as it was.</li>
+<li><strong>↑ / ↓</strong> (or Ctrl-P / Ctrl-N, Home / End) choose a row.</li>
+<li><kbd>Enter</kbd> or <strong>c</strong> attaches to it in control, as <code>doz attach PLACE SESSION</code> would — the Ctrl-] menu then works as always. <strong>w</strong> attaches to it watching (read only, as <code>--watch</code>).</li>
+<li><strong>1–9</strong> attach to that row in control; <kbd>Shift</kbd>-<kbd>1–9</kbd> watch it. A terminal sends Shift-1–9 as <code>!@#$%^&amp;*(</code> on a US keyboard; with another layout, use <strong>w</strong>. Shift-Enter watches too, where the terminal tells it apart from Enter.</li>
+<li><code>doz config set ui.picker_default watch</code> (or <code>doz attach --watch</code>) swaps them: Enter and 1–9 watch, Shift-1–9 take control. <strong>c</strong> and <strong>w</strong> always mean control and watch.</li>
+<li><strong>/</strong> opens a filter line at the bottom: what you type (any character, digits and c and w too) keeps only the sessions whose name has it; Backspace edits it, Ctrl-U clears it. <kbd>Enter</kbd> goes back to the keys above on the narrowed list, numbered from 1; <strong>/</strong> edits the filter again.</li>
+<li><kbd>Tab</kbd> opens a box over the list with the highlighted session&#x27;s details: its state and for how long, its program, where it runs, its fence, its folder, how many terminals are attached, when it started and last reported what it was doing (each only when known). ↑ / ↓ move the highlight and the box follows; Enter, c, w, 1–9 and Shift-1–9 act as above (never typing into the filter); Tab closes it. On a short terminal the box takes the whole screen.</li>
+<li><kbd>Esc</kbd> steps back: it closes the box, then clears the filter; with neither, <kbd>Esc</kbd> leaves. <kbd>Ctrl</kbd>-<kbd>C</kbd> always leaves, and your terminal is as it was.</li>
 <li>A session in a sleeping sandbox is listed as asleep; choosing it wakes the sandbox. Ended sessions are not listed.</li>
 <li>On a terminal of at least 48 columns and 18 rows the list has the Dozable wordmark at the top, as the Ctrl-] menu does. <code>doz attach --no-wordmark</code> leaves it off.</li>
 <li>With no session at all it offers to start one in this folder: <code>h</code> for a shell (<code>doz hold</code>), <code>c</code> for Claude Code (<code>doz hold claude</code>), any other key to leave.</li>

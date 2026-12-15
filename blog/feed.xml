@@ -8,6 +8,38 @@
   <updated>2026-12-15T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
   <entry>
+    <title>Dozable 0.60.82 - watch a session straight from the picker</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.82</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.82"/>
+    <published>2026-12-15T00:00:00Z</published>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary>Dozable 0.60.82 is on the stable channel. The session picker in doz attach numbers its sessions and can open one to watch as well as to control, a filter and a details box replace type-to-select, and the list stays up to date while it is open.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;A few hours after 0.60.81, this release reworks the session picker you get from &lt;code&gt;doz attach&lt;/code&gt; (or &lt;code&gt;doz a&lt;/code&gt;) when you don&amp;#x27;t name a session. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.82.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="control-or-watch-from-the-same-list"&gt;Control or watch, from the same list&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.82#control-or-watch-from-the-same-list" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Attaching in control lets you type into the session; watching shows it without letting a stray key reach the agent. Until now the picker could only take control, and watching meant leaving it for &lt;code&gt;doz attach --watch NAME&lt;/code&gt;. Now it does both:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;kbd&gt;Enter&lt;/kbd&gt; or &lt;strong&gt;c&lt;/strong&gt; attaches in control; &lt;strong&gt;w&lt;/strong&gt; watches.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The sessions are numbered&lt;/strong&gt;, as in the Ctrl-] menu. &lt;strong&gt;1–9&lt;/strong&gt; attach to that row in control, and &lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;1–9&lt;/kbd&gt; watch it.&lt;/li&gt;
+&lt;li&gt;&lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;Enter&lt;/kbd&gt; watches too, where your terminal tells it apart from Enter. Many terminals don&amp;#x27;t, so &lt;strong&gt;w&lt;/strong&gt; is the key to rely on.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If you mostly watch, swap the default:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz config set ui.picker_default watch&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Then Enter and 1–9 watch, and Shift-1–9 take control. &lt;strong&gt;c&lt;/strong&gt; and &lt;strong&gt;w&lt;/strong&gt; always mean control and watch.&lt;/p&gt;
+&lt;h2 id="a-filter-and-a-details-box-instead-of-type-to-select"&gt;A filter and a details box, instead of type-to-select&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.82#a-filter-and-a-details-box-instead-of-type-to-select" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The picker used to narrow the list as you typed, which can&amp;#x27;t work once letters and digits are keys. Now &lt;strong&gt;/&lt;/strong&gt; opens a filter line: what you type keeps only the sessions whose name has it, and Enter goes back to the keys on the narrowed list.&lt;/p&gt;
+&lt;p&gt;While you filter, &lt;kbd&gt;Tab&lt;/kbd&gt; opens a box with the selected session&amp;#x27;s details. The arrows still move the selection with the box open, and the box takes the same keys as the list, so you can read about a session and attach to it in one place.&lt;/p&gt;
+&lt;p&gt;&lt;kbd&gt;Esc&lt;/kbd&gt; goes back one step at a time: it closes the box, then clears the filter&amp;#x27;s text, then leaves the filter, and only then closes the picker.&lt;/p&gt;
+&lt;h2 id="whats-fixed"&gt;What&amp;#x27;s fixed&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.82#whats-fixed" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The list stays up to date.&lt;/strong&gt; The picker refreshes every couple of seconds, so a session that starts, stops or starts waiting on you shows up while you look.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Esc closes the picker at once.&lt;/strong&gt; It used to wait for another key first.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Both had one cause: on macOS, waiting a limited time for a key from the terminal waited for the next key instead. That is fixed for every place doz reads keys, not just the picker.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;manual&amp;#x27;s terminals and sessions page&lt;/a&gt; has every key, and the &lt;a href="https://dozable.com/blog/doz-v0.60.81"&gt;0.60.81 post&lt;/a&gt; covers the release before this one.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.81 - quieter fenced sessions, and a menu bar app that upgrades cleanly</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.81</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.81"/>
