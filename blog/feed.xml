@@ -5,8 +5,49 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-15T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.86 - one Sessions page for every session</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.86</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.86"/>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Dozable 0.60.86 is on the stable channel. The dashboard has one Sessions page for sessions on your Mac and in Sandboxes, sorted by what needs you, with a Decks view and a touch key row for phones. The Ctrl-] menu opens the picker, and a session opened from a Deckosaurus terminal shows up with its agent.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;This release brings the stable channel from 0.60.82 to 0.60.86, so it covers four builds: 0.60.83, 0.60.84, 0.60.85 and 0.60.86. The biggest change is in the dashboard, which now has one list for every session. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="one-sessions-page-for-every-session"&gt;One Sessions page for every session&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#one-sessions-page-for-every-session" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Sessions on your Mac and sessions in Sandboxes used to live on different pages. Now they are in one list, sorted by what needs you: sessions waiting on you first, then the ones working, then the rest. A filter narrows the list to the Mac or to the Sandboxes.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&amp;quot;On this Mac&amp;quot; is gone.&lt;/strong&gt; Its page and any links to it go to Sessions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ended sessions fold away.&lt;/strong&gt; They no longer fill the list. They sit in a closed &amp;quot;Recently ended&amp;quot; section that shows the newest five, each with Restart and Forget, and Clear ended forgets them all. In the command line, the same clean-up is &lt;code&gt;doz sessions @mac --forget-ended&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Files for sessions on the Mac.&lt;/strong&gt; The Files panel lists a Mac session&amp;#x27;s folder, with that folder&amp;#x27;s &lt;code&gt;.dozignore&lt;/code&gt; rules applied. On the command line it is &lt;code&gt;doz files @mac --session NAME&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A session started with no terminal attached (from the dashboard, a keep or an agent) now starts at 140×40 instead of 80×24.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="agent-attention-for-every-session"&gt;Agent attention for every session&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#agent-attention-for-every-session" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;When Claude Code or Antigravity waits on you, finishes, or stops with an error, the session is marked in the list and the dashboard can notify you. This used to work for sessions in Sandboxes; it now works for sessions on your Mac too.&lt;/p&gt;
+&lt;h2 id="a-decks-view"&gt;A Decks view&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#a-decks-view" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Sessions ▸ Decks lays sessions out as columns of live terminals. Up to six run live, and the rest show a recent picture of their screen. A strip of tiles at the top moves between decks by tap, drag or vertical scroll, and Focus gives one deck the whole page. A focused terminal is limited to a readable width and centred.&lt;/p&gt;
+&lt;p&gt;Watch or Control is remembered for each deck for 15 minutes, so moving from deck to deck doesn&amp;#x27;t drop you out of control.&lt;/p&gt;
+&lt;h2 id="phones-and-tablets"&gt;Phones and tablets&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#phones-and-tablets" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;A row of keys sits above the on-screen keyboard: Esc, Tab, Ctrl, Alt, the arrows, ^C, | ~ / -, Home, End, Page Up and Page Down. Tap Ctrl or Alt once to apply it to the next key, or twice to lock it.&lt;/p&gt;
+&lt;p&gt;Two bugs went with it. Typing on a phone&amp;#x27;s keyboard now reaches a controlled terminal, including autocorrect and predictive text, and the tall flashing cursor at the left of a terminal when you switch to Control is gone.&lt;/p&gt;
+&lt;h2 id="open-the-picker-from-the-ctrl--menu"&gt;Open the picker from the Ctrl-] menu&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#open-the-picker-from-the-ctrl--menu" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The Ctrl-] menu in &lt;code&gt;doz attach&lt;/code&gt; has a new key, &lt;strong&gt;a&lt;/strong&gt; (&amp;quot;all sessions&amp;quot;, as in &lt;code&gt;doz a&lt;/code&gt;). It opens the session picker with every session everywhere, starting on the session you were in. Choose one and you attach with the picker&amp;#x27;s usual keys: Enter or &lt;strong&gt;c&lt;/strong&gt; for control, &lt;strong&gt;w&lt;/strong&gt; to watch, &lt;strong&gt;1-9&lt;/strong&gt; and &lt;kbd&gt;Shift&lt;/kbd&gt;-&lt;kbd&gt;1-9&lt;/kbd&gt; by number.&lt;/p&gt;
+&lt;p&gt;Esc or Ctrl-C in the picker takes you back to the session you came from, in the same mode. When the terminal is too small for the menu panel, the one-line menu offers it as &amp;quot;a all&amp;quot;. Only &lt;code&gt;doz attach&lt;/code&gt; has this key. &lt;code&gt;doz run&lt;/code&gt;, &lt;code&gt;doz up&lt;/code&gt; and the other commands that attach have no picker.&lt;/p&gt;
+&lt;h2 id="attaching-over-ssh"&gt;Attaching over ssh&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#attaching-over-ssh" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;The manual has a new section on attaching to sessions on a Mac from another computer. &lt;code&gt;ssh -t MAC doz a&lt;/code&gt; opens the session picker there, and &lt;code&gt;doz attach&lt;/code&gt; and &lt;code&gt;doz hold --in&lt;/code&gt; work the same way, for sessions on the Mac and in Sandboxes. It explains why &lt;code&gt;-t&lt;/code&gt; is needed, how to leave with Ctrl-] Ctrl-], and how to turn on Remote Login.&lt;/p&gt;
+&lt;p&gt;If ssh says &lt;code&gt;command not found: doz&lt;/code&gt;, the cause is that ssh starts a zsh that isn&amp;#x27;t a login shell, so it never reads &lt;code&gt;~/.zprofile&lt;/code&gt;. The fix is one line in &lt;code&gt;~/.zshenv&lt;/code&gt; on the Mac you connect to:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;eval &amp;quot;$(/opt/homebrew/bin/brew shellenv)&amp;quot;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;The section also says to attach to a daemon that the Mac&amp;#x27;s own login started, so your Keychain stays reachable, and it covers reaching the Mac from away from home (Tailscale, &lt;code&gt;mosh&lt;/code&gt;), with the dashboard as the alternative in a browser.&lt;/p&gt;
+&lt;h2 id="a-held-session-now-shows-up-in-deckosaurus-with-its-agent"&gt;A held session now shows up in Deckosaurus with its agent&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.86#a-held-session-now-shows-up-in-deckosaurus-with-its-agent" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Say you start a session with &lt;code&gt;doz hold claude&lt;/code&gt; in an ordinary terminal, and later open it from a Deckosaurus terminal. Deckosaurus passes the terminal&amp;#x27;s details to the program it starts, which a session started in a plain terminal never had. Before, opening it only printed &amp;quot;started without this terminal&amp;#x27;s handoff - Ctrl-] r restarts it connected&amp;quot;, and the app never learned what the agent was: the tab lost its agent icon and showed no warning of its own.&lt;/p&gt;
+&lt;p&gt;Now the attach also connects the session to the terminal, once, so Deckosaurus sees the agent and shows its own warning that the session started without this deck&amp;#x27;s handoff. The hint still prints, and nothing is sent to the running agent. Ctrl-] &lt;strong&gt;r&lt;/strong&gt; still restarts the agent connected.&lt;/p&gt;
+&lt;p&gt;The attach doesn&amp;#x27;t make the session look as if it had been started connected, so the next attach prints the hint again until you restart it.&lt;/p&gt;
+&lt;p&gt;For tools that read sessions, &lt;code&gt;doz sessions ls --json&lt;/code&gt; and &lt;code&gt;doz sessions watch&lt;/code&gt; rows have a new field, &lt;code&gt;startedWithHandoff&lt;/code&gt;. It is true only when the running program was started or restarted with the terminal&amp;#x27;s details. Nothing existing changes: the field is an addition, and the watch wire stays at version 1.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/docs/terminals-and-sessions"&gt;manual&amp;#x27;s terminals and sessions page&lt;/a&gt; has the keys, and the &lt;a href="https://dozable.com/blog/doz-v0.60.82"&gt;0.60.82 post&lt;/a&gt; covers the release before these four.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Dozable 0.60.82 - watch a session straight from the picker</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.82</id>

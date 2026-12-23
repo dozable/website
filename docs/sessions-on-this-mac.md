@@ -4,7 +4,7 @@ description: "Every other page of this manual is about sandboxes: a program in i
 url: https://dozable.com/docs/sessions-on-this-mac
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-15
+updated: 2026-12-23
 chapter: 34
 ---
 # Sessions on this Mac
@@ -558,29 +558,38 @@ end the attach as before.
 
 ## In the dashboard
 
-`doz ui` has an **On this Mac** page (in the sidebar under **This Mac**, after Sandboxes — tagged with how many run with
-**no isolation**, when any do; `#/mac/here`, a session's own `#/mac/here/SESSION`), and **This Mac › Sessions** ends with an
-On this Mac section. A session that is an agent of a workspace is also under that workspace in the sidebar. Each session is a tile with its picture, what its
-agent is doing, its folder and its chips — **Fenced**, **Fenced (Xcode)**, **Guard rail (Simulator)**, **Keychain
-open**, **Shared config**, **GitHub: push**, or **No isolation** — and marks for news: network waiting for a daemon,
-refusals seen, **Stopped: git config**. A session whose own command line bypasses its permissions says **permissions
-bypassed**.
+`doz ui` lists these sessions on its **Sessions** page (`#/sessions`, near the top of the sidebar, with how many wait on
+you) together with every sandbox's — see [Sessions](https://dozable.com/docs/the-dashboard.md#sessions). A session that is an agent of a
+workspace is also under that workspace in the sidebar. Each one is a row: its picture, what its agent is doing, its
+program, where it runs — the Mac's name and its folder, `m1max · ~/src/my-app` —, one isolation chip (**Fenced** or
+**No isolation**; **permissions bypassed** too when its own command line bypasses them) and what made it (**doz hold**,
+**doz run** or **workspace W**). **Mac** in the filter shows only these.
 
-- **Watch** (or a click on the picture) opens it below, **watching**: nothing you type reaches it. Its tabs: the
-  screen, **What it can do** (the capabilities; the bridges' switches change live), **Network** (its permissions,
-  read-only, with the `doz net` commands; its connections and the fence's refusals), **Conversations**.
+- **A click on a row** opens its pane at the top of the page, **watching**: nothing you type reaches it. The pane's head
+  says where it runs and its chips — **Fenced**, **Fenced (Xcode)**, **Guard rail (Simulator)**, **Keychain open**,
+  **Shared config**, **GitHub: push**, or **No isolation** — and marks for news: network waiting for a daemon, refusals
+  seen, **Stopped: git config**. Its tabs: the screen, **What it can do** (the capabilities; the bridges' switches
+  change live), **Network** (its permissions, read-only, with the `doz net` commands; its connections and the fence's
+  refusals), **Conversations**. Its address is `#/sessions/mac/SESSION`.
 - The pane's two-state toggle, **Watching** | **Controlling**, says which it is and switches: Controlling attaches for
-  real (the tile's **Control** does the same). It is offered only to a browser that may type into these sessions, and
-  only while the session runs. **Restart…** and **End…** ask first.
-- **Remove…** on an ended or gone session's tile, and **Remove all ended…** in the page's header (this Mac's own browser
-  only), forget them: the dialog names each, says a gone one can no longer be restarted, and their conversations are
-  carried back first. A running session, or one that is an agent of a workspace, is never removed here (its workspace
-  forgets it). In a terminal: `doz sessions @mac --forget-ended` (it lists them and asks once; `--dry-run` only says, with
-  no daemon; `--yes` does not ask) or `--forget SESSION`. A second run forgets nothing.
-- **New session on this Mac…** (this Mac's own browser) is the five-case guide above (its folder starts as the newest
-  session's, never a temporary folder): it shows the command, **Copy**,
+  real (the row's **⋯ › Control** does the same). It is offered only to a browser that may type into these sessions, and
+  only while the session runs.
+- **⋯** (on the pane and on the row) holds the rest: **Restart…** and **End…** (each asks first), **Keep running** (or
+  **Stop keeping it running**; this Mac's own browser only), **Forget…** for an ended one in no workspace, and **Put in
+  a workspace…** for a loose one.
+- **Ended sessions leave the list.** They fold into **Recently ended** below it, closed until you open it: the newest
+  few, each with **Restart…** and **Forget…**, and **Clear ended…** (this Mac's own browser only), which forgets every
+  ended or gone one that is in no workspace: the dialog names each, says a gone one can no longer be restarted, and their
+  conversations are carried back first. Nothing is forgotten by itself; a running session, or one that is an agent of a
+  workspace, is never forgotten here (its workspace forgets it). In a terminal: `doz sessions @mac --forget-ended` (it
+  lists them and asks once; `--dry-run` only says, with no daemon; `--yes` does not ask) or `--forget SESSION`. A second
+  run forgets nothing.
+- **New session on** the Mac's name **…** (this Mac's own browser) is the five-case guide above (its folder starts as the
+  newest session's, never a temporary folder): it shows the command, **Copy**,
   and **Open in Terminal** for the plainly fenced cases (Plain agent, Web / Node, Swift / Xcode without the Simulator
   or the Keychain, private settings). Anything with less of a fence is copy-only, so no single click starts it.
+- **When one starts waiting on you** — a permission, a question, a sign-in — a notification in the corner names it on
+  whatever page you are, with **Open**; see [When an agent waits on you](https://dozable.com/docs/the-dashboard.md#when-an-agent-waits-on-you).
 
 **Your other browsers** (the dashboard's LAN option, [The dashboard on your other devices](https://dozable.com/docs/doz-serve.md)) do not get
 these sessions unless you say so — a browser on your network typing into one is typing on your Mac. The setting
@@ -588,9 +597,9 @@ these sessions unless you say so — a browser on your network typing into one i
 
 | `serve.mac_sessions` | what another computer's browser may do |
 |---|---|
-| `off` (the default) | nothing — the page and its entry are not there |
+| `off` (the default) | nothing — Sessions lists only the sandboxes' sessions |
 | `watch` | list them and watch them (read-only); no typing, no Restart, End, Resume or bridge switches |
-| `interactive` | everything this Mac's own browser does with them, except New session and Remove |
+| `interactive` | everything this Mac's own browser does with them, except New session, Keep running and Forget |
 
 ```bash
 doz config set serve.mac_sessions watch        # applies at once
@@ -703,6 +712,10 @@ An unfenced program (or a fenced one with `--keychain`) uses your login Keychain
 logged-in session. A daemon started from an ssh connection runs where the Keychain is locked: `doz doctor` says so, and
 the fix is `doz daemon restart` from a terminal on the Mac itself. macOS may also ask about a session's program on behalf
 of `doz` ("doz wants to access your Documents folder") — the dialog names `doz` because it started the holder.
+
+Attaching over ssh to a daemon the Mac's login started is fine: see
+[From another computer: ssh](https://dozable.com/docs/terminals-and-sessions.md#from-another-computer-ssh), which also covers the
+`~/.zshenv` line that lets `ssh MAC doz a` find `doz`.
 
 ## Uninstalling
 

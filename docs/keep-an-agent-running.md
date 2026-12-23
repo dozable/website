@@ -4,7 +4,7 @@ description: "An agent you rely on — one you reach from your phone through Rem
 url: https://dozable.com/docs/keep-an-agent-running
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-15
+updated: 2026-12-23
 chapter: 45
 ---
 # Keep an agent running

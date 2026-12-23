@@ -4,7 +4,7 @@ description: "So far you have run doz. But the agent you already use on your Mac
 url: https://dozable.com/docs/letting-another-agent-drive
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-15
+updated: 2026-12-23
 chapter: 14
 ---
 # Letting another agent drive Dozable
@@ -162,7 +162,7 @@ review them with `git diff`. If they're not what you wanted, `git checkout .` pu
 and `doz point revert` resets the sandbox.
 
 You can watch it all in the dashboard (`doz ui`): the sandbox appears under **Sandboxes**, and
-**All sessions** shows the agent working, read-only.
+**Sessions** shows the agent working (open its pane to watch it, read-only).
 
 ### Hand a session to another agent
 

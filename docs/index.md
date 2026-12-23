@@ -4,7 +4,7 @@ description: "The user manual for Dozable, which runs teams of AI coding agents 
 url: https://dozable.com/docs/
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-15
+updated: 2026-12-23
 ---
 # The Dozable manual
 

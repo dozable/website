@@ -4,7 +4,7 @@ description: "Dozable's daemon is the background process that runs your sandboxe
 url: https://dozable.com/docs/the-menu-bar-app
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-15
+updated: 2026-12-23
 chapter: 35
 ---
 # The menu bar app

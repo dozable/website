@@ -4,7 +4,7 @@ description: "A session is a terminal program running inside a sandbox: a shell,
 url: https://dozable.com/docs/terminals-and-sessions
 image: https://dozable.com/og-image.png
 source: "Dozable manual"
-updated: 2026-12-15
+updated: 2026-12-23
 chapter: 7
 ---
 # Terminals and sessions
@@ -288,6 +288,7 @@ the one you are on is marked "← here" — and the keys:
 | **z** | continue its program after Ctrl-Z — what a shell's `fg` would do (see "Ctrl-Z in a session", below); not while watching |
 | **y** | copy a reference to this session — for another agent, its commands, its name, its folder (see "Copying a session's reference", below) |
 | **t** | the frame's theme: each one previewed with this session's words; ↑/↓ choose, **Enter** saves it, **Esc** goes back (see "The frame", below) |
+| **a** | all sessions: the session picker of `doz attach` (see "Choosing a session", above) — every session on this Mac and in each sandbox; choosing one attaches to it, and **Esc** comes back to this session, in the same mode. Only in `doz attach` |
 | **Ctrl-]** again (or **d**) | detach — the session keeps running |
 | **Esc** | back to the session |
 
@@ -303,10 +304,10 @@ and says how many more there are). The program always keeps at least four rows o
 even the smallest panel does not fit, the menu is the one line it has always been, over the bottom row:
 
 ```
- doz: d detach · n next · p prev · s sessions · w watch · Esc back
+ doz: d detach · n next · p prev · s sessions · a all · w watch · Esc back
 ```
 
-(there **s** lists the sessions on that line, and a number switches). The panel slides up as it opens unless colour is
+(there **s** lists the sessions on that line, and a number switches; **a** opens the picker). The panel slides up as it opens unless colour is
 off or `ui.motion` is `reduced`.
 
 While the menu shows, the screen is held; when it goes, the screen is redrawn cleanly from the
@@ -572,7 +573,11 @@ On a sandbox's page in the dashboard:
 - Terminals are **tabs**; **Split** shows two side by side (⇄ moves a tab across). Two tabs on one
   session are marked "shared with tab N". Closing a tab only closes the view — the session keeps
   running; closing the agent's tab brings you to Home, which says so.
-- **All sessions** shows every session of every running sandbox as a live, read-only tile.
+- **Sessions** (near the top of the sidebar) lists every session — every sandbox's and the Mac's — waiting on you
+  first, each with a small live picture; a click opens its pane right there, watching (what you type does not reach
+  it), with **Controlling** a click away while it runs and **Restart session**, **End session**, **Wake** and **Open its
+  sandbox's page** under its **⋯**. A sleeping sandbox's session shows the screen it saved; nothing is woken to show it.
+  See [Sessions](https://dozable.com/docs/the-dashboard.md#sessions).
 - **Restart session** and **End session** are on a tab's **⋯** and on a session's **⋯** on **Home**
   (**End…** is on the agent's card itself) (see [Restarting or ending a session](#restarting-or-ending-a-session)). Both ask first; for
   an agent session you can choose to start a new conversation. The tab shows "Restarting the session…" and
@@ -593,18 +598,79 @@ into a program that didn't ask for bracketed paste, or one over 64 KiB, asks fir
 refused. **Cmd-C** copies a selection, **Cmd-V** pastes; other Cmd shortcuts belong to the browser
 (Cmd-W closes the tab — the session runs on).
 
+**On a phone or tablet**, a row of keys sits above the on-screen keyboard while a terminal you control has the focus:
+**Esc**, **Tab**, **Ctrl**, **Alt**, the four arrows, **^C**, `|` `~` `/` `-`, **Home**, **End**, **PgUp** and **PgDn**
+(swipe the row for the rest). **Ctrl** and **Alt** apply to the next key, typed or on the row — tap once for one key,
+twice to keep it on, a third time to let go. The row is not shown with a mouse, nor while you only watch.
+
+## From another computer: ssh
+
+The sessions belong to the doz daemon on the Mac, not to the terminal that started them, so you can attach to them
+from another computer over ssh, with the same picker, frame and Ctrl-] menu as on the Mac. Your other computer
+needs only ssh; doz runs on the Mac you connect to.
+
+```sh
+ssh -t studio doz a                              # the session picker on the Mac named studio
+ssh -t studio doz attach @mac my-app-claude      # one session by name (doz attach --watch … to only watch)
+ssh -t studio doz hold claude --in ~/src/my-app  # doz hold for that folder: attach, or start it
+ssh -t studio doz attach my-app                  # a sandbox's session: the same, and a sleeping sandbox wakes
+```
+
+The picker lists both kinds, sessions on the Mac (`@mac`) and sessions in sandboxes, and a sandbox's agent still
+signs in through the Mac's daemon, so nothing about its keys changes when you attach over ssh.
+
+- **`-t`** gives the command a terminal. Without it ssh runs `doz` with no terminal, and attaching needs one.
+- **Leaving.** Ctrl-] Ctrl-] detaches and the ssh command ends; the session keeps running, as it does when you close
+  the connection or the other computer sleeps. Ctrl-] reaches doz through ssh unchanged (ssh's own escape is `~`, at
+  the start of a line).
+- **On the Mac, once:** turn on Remote Login (System Settings › General › Sharing › Remote Login). ssh then lets in
+  the accounts it lists, with your password or, better, your ssh key.
+
+### `command not found: doz`
+
+`ssh MAC doz a` runs `doz` in a zsh that is not a login shell, so zsh never reads `~/.zprofile`, where Homebrew's
+installer put its folder on your `PATH`. Put Homebrew on the `PATH` of every zsh instead, in `~/.zshenv` **on the Mac you
+connect to**:
+
+```sh
+# ~/.zshenv: read by every zsh, including the one ssh starts for a command
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+On an Intel Mac, Homebrew's folder is `/usr/local`: `eval "$(/usr/local/bin/brew shellenv)"`. Without `~/.zshenv`,
+name the command in full (`ssh -t studio /opt/homebrew/bin/doz a`) or ask for a login shell
+(`ssh -t studio zsh -lc 'doz\ a'`).
+
+### The daemon and your Keychain
+
+Attach to a daemon that the Mac's own login started: the menu bar app starts it at login, and so does a `doz` command
+run in a terminal on the Mac. When no daemon is running, the first `doz` you run over ssh starts one there, outside
+your logged-in session, where your Keychain is locked, so sessions that need it (an agent's sign-in) cannot reach
+it. `doz doctor` says so, and `doz daemon restart` in a terminal on the Mac itself puts it right. See
+[The Keychain, and a daemon started over ssh](https://dozable.com/docs/sessions-on-this-mac.md#the-keychain-and-a-daemon-started-over-ssh).
+
+### Away from home
+
+ssh needs the Mac's address. On your home network that is its `.local` name (`ssh -t studio.local doz a`). From
+anywhere else, a private network such as Tailscale gives the Mac a name that works wherever you are, without opening
+a port to the internet. On a connection that drops (a phone, a train), `mosh` keeps the session through sleep and
+network changes: `mosh studio -- doz a`.
+
+The dashboard reaches the same sessions in a browser, with an invite for each device instead of ssh: see
+[The dashboard on your other computers](https://dozable.com/docs/doz-serve.md) and its setting `serve.mac_sessions`.
+
 ## What the agent is doing
 
 Claude Code and pi say what they are doing — **working**, **blocked** (waiting for you), **done**, or
 stopped with an **error** — and Dozable shows it, whether or not a terminal is attached:
 
-- **The dashboard**: a chip on each session's tab, on its tile in **All sessions** and on its row in the
+- **The dashboard**: a chip on each session's tab, on its row on **Sessions** and on its row in the
   **Sessions** tab (with the agent's own one-line message under it); a dot beside the sandbox in the
   sidebar for its most urgent session (blocked, then error, working, done).
-- **A notice** at the top of every dashboard page when an agent finishes, gets blocked or fails — it
-  names the sandbox and the session and says what it waits for: "needs permission", "has a question"
-  or "needs sign-in". **Open** goes to the session; the notice goes when you dismiss it, or by itself
-  once the agent is working again.
+- **A notification** on every dashboard page when an agent starts waiting on you — it names the session and where
+  it runs and says what it waits for: "it needs your permission", "it has a question" or "it needs a sign-in" — and, a
+  quieter one that goes by itself, when its turn ends. **Open** goes to its pane on Sessions; the waiting one goes when
+  you dismiss it, open the session, or once the agent no longer waits. Each is kept on the **Notifications** page.
 - **The terminal**: `doz ls` has an AGENT column (each sandbox's most urgent session), and
   `doz sessions NAME` one for each session, with ATTENTION beside it — what the agent needs from you:
 
@@ -836,7 +902,10 @@ Limits:
 | `ui.terminals` | `true` | Terminals in the browser at all. |
 | `ui.terminal_font_size` | `13` | Browser terminal font size. |
 | `ui.split_default` | `shell` | What **Split** opens. |
-| `ui.grid_tile_size` | `medium` | The size of All sessions' tiles (every tile is live; `ui.grid_live_tiles` is no longer used). |
+| `ui.sessions_view` | `list` | How **Sessions** shows them: `list`, `tiles` or `decks`. |
+| `ui.decks_width` | `medium` | How wide each of Sessions' decks is: `narrow`, `medium` or `wide`. |
+| `ui.decks_strip` | `top` | With a mouse, where Sessions' strip of decks sits: `top` or `bottom`. |
+| `ui.grid_tile_size` | `medium` | The size of Sessions' tiles (every tile is live; `ui.grid_live_tiles` is no longer used). |
 | `ui.grid_refresh_ms` | `500` | How often the pictures are brought up to date, in milliseconds (200–10000; lower is livelier and costs more). |
 | `daemon.screen_capture_minutes` | `5` | How often running sessions' screens are saved. |
 
