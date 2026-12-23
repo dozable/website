@@ -8,6 +8,26 @@
   <updated>2026-12-23T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
   <entry>
+    <title>Dozable 0.60.87 - restart a held session connected, in one step</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.87</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.87"/>
+    <published>2026-12-23T00:00:00Z</published>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>Dozable 0.60.87 is on the stable channel. doz hold has a new flag, --restart-connected, so an app's terminal can bring a session you started elsewhere into the app in one step, and doz hold --list --json says which sessions are already connected.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;A few hours after &lt;a href="https://dozable.com/blog/doz-v0.60.86"&gt;0.60.86&lt;/a&gt;, this small release finishes what it started for sessions you open from an app&amp;#x27;s terminal, such as a Deckosaurus deck. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.87.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="restart-a-held-session-connected-without-the-menu"&gt;Restart a held session connected, without the menu&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.87#restart-a-held-session-connected-without-the-menu" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Some apps, Deckosaurus among them, pass their terminal&amp;#x27;s details to the agent &lt;code&gt;doz hold&lt;/code&gt; starts there, so the app can show the agent and talk to it. A session you started with &lt;code&gt;doz hold claude&lt;/code&gt; in an ordinary terminal never got those details. Since 0.60.86, opening it from the app&amp;#x27;s terminal shows the agent with a warning, and Ctrl-] &lt;strong&gt;r&lt;/strong&gt; restarts it connected.&lt;/p&gt;
+&lt;p&gt;Now there is a flag for the same thing:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz hold claude --restart-connected&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;Run in the app&amp;#x27;s terminal, it restarts a session that started without the terminal&amp;#x27;s details into the app, and its conversation continues, then attaches. When there is nothing to restart it attaches as plain &lt;code&gt;doz hold&lt;/code&gt; does and says why in one line: the terminal passes nothing on, the session is fenced, its program takes no details, or it was already started connected. With no session it starts one, as &lt;code&gt;doz hold claude&lt;/code&gt; always has.&lt;/p&gt;
+&lt;p&gt;This is what lets Deckosaurus offer a Restart Connected button on its New Tab page when Resume would open a session started outside the deck.&lt;/p&gt;
+&lt;h2 id="which-sessions-are-connected"&gt;Which sessions are connected&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.87#which-sessions-are-connected" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz hold --list --json&lt;/code&gt; rows now carry &lt;code&gt;startedWithHandoff&lt;/code&gt;, the field &lt;code&gt;doz sessions ls --json&lt;/code&gt; gained in 0.60.86. It is true only when the running program was started, or restarted, with a terminal&amp;#x27;s details, so an app can offer the restart before it attaches.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://dozable.com/docs/sessions-on-this-mac"&gt;manual&amp;#x27;s page on sessions on this Mac&lt;/a&gt; has the details.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.86 - one Sessions page for every session</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.86</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.86"/>
