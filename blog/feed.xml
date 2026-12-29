@@ -5,8 +5,47 @@
   <id>https://dozersandbox.com/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://dozable.com/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dozable.com/blog/"/>
-  <updated>2026-12-29T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
+  <entry>
+    <title>Dozable 0.60.90 - Antigravity runs on its own, and Remote Control is on</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.90</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.90"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Dozable 0.60.90 is on the stable channel. doz hold agy now starts Antigravity the same way every time, full screen and without stopping to ask, and an older session can be brought up to that without losing its conversation. Held Claude Code and agy sessions, and a workspace's manager and workers, start with Remote Control on. A fenced agy starts now.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;This release is about agents you leave running: they keep going without stopping to ask you something, and you can reach them from your phone. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.90.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="antigravity-the-same-at-every-start"&gt;Antigravity, the same at every start&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.90#antigravity-the-same-at-every-start" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz hold agy&lt;/code&gt; runs Antigravity with its permissions bypassed (marked, like any other bypass), its own terminal sandbox off, and full screen so the mouse works. Until now some starts missed part of that: a restart, a kept agent coming back, or a session from before &lt;code&gt;agy&lt;/code&gt; was a built-in could come up inline, or stop and ask for approval. Now every start gets the same flags: a restart, the panel&amp;#x27;s &lt;code&gt;r&lt;/code&gt;, a kept agent&amp;#x27;s restart and a fenced one.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;An older session&lt;/strong&gt; that runs a plain &lt;code&gt;agy&lt;/code&gt; is never changed behind your back. &lt;code&gt;doz hold agy&lt;/code&gt; says so in one line and attaches as before. &lt;code&gt;doz hold agy --restart-built-in&lt;/code&gt; restarts it with the built-in&amp;#x27;s flags, and its conversation continues. Run it again and it says there was nothing to restart.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A kept session&lt;/strong&gt; stays kept when you do this from your own terminal. If an agent does it, the keep is cleared and This Mac&amp;#x27;s page says why, because bypassing permissions makes the agent more powerful.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Your own &lt;code&gt;--settings&lt;/code&gt;&lt;/strong&gt; after &lt;code&gt;--&lt;/code&gt; is merged into the built-in&amp;#x27;s, so agy gets exactly one. A settings file there is refused, and the message gives you the command that takes one.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="remote-control-is-on"&gt;Remote Control is on&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.90#remote-control-is-on" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Held Claude Code and agy sessions now start with their own Remote Control, so you can pick them up from your phone. The flag is added at each start and never written into the session&amp;#x27;s command. A workspace&amp;#x27;s manager and workers get it too.&lt;/p&gt;
+&lt;p&gt;Three settings decide it, all on by default:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;agent.claude_remote_control&lt;/code&gt; for Claude Code;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;agent.agy_remote_control&lt;/code&gt; for agy;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;agent.workspace_remote_control&lt;/code&gt; for a workspace&amp;#x27;s agents. A workspace agent needs both its program&amp;#x27;s setting and this one.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A space file&amp;#x27;s own &lt;code&gt;remote_control: true&lt;/code&gt; or &lt;code&gt;false&lt;/code&gt; on an agent wins over all three. The &lt;a href="https://dozable.com/docs/settings-reference"&gt;settings reference&lt;/a&gt; lists them.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;A fenced Claude Code is the exception.&lt;/strong&gt; The fence signs it in with this Mac&amp;#x27;s own login, but it hands that login over in a way Claude Code treats as inference-only, so Remote Control can&amp;#x27;t work there. Dozable leaves it out, and the start says why. A worker that needs Remote Control can run unfenced (&lt;code&gt;--isolation unfenced&lt;/code&gt;), which means it acts as you.&lt;/p&gt;
+&lt;h2 id="a-fenced-agy-starts"&gt;A fenced agy starts&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.90#a-fenced-agy-starts" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz hold agy --fenced&lt;/code&gt; used to fail at the start. A fenced agy now runs with a home of its own: your agy settings, keys and installation id are copied in at each start, and your own &lt;code&gt;~/.gemini&lt;/code&gt; folder is only read, never written.&lt;/p&gt;
+&lt;p&gt;It needs three things a fence keeps closed, and you give them by name:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--any-local-port&lt;/code&gt;, for its language server. Without it, a fenced agy isn&amp;#x27;t started, and the message says why.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--keychain&lt;/code&gt;, where its sign-in is kept. Without it, agy asks you to sign in.&lt;/li&gt;
+&lt;li&gt;Google&amp;#x27;s hosts in its permissions. The start lists any that were refused, with the &lt;code&gt;doz net allow&lt;/code&gt; words.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href="https://dozable.com/docs/sessions-on-this-mac"&gt;Sessions on this Mac&lt;/a&gt; has the full command, and &lt;code&gt;doz guide agy&lt;/code&gt; prints it in short.&lt;/p&gt;
+&lt;h2 id="also-fixed"&gt;Also fixed&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.90#also-fixed" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;agy&amp;#x27;s subcommands, such as &lt;code&gt;agy conversations list&lt;/code&gt;, and one-off print runs no longer get &lt;code&gt;--remote-control&lt;/code&gt;, which made them exit.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Dozable 0.60.89 - the daemon answers in milliseconds again</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.89</id>
