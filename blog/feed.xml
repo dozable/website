@@ -8,6 +8,30 @@
   <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
   <entry>
+    <title>Dozable 0.60.91 - the attach screens keep their colour</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.91</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.91"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Dozable 0.60.91 is on the stable channel. The screens doz attach draws itself (the banner, the Ctrl-] menu, the frame and the panel of a program that has ended) were drawn without colour when the attach was started with -q, which is how Deckosaurus opens its held tabs. They keep their colour now.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;A small fix, on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now as 0.60.91.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="what-was-grey"&gt;What was grey&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.91#what-was-grey" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz attach&lt;/code&gt; draws some screens of its own around the program you attach to: the Dozable banner, the Ctrl-] menu, the frame on the bottom row, the panel that shows when a program has ended, and the session picker. With &lt;code&gt;-q&lt;/code&gt; (&lt;code&gt;--quiet&lt;/code&gt;) they were all drawn without colour.&lt;/p&gt;
+&lt;p&gt;That was the rule for every command: &lt;code&gt;-q&lt;/code&gt; or &lt;code&gt;--json&lt;/code&gt; meant plain output, meant for scripts. An attach is not a script, though, and Deckosaurus started its held tabs with &lt;code&gt;-q&lt;/code&gt; to skip a check that used to be slow, so every held tab lost its colour. The programs inside the tabs, Claude Code and agy, kept theirs, because they choose their own colours.&lt;/p&gt;
+&lt;h2 id="what-changed"&gt;What changed&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.91#what-changed" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;doz attach&lt;/code&gt; and &lt;code&gt;doz hold&lt;/code&gt; now draw their own screens in colour on a terminal, even with &lt;code&gt;-q&lt;/code&gt;. &lt;code&gt;-q&lt;/code&gt; still hides their notes. Everything else that turns colour off still does:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;--no-color&lt;/code&gt;, or &lt;code&gt;--color never&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;the setting &lt;code&gt;ui.color&lt;/code&gt; (or &lt;code&gt;$DOZ_COLOR&lt;/code&gt;);&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;NO_COLOR&lt;/code&gt;, or a terminal that says it is dumb;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;--json&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Every other command keeps the old rule: with &lt;code&gt;-q&lt;/code&gt;, its output is plain. The &lt;a href="https://dozable.com/docs/settings-reference"&gt;settings reference&lt;/a&gt; says so under &lt;code&gt;ui.color&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;A tab that was already open when you upgraded keeps its old attach until it attaches again. Press Ctrl-] d and run &lt;code&gt;doz attach @mac SESSION&lt;/code&gt;, or reopen the app it runs in. The session itself carries on throughout.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.90 - Antigravity runs on its own, and Remote Control is on</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.90</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.90"/>
