@@ -8,6 +8,42 @@
   <updated>2026-12-30T00:00:00Z</updated>
   <author><name>Dozable</name><uri>https://dozable.com/</uri></author>
   <entry>
+    <title>Dozable 0.60.92 - see which sessions still run an older doz, and bring them up to date</title>
+    <id>https://dozersandbox.com/blog/doz-v0.60.92</id>
+    <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.92"/>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Dozable 0.60.92 is on the stable channel. After an upgrade, a session on your Mac keeps running the doz it started with until it restarts. Dozable now marks those sessions everywhere they show, and one command restarts every idle one onto the new doz, each continuing its conversation.</summary>
+    <category term="release-news" label="Release news"/>
+    <content type="html">&lt;p&gt;This release is about what happens to your sessions when you upgrade. It&amp;#x27;s on the &lt;a href="https://dozable.com/docs/install-upgrade-uninstall"&gt;stable channel&lt;/a&gt; now, as 0.60.92.&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz upgrade&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;h2 id="what-an-upgrade-leaves-behind"&gt;What an upgrade leaves behind&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.92#what-an-upgrade-leaves-behind" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;An upgrade never interrupts a session. That&amp;#x27;s by design: each session on your Mac has a small process of its own, its holder, which owns its terminal and runs the program. When you upgrade and restart the daemon, the daemon moves to the new doz, and every holder keeps running, so Claude Code or agy carries on as if nothing happened.&lt;/p&gt;
+&lt;p&gt;The catch is that each holder keeps the doz it started with. A session started a week ago can still be running a holder from two releases back, and so can the &lt;code&gt;doz attach&lt;/code&gt; in a terminal you left open. Until now nothing told you.&lt;/p&gt;
+&lt;h2 id="seeing-it"&gt;Seeing it&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.92#seeing-it" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;Dozable now marks a session whose holder is older than the doz that&amp;#x27;s running:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;In the terminal.&lt;/strong&gt; The frame on the bottom row shows an amber &lt;code&gt;↻&lt;/code&gt; just before the mouse mark. Ctrl-] says which doz the session runs and that &lt;code&gt;r&lt;/code&gt; restarts it on the current one, with its conversation continuing. Click the &lt;code&gt;↻&lt;/code&gt; and the menu opens at that question.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In a terminal that&amp;#x27;s out of date itself.&lt;/strong&gt; If the &lt;code&gt;doz attach&lt;/code&gt; in your terminal is older than the daemon, the &lt;code&gt;↻&lt;/code&gt; shows too, and Ctrl-] tells you to detach and attach again (or reopen the app it runs in).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In the list.&lt;/strong&gt; &lt;code&gt;doz sessions @mac&lt;/code&gt; says &amp;quot;on an older doz&amp;quot; in the session&amp;#x27;s state, and a line under the table names the commands that bring them up to date. &lt;code&gt;--json&lt;/code&gt; carries a &lt;code&gt;holder&lt;/code&gt; object.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;In the dashboard.&lt;/strong&gt; Sessions shows a small amber &amp;quot;↻ older doz&amp;quot; chip on each one. A click opens the usual Restart.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;doz daemon restart&lt;/code&gt; also ends by counting the sessions still on an older doz, and &lt;code&gt;doz doctor&lt;/code&gt; lists them as a warning.&lt;/p&gt;
+&lt;h2 id="bringing-them-up-to-date"&gt;Bringing them up to date&lt;a class="anchor" href="https://dozable.com/blog/doz-v0.60.92#bringing-them-up-to-date" aria-label="Link to this section"&gt;#&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;For one session: &lt;code&gt;doz sessions restart @mac NAME&lt;/code&gt;, or Ctrl-] then &lt;code&gt;r&lt;/code&gt; inside it. It starts the same program in the same folder on the doz running now, and an agent continues its conversation.&lt;/p&gt;
+&lt;p&gt;For all of them at once:&lt;/p&gt;
+&lt;figure class="code"&gt;&lt;figcaption data-gen&gt;&lt;span&gt;sh&lt;/span&gt;&lt;button class="copy" type="button"&gt;Copy&lt;/button&gt;&lt;/figcaption&gt;&lt;pre tabindex="0" role="region" aria-label="Code (sh)"&gt;&lt;code&gt;doz sessions restart @mac --outdated&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+&lt;p&gt;It shows what it would restart and what it skips, asks once, then restarts each one in turn. It is careful about what it touches:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;It never restarts a session that is busy.&lt;/strong&gt; Claude Code is restarted only when its screen is idle: an empty prompt, no turn under way, no question waiting. agy is restarted only when it says it is idle or done. A session that is working, waits for you, or has text typed but not sent is skipped, and the list says why.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;It never guesses about a shell.&lt;/strong&gt; A shell or an editor doesn&amp;#x27;t report what it&amp;#x27;s doing, so it is listed for you to restart yourself.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nothing else changes.&lt;/strong&gt; A kept session stays kept, a fenced one stays fenced, and each continues its conversation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;It finishes what it started.&lt;/strong&gt; The daemon runs it, so stopping the command doesn&amp;#x27;t leave it halfway.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;--dry-run&lt;/code&gt; only shows the plan. &lt;a href="https://dozable.com/docs/sessions-on-this-mac"&gt;Sessions on this Mac&lt;/a&gt; has the details.&lt;/p&gt;
+&lt;p&gt;Sessions started before this release are recognised by their holder&amp;#x27;s fingerprint, so they&amp;#x27;re marked &amp;quot;on an older doz&amp;quot; without a version number. From now on, every session records the doz it runs, so the next upgrade names it.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Dozable 0.60.91 - the attach screens keep their colour</title>
     <id>https://dozersandbox.com/blog/doz-v0.60.91</id>
     <link rel="alternate" type="text/html" href="https://dozable.com/blog/doz-v0.60.91"/>
